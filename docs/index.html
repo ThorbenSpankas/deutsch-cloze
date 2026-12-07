@@ -242,9 +242,8 @@
     <div class="top-actions">
       <button id="btn-install" class="pill" onclick="installApp()" style="display:none;color:var(--green);border-color:var(--green)" title="Instalar app en el móvil">Instalar</button>
       <button id="btn-plan-toggle" class="pill" onclick="togglePlan()" title="Progresión automática multi-ruta o todas las tarjetas">Auto</button>
-      <button id="btn-sync" class="pill" onclick="syncCards()">Sync</button>
       <button id="btn-theme-toggle" class="pill" onclick="toggleTheme()">Light</button>
-      <button id="btn-sync-cfg" class="pill" onclick="openSyncModal()" title="Ajustes y Cloud-Sync">⚙</button>
+      <button id="btn-sync-cfg" class="pill" onclick="openSyncModal()" title="Ajustes y progreso">⚙</button>
     </div>
   </header>
 
@@ -269,7 +268,7 @@
 
 <div class="modal-backdrop" id="sync-modal" onclick="if(event.target===this)closeSyncModal()">
   <div class="modal">
-    <h3>Ajustes y Cloud-Sync</h3>
+    <h3>Ajustes</h3>
     <p id="cfg-stats">Cargando progreso…</p>
 
     <label for="cat-filter">Filtro de categoría</label>
@@ -279,28 +278,14 @@
 
     <div class="modal-divider"></div>
 
-    <label for="cfg-gist-id">Gist-ID (Sync Portátil ↔ Móvil)</label>
-    <input id="cfg-gist-id" placeholder="Pega el Gist-ID…" autocomplete="off" spellcheck="false">
-    <label for="cfg-token">Token de GitHub (solo permiso <code>gist</code>)</label>
-    <input id="cfg-token" type="password" placeholder="GitHub Personal Access Token (gist)" autocomplete="off">
-    <p style="margin-top:8px;margin-bottom:0">
-      <a href="https://github.com/settings/tokens/new?scopes=gist&description=Deutsch-Cloze-Mobile-Sync" target="_blank" rel="noopener">Crear token con permiso mínimo <code>gist</code> →</a>
-    </p>
-
-    <div class="modal-actions">
-      <button class="primary" onclick="saveSyncModal()">Guardar y sincronizar</button>
-      <button onclick="disconnectSyncModal()">Desconectar</button>
-      <button onclick="closeSyncModal()">Cerrar</button>
-    </div>
-    <div class="modal-status" id="cfg-status"></div>
-
-    <div class="modal-divider"></div>
-
     <div class="modal-actions" style="margin-top:0">
+      <button class="primary" onclick="updateDeck()">Actualizar tarjetas</button>
       <button class="pill" onclick="exportProgress()">Exportar copia</button>
       <button class="pill" onclick="document.getElementById('import-file').click()">Importar copia</button>
       <input id="import-file" type="file" accept=".json" style="display:none" onchange="importProgress(event)">
+      <button onclick="closeSyncModal()">Cerrar</button>
     </div>
+    <div class="modal-status" id="cfg-status"></div>
   </div>
 </div>
 
@@ -308,7 +293,6 @@
 import { Rating, reviewCard, retrievability } from './fsrs.js';
 
 const STATE_KEY = 'deutsch_fsrs_state_v1';
-const SYNC_CFG_KEY = 'deutsch_gist_sync_v1';
 const PLAN_KEY = 'deutsch_study_plan';
 const SOLID_STABILITY = 1.5;
 const UNLOCK_RATIO = 0.75;
@@ -341,15 +325,12 @@ const CORE_NODES = [
 ];
 const NODE_PREFIXES = CORE_NODES.map(n => n[0]);
 
-const GIST_FILENAME = 'deutsch_fsrs_sync.json';
 let allCards = [];
 let state = loadState();
 let current = null;
 let answered = false;
 let usedHint = false;
 let autoNextTimer = null;
-let syncInFlight = false;
-let lastSyncAt = 0;
 let deferredInstallPrompt = null;
 let studyPlan = localStorage.getItem(PLAN_KEY) === 'all' ? 'all' : 'auto';
 
@@ -525,29 +506,6 @@ function loadState() {
 function saveState() {
   localStorage.setItem(STATE_KEY, JSON.stringify(state));
 }
-function getSyncCfg() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || 'null');
-    if (raw && raw.gistId && raw.token) return raw;
-  } catch {}
-  return null;
-}
-
-function consumeSyncHash() {
-  if (!location.hash.startsWith('#sync=')) return;
-  try {
-    const b64 = location.hash.slice(6);
-    const parsed = JSON.parse(atob(b64));
-    if (parsed?.gistId && parsed?.token) {
-      localStorage.setItem(SYNC_CFG_KEY, JSON.stringify({
-        gistId: String(parsed.gistId).trim(),
-        token: String(parsed.token).trim(),
-      }));
-    }
-  } catch {}
-  history.replaceState(null, '', location.pathname + location.search);
-}
-consumeSyncHash();
 
 function normDeStrip(s) {
   return s.replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -580,14 +538,6 @@ window.toggleTheme = () => {
 };
 window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
 
-function setSyncBtnState(text, colorVar = 'var(--muted)') {
-  const b = document.getElementById('btn-sync');
-  if (!b) return;
-  b.textContent = text;
-  b.style.color = colorVar;
-  b.style.borderColor = 'var(--border)';
-}
-
 function updateModalStats() {
   const el = document.getElementById('cfg-stats');
   if (!el) return;
@@ -602,152 +552,13 @@ function updateModalStats() {
   el.textContent = `${learned} aprendidas · ${revCount} repasos · Bloques ${prog.masteredCore}/${prog.totalCore} · Activos: ${activeSummary}`;
 }
 
-function mergeRemoteState(remote) {
-  let changed = false;
-  if (!state.cards) state.cards = {};
-  if (!state.reviews) state.reviews = [];
-
-  const rCards = remote?.cards || {};
-  for (const [id, rc] of Object.entries(rCards)) {
-    if (!rc || typeof rc !== 'object') continue;
-    const lc = state.cards[id];
-    const rLast = Number(rc.lastReview || 0);
-    const lLast = Number(lc?.lastReview || 0);
-    const rReps = Number(rc.reps || 0);
-    const lReps = Number(lc?.reps || 0);
-    if (rLast > lLast || (rLast === lLast && rReps > lReps)) {
-      state.cards[id] = rc;
-      changed = true;
-    }
-  }
-
-  const rRevs = Array.isArray(remote?.reviews) ? remote.reviews : [];
-  if (rRevs.length) {
-    const seen = new Set(state.reviews.map(rv => `${rv.id}_${Math.floor(Number(rv.ts || 0) / 1000)}`));
-    const merged = [...state.reviews];
-    let added = false;
-    for (const rv of rRevs) {
-      if (!rv?.id || !rv?.ts) continue;
-      const key = `${rv.id}_${Math.floor(Number(rv.ts) / 1000)}`;
-      if (!seen.has(key)) {
-        seen.add(key);
-        merged.push(rv);
-        added = true;
-      }
-    }
-    if (added) {
-      merged.sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
-      if (merged.length > 300) merged.length = 300;
-      state.reviews = merged;
-      changed = true;
-    }
-  }
-  return changed;
-}
-
-function statesDiffer(remote) {
-  const rCards = remote?.cards || {};
-  const lCards = state.cards || {};
-  const lKeys = Object.keys(lCards);
-  const rKeys = Object.keys(rCards);
-  if (lKeys.length !== rKeys.length) return true;
-  for (const k of lKeys) {
-    const a = lCards[k], b = rCards[k];
-    if (!b || Number(a?.lastReview || 0) !== Number(b?.lastReview || 0) || Number(a?.reps || 0) !== Number(b?.reps || 0)) {
-      return true;
-    }
-  }
-  return (state.reviews?.length || 0) !== (remote?.reviews?.length || 0);
-}
-
-async function syncWithGist(forcePush = false) {
-  const cfg = getSyncCfg();
-  if (!cfg || syncInFlight) return { ok: false, unconfigured: !cfg };
-  syncInFlight = true;
-  setSyncBtnState('Sync ↻');
-  const url = `https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`;
-  const headers = {
-    'Authorization': `Bearer ${cfg.token}`,
-    'Accept': 'application/vnd.github+json',
-  };
-  try {
-    const res = await fetch(url, { headers, cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const gist = await res.json();
-    const raw = gist?.files?.[GIST_FILENAME]?.content || '{}';
-    let remote = {};
-    try { remote = JSON.parse(raw) || {}; } catch { remote = {}; }
-
-    const pulled = mergeRemoteState(remote);
-    if (pulled) saveState();
-
-    const shouldPush = forcePush || statesDiffer(remote);
-    if (shouldPush) {
-      const payloadObj = {
-        version: 1,
-        updated_at: Date.now(),
-        cards: state.cards || {},
-        reviews: (state.reviews || []).slice(0, 300),
-      };
-      const pr = await fetch(url, {
-        method: 'PATCH',
-        headers: { ...headers, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          files: { [GIST_FILENAME]: { content: JSON.stringify(payloadObj) } },
-        }),
-      });
-      if (!pr.ok) throw new Error(`PATCH ${pr.status}`);
-    }
-
-    lastSyncAt = Date.now();
-    setSyncBtnState('Sync ✓', 'var(--green)');
-    applyPlanUi();
-    updateModalStats();
-    return { ok: true, pulled, pushed: shouldPush };
-  } catch (err) {
-    setSyncBtnState('Sync !', 'var(--red)');
-    return { ok: false, error: err?.message || String(err) };
-  } finally {
-    syncInFlight = false;
-  }
-}
-
 window.openSyncModal = () => {
-  const cfg = getSyncCfg();
-  document.getElementById('cfg-gist-id').value = cfg?.gistId || '';
-  document.getElementById('cfg-token').value = cfg?.token || '';
-  document.getElementById('cfg-status').textContent = cfg ? 'Conectado.' : 'Aún no conectado.';
+  document.getElementById('cfg-status').textContent = '';
   updateModalStats();
   document.getElementById('sync-modal').classList.add('open');
 };
 window.closeSyncModal = () => {
   document.getElementById('sync-modal').classList.remove('open');
-};
-window.saveSyncModal = async () => {
-  const gistId = document.getElementById('cfg-gist-id').value.trim();
-  const token = document.getElementById('cfg-token').value.trim();
-  const stEl = document.getElementById('cfg-status');
-  if (!gistId || !token) {
-    stEl.textContent = 'Introduce el Gist-ID y el Token.';
-    return;
-  }
-  localStorage.setItem(SYNC_CFG_KEY, JSON.stringify({ gistId, token }));
-  stEl.textContent = 'Sincronizando…';
-  const r = await syncWithGist(true);
-  if (r.ok) {
-    stEl.textContent = `¡Conectado! ${Object.keys(state.cards || {}).length} tarjetas sincronizadas.`;
-    updateModalStats();
-    renderCard(pickNext());
-    setTimeout(() => window.closeSyncModal(), 900);
-  } else {
-    stEl.textContent = `Error: ${r.error || 'Falló la sincronización'}`;
-  }
-};
-window.disconnectSyncModal = () => {
-  localStorage.removeItem(SYNC_CFG_KEY);
-  document.getElementById('cfg-token').value = '';
-  document.getElementById('cfg-status').textContent = 'Cloud-Sync desconectado (el progreso local se mantiene).';
-  setSyncBtnState('Sync');
 };
 
 function rebuildCategoryDropdown() {
@@ -767,20 +578,15 @@ async function fetchCards(forceNetwork = false) {
   rebuildCategoryDropdown();
 }
 
-window.syncCards = async () => {
-  setSyncBtnState('Sync ↻');
+window.updateDeck = async () => {
+  const stEl = document.getElementById('cfg-status');
+  if (stEl) stEl.textContent = 'Actualizando…';
   try {
     swReg?.update().catch(() => {});
     await fetchCards(true);
-    if (!getSyncCfg()) {
-      setSyncBtnState('Sync ✓', 'var(--green)');
-      setTimeout(() => setSyncBtnState('Sync'), 2000);
-      window.openSyncModal();
-      return;
-    }
-    await syncWithGist(true);
+    if (stEl) stEl.textContent = `Actualizado: ${allCards.length} tarjetas listas offline.`;
   } catch {
-    setSyncBtnState('Offline', 'var(--red)');
+    if (stEl) stEl.textContent = 'Sin conexión (se mantiene el mazo local).';
   }
 };
 
@@ -945,7 +751,6 @@ window.submitAnswer = () => {
   state.reviews.unshift({ id: current.id, cat: current.category, ok, errType, ts: Date.now() });
   if (state.reviews.length > 300) state.reviews.length = 300;
   saveState();
-  if (getSyncCfg()) syncWithGist(true).catch(() => {});
 
   answered = true;
   if (inp) {
@@ -1026,16 +831,12 @@ if ('serviceWorker' in navigator) {
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     swReg?.update().catch(() => {});
-    if (getSyncCfg() && Date.now() - lastSyncAt > 15000) {
-      syncWithGist(false);
-    }
   }
 });
 
 applyTheme();
 applyPlanUi();
 await fetchCards();
-if (getSyncCfg()) await syncWithGist(false);
 updateModalStats();
 renderCard(pickNext());
 </script>

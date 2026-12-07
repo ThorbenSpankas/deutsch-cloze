@@ -1,7 +1,6 @@
 # Deutsch Cloze · FSRS (Spanisch → Deutsch)
 
-Trainer de alemán por huecos (Cloze) con **FSRS-5**, **árbol asíncrono multi-ruta (KST + regla del 85 %)** y **PWA instalable en Android / Google Phone** y escritorio.
+App móvil (Google Phone / Android Chrome PWA) para practicar alemán por huecos (**ES → DE**) con **FSRS-5**, **árbol asíncrono multi-ruta (KST + regla del 85 %)** y almacenamiento 100 % local offline.
 
-- **Web / Android PWA:** `https://thorbenspankas.github.io/deutsch-cloze/`
-- **Local:** `http://127.0.0.1:8091` (`deutsch-trainer.service`)
-- **Sincronización:** Gist privado opcional (`~/.config/deutsch-trainer/sync.json`)
+- **PWA (Android / Google Phone):** `https://thorbenspankas.github.io/deutsch-cloze/`
+- **Actualizar o añadir frases:** editar `custom_cards.json` (o ejecutar `build_deck.py` / `export_static.py`) y hacer push a `main`.
