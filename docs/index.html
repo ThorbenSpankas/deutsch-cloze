@@ -372,6 +372,7 @@ function isCardUnstable(id) {
 }
 
 function coreNode(id) {
+  if (/^t_\d{2}_/.test(id || '')) return id.slice(0, 4);
   for (const nid of NODE_PREFIXES) {
     if ((id || '').startsWith(nid + '_')) return nid;
   }
@@ -404,8 +405,16 @@ function computeDagState(cards) {
     grouped.get(nid).push(c);
   }
 
+  const nodesMeta = CORE_NODES.map(n => [...n]);
+  const tatoebaIds = [...grouped.keys()].filter(k => /^t_\d{2}$/.test(k)).sort();
+  for (let idx = 0; idx < tatoebaIds.length; idx++) {
+    const tid = tatoebaIds[idx];
+    const prereq = idx === 0 ? ['w_a1'] : [tatoebaIds[idx - 1]];
+    nodesMeta.push([tid, 'T', `Frases ${idx + 1}`, prereq]);
+  }
+
   const stats = new Map();
-  CORE_NODES.forEach(([nid, track, label, prereqs], order) => {
+  nodesMeta.forEach(([nid, track, label, prereqs], order) => {
     const nCards = grouped.get(nid) || [];
     const total = nCards.length;
     const seen = nCards.filter(c => Number(state.cards?.[c.id]?.reps || 0) > 0).length;
@@ -432,7 +441,7 @@ function computeDagState(cards) {
   const gHealthy = gCands.filter(s => !s.throttled);
   frontier.push(...(gHealthy.length ? gHealthy.slice(0, MAX_ACTIVE_GRAMMAR) : gCands.slice(0, 1)));
 
-  for (const tr of ['W', 'C', 'A']) {
+  for (const tr of ['W', 'C', 'A', 'T']) {
     const tCands = allStats
       .filter(s => s.track === tr && s.unlocked && s.unseen > 0)
       .sort(compareNodePriority);
@@ -448,6 +457,7 @@ function computeDagState(cards) {
 
   const nonEmptyCore = CORE_NODES.map(([nid]) => stats.get(nid)).filter(s => s.total > 0);
   const masteredCore = nonEmptyCore.filter(s => s.mastered).length;
+  const tatoebaWavesMastered = tatoebaIds.filter(tid => stats.get(tid)?.mastered).length;
   const unlockedCards = allStats.filter(s => s.unlocked && s.total > 0).reduce((acc, s) => acc + s.total, 0);
   const throttledNodes = allStats.filter(s => s.unlocked && s.unseen > 0 && s.throttled).map(s => s.label);
 
@@ -458,6 +468,7 @@ function computeDagState(cards) {
     pickNodes,
     masteredCore,
     totalCore: nonEmptyCore.length,
+    tatoebaWavesMastered,
     unlockedCards,
     totalCards: cards.length,
     throttledNodes,
@@ -471,7 +482,9 @@ function applyPlanUi() {
   if (isAuto) {
     if (allCards.length) {
       const prog = computeDagState(allCards);
-      btn.textContent = `Auto · ${prog.masteredCore}/${prog.totalCore}`;
+      btn.textContent = (prog.masteredCore >= prog.totalCore && prog.tatoebaWavesMastered > 0)
+        ? `Auto · +T${prog.tatoebaWavesMastered}`
+        : `Auto · ${prog.masteredCore}/${prog.totalCore}`;
       const activeText = prog.frontier
         .map(n => `${n.label} ${n.solid}/${n.total}${n.throttled ? ' ⏸' : ''}`)
         .join(' · ');

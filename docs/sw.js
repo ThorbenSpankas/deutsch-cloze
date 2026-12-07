@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deutsch-cloze-v2';
+const CACHE_NAME = 'deutsch-cloze-v3';
 const ASSETS = [
   './',
   './index.html',
