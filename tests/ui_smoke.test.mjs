@@ -182,7 +182,7 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     assert.ok(elements.get('map-stop-preview').innerHTML.includes('Navidad'));
     window.toggleAmbientDrawer();
     window.setAmbientMode('kamin');
-    assert.ok(elements.get('btn-ambient-pill').innerHTML.includes('Chimenea'));
+    assert.ok(elements.get('btn-ambient-pill').innerHTML.includes('K-Means'));
     window.setAmbientMode('off');
     window.toggleStoryChapters();
     assert.ok(elements.get('story-chapters').innerHTML.includes('Oldenburg'));

@@ -74,6 +74,31 @@
     <line x1="56" y1="0" x2="56" y2="104" stroke="#5e3d28" stroke-width="5"/>
     <line x1="0" y1="52" x2="112" y2="52" stroke="#5e3d28" stroke-width="5"/>
     <rect x="-8" y="104" width="128" height="10" rx="3" fill="#704a30"/>
+    <!-- Mr. & Mr. Pflanze sitting happily on the sunny/cozy windowsill! -->
+    <g transform="translate(8, 72)">
+      <!-- Left: Mr. Pflanze I -->
+      <path d="M6 20 L22 20 L19 32 L9 32 Z" fill="#c76642" stroke="#6e321e" stroke-width="1.2"/>
+      <ellipse cx="14" cy="14" rx="5" ry="9" fill="#4f8a57" transform="rotate(-18 14 14)"/>
+      <ellipse cx="15" cy="13" rx="5" ry="9" fill="#63a368" transform="rotate(20 15 13)"/>
+      <circle cx="11.5" cy="25" r="1.2" fill="#2c1a0e"/>
+      <circle cx="16.5" cy="25" r="1.2" fill="#2c1a0e"/>
+      <path d="M12.5 28 Q14 29.5 15.5 28" fill="none" stroke="#2c1a0e" stroke-width="1.1" stroke-linecap="round"/>
+      <!-- Tiny bowtie -->
+      <polygon points="11,31 14,29.5 14,32.5" fill="#0f3a73"/>
+      <polygon points="17,31 14,29.5 14,32.5" fill="#0f3a73"/>
+    </g>
+    <g transform="translate(74, 72)">
+      <!-- Right: Mr. Pflanze II -->
+      <path d="M6 20 L22 20 L19 32 L9 32 Z" fill="#b85b3a" stroke="#6e321e" stroke-width="1.2"/>
+      <ellipse cx="13" cy="13" rx="4.8" ry="9.5" fill="#599660" transform="rotate(-22 13 13)"/>
+      <ellipse cx="16" cy="14" rx="4.8" ry="9" fill="#3f7346" transform="rotate(24 16 14)"/>
+      <circle cx="11.5" cy="25" r="1.2" fill="#2c1a0e"/>
+      <circle cx="16.5" cy="25" r="1.2" fill="#2c1a0e"/>
+      <path d="M12.5 28 Q14 29.5 15.5 28" fill="none" stroke="#2c1a0e" stroke-width="1.1" stroke-linecap="round"/>
+      <!-- Tiny ochre bowtie -->
+      <polygon points="11,31 14,29.5 14,32.5" fill="#e0af68"/>
+      <polygon points="17,31 14,29.5 14,32.5" fill="#e0af68"/>
+    </g>
   </g>
 
   <!-- Stone Fireplace (Center) -->
@@ -93,6 +118,9 @@
     </g>
     <!-- Wooden mantel shelf with pine garland & candles -->
     <rect x="210" y="128" width="220" height="18" rx="5" fill="#7c5033" stroke="#3c2416" stroke-width="2"/>
+    <!-- Little brass nameplate on Kamin "K-Means" -->
+    <rect x="292" y="131" width="56" height="12" rx="3" fill="#d9b25f" stroke="#5e4118" stroke-width="1"/>
+    <text x="320" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#2b1b0a">K-Means</text>
     <path d="M222 146 Q256 164 290 146 Q320 165 352 146 Q386 164 418 146" fill="none" stroke="#2f5a38" stroke-width="9" stroke-linecap="round"/>
     <circle cx="256" cy="154" r="3.5" fill="#e65345" class="tw1"/>
     <circle cx="320" cy="155" r="3.5" fill="#f7c85c" class="tw2"/>

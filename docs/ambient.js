@@ -6,7 +6,7 @@ export const AMBIENT_MODES = [
   { id: 'ocean', icon: '🌊', label: 'Nordsee · Juist', desc: 'Olas suaves y brisa marina', particle: 'sparkles' },
   { id: 'rain', icon: '🌧️', label: 'Lluvia en Oldenburg', desc: 'Lluvia cálida en la ventana', particle: 'rain' },
   { id: 'heide', icon: '🌸', label: 'Heide & Schlossgarten', desc: 'Brisa entre árboles y campanillas suaves', particle: 'petals' },
-  { id: 'kamin', icon: '🔥', label: 'Chimenea · Almtal', desc: 'Fuego acogedor de cabaña alpina', particle: 'snow' },
+  { id: 'kamin', icon: '🔥', label: 'Kamin «K-Means»', desc: 'Fuego acogedor del kamin K-Means', particle: 'snow' },
 ];
 
 export function suggestAmbientForCard(card) {

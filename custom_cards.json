@@ -249,8 +249,8 @@
     "cefr": "B1",
     "target": "spielt",
     "hint": "tocar un instrumento (3.ª sg., presente)",
-    "sentence": "Bombonig ____ sanfte Melodien auf der Gitarre, während Fidelio friedlich am Ofen döst.",
-    "translation": "Bombonig toca melodías suaves en la guitarra mientras Fidelio dormita en paz junto a la estufa."
+    "sentence": "Neben unseren Zimmerpflanzen Mr. und Mr. Pflanze ____ Bombonig sanfte Melodien auf der Gitarre.",
+    "translation": "Junto a nuestras plantas Mr. y Mr. Pflanze, Bombonig toca melodías suaves en la guitarra."
   },
   {
     "id": "story_06_04",
@@ -326,8 +326,8 @@
     "cefr": "B1",
     "target": "Kamin",
     "hint": "chimenea (masc.)",
-    "sentence": "Fidelio rollt sich satt und zufrieden auf dem weichen Teppich direkt vor dem ____ zusammen.",
-    "translation": "Fidelio se acurruca satisfecho y feliz sobre la suave alfombra justo delante de la chimenea."
+    "sentence": "Fidelio rollt sich satt und zufrieden auf dem weichen Teppich direkt vor dem ____ «K-Means» zusammen.",
+    "translation": "Fidelio se acurruca satisfecho y feliz sobre la suave alfombra justo delante de la chimenea «K-Means»."
   },
   {
     "id": "story_08_03",
