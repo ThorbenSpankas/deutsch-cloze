@@ -1,9 +1,22 @@
-# Deutsch Cloze · FSRS (Spanisch → Deutsch)
+# Deutsch Cloze · FSRS-6 (Spanisch → Deutsch)
 
-App móvil (Google Phone / Android Chrome PWA) para practicar alemán por huecos (**ES → DE**) con **4.467 tarjetas** (`667` núcleo estructurado + `3.800` frases reales A2–C1), **FSRS-5**, **árbol asíncrono multi-ruta (KST + regla del 85 %)** y almacenamiento 100 % local offline.
+App móvil (Android Chrome / iPhone Safari PWA) para practicar alemán por huecos y traducción (**ES → DE**) con **4.467 tarjetas**, **FSRS-6 exacto**, **nivel adaptativo A1–C1**, **12 temas ilustrados ordenables**, teclado rápido `ä/ö/ü/ß`, pronunciación `de-DE` y almacenamiento 100 % local offline.
 
-- **PWA (Android / Google Phone):** `https://thorbenspankas.github.io/deutsch-cloze/`
-- **Actualizar o añadir frases:** editar `custom_cards.json` (o ejecutar `build_deck.py` / `import_tatoeba.py` / `export_static.py`) y hacer push a `main`.
+- **PWA (Móvil y navegador):** `https://thorbenspankas.github.io/deutsch-cloze/`
+- **Actualizar desde el móvil:** la PWA comprueba nuevas versiones automáticamente al abrirse con conexión (via Service Worker) y también desde **⚙ → Actualizar app y tarjetas** (o **Recarga limpia**, conservando tu progreso local).
+
+## Novedades v2.0
+- **Nivel adaptativo (A1–C1) y test rápido:** elige tu nivel inicial o haz el test adaptativo de 8 preguntas (`docs/level.js`). La app ajusta dinámicamente la dificultad (`i+1` cuando aciertas ≥ 85 %, refuerzo `i-1` cuando bajas de 62 %) con histéresis suave para subir o bajar de nivel sin saltos bruscos.
+- **12 temas ilustrados con ordenación y filtros:** todas las tarjetas (núcleo + 3.800 frases Tatoeba) están clasificadas en 12 temas (`tools/classify_topics.py` → `docs/topics.json` + ilustraciones en `docs/img/*.webp`). Ordena por *Recomendado*, *Más débiles*, *Pendientes hoy*, *Nivel A1↔C1*, *Progreso*, *Cantidad* o *A–Z*, filtra por nivel CEFR y despliega subtemas (p. ej. bloques de Gramática).
+- **FSRS-6 exacto + salud por tema:** paridad 1:1 con `py-fsrs` (`docs/fsrs.js`), meta diaria configurable (15/30/50 nuevas + botón `+10`), refuerzo en temas débiles (`×0,7`, booster `R < 0,85`) y aceleración en temas fuertes (`×1,15`).
+- **Mejor experiencia diaria:** pista contextual visible sin penalización, pista progresiva de letras, teclas rápidas `ä ö ü ß`, tolerancia a diéresis/errores tipográficos, botón **«También era correcto ✓»** para variantes válidas, modo traducción **ES → DE** en tarjetas conocidas y audio alemán (`🔊`).
+
+## Actualizar datos y tests
+```bash
+python3 export_static.py
+node --test tests/*.test.mjs
+.venv/bin/python tests/test_fsrs_parity.py
+```
 
 ## Licencias de datos
 - Frases de expansión (`t_*`): [Tatoeba](https://tatoeba.org/) vía OPUS (`de-es`), licencia **CC-BY 2.0 FR**.

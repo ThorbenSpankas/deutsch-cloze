@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Export deutsch_fsrs.db + custom_cards.json into public docs/cards.json."""
+"""Export deutsch_fsrs.db + custom_cards.json into public docs/cards.json and docs/topics.json."""
 
 from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.classify_topics import TOPICS, classify_card
+
 DB_PATH = ROOT / "deutsch_fsrs.db"
 CUSTOM_PATH = ROOT / "custom_cards.json"
 OUT_PATH = ROOT / "docs" / "cards.json"
+TOPICS_OUT_PATH = ROOT / "docs" / "topics.json"
 
 
 def collect_cards() -> list[dict[str, str]]:
@@ -31,17 +38,17 @@ def collect_cards() -> list[dict[str, str]]:
                 continue
             slug = r["slug"]
             seen_slugs.add(slug)
-            cards.append(
-                {
-                    "id": slug,
-                    "category": r["category"],
-                    "cefr": r["cefr"],
-                    "target": r["target"],
-                    "hint": r["hint"],
-                    "sentence": sent,
-                    "translation": (r["default_translation"] or r["hint"]).strip(),
-                }
-            )
+            card = {
+                "id": slug,
+                "category": r["category"],
+                "cefr": r["cefr"],
+                "target": r["target"],
+                "hint": r["hint"],
+                "sentence": sent,
+                "translation": (r["default_translation"] or r["hint"]).strip(),
+            }
+            card["topic"] = classify_card(card)
+            cards.append(card)
 
     if CUSTOM_PATH.exists():
         custom = json.loads(CUSTOM_PATH.read_text(encoding="utf-8"))
@@ -50,17 +57,17 @@ def collect_cards() -> list[dict[str, str]]:
             if slug in seen_slugs or "____" not in item.get("sentence", ""):
                 continue
             seen_slugs.add(slug)
-            cards.append(
-                {
-                    "id": slug,
-                    "category": item.get("category", "Clases"),
-                    "cefr": item.get("cefr", "B1"),
-                    "target": item["target"].strip(),
-                    "hint": item.get("hint", "").strip(),
-                    "sentence": item["sentence"].strip(),
-                    "translation": item.get("translation", item.get("hint", "")).strip(),
-                }
-            )
+            card = {
+                "id": slug,
+                "category": item.get("category", "Clases"),
+                "cefr": item.get("cefr", "B1"),
+                "target": item["target"].strip(),
+                "hint": item.get("hint", "").strip(),
+                "sentence": item["sentence"].strip(),
+                "translation": item.get("translation", item.get("hint", "")).strip(),
+            }
+            card["topic"] = item.get("topic") or classify_card(card)
+            cards.append(card)
 
     return cards
 
@@ -72,7 +79,12 @@ def main() -> None:
         json.dumps(cards, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    TOPICS_OUT_PATH.write_text(
+        json.dumps(TOPICS, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(f"Exported {len(cards)} cards -> {OUT_PATH} ({OUT_PATH.stat().st_size / 1024:.1f} KB)")
+    print(f"Exported {len(TOPICS)} topics -> {TOPICS_OUT_PATH}")
 
 
 if __name__ == "__main__":

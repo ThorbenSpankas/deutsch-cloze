@@ -1,0 +1,86 @@
+[
+  {
+    "id": "grammatik",
+    "title": "Gramática",
+    "de": "Grammatik & Struktur",
+    "desc": "Verbos, artículos, casos, tiempos y sintaxis alemana",
+    "image": "img/topic_grammatik.webp"
+  },
+  {
+    "id": "alltag",
+    "title": "Vida diaria y hogar",
+    "de": "Alltag & Zuhause",
+    "desc": "Casa, rutinas, compras cotidianas y acciones del día a día",
+    "image": "img/topic_alltag.webp"
+  },
+  {
+    "id": "essen",
+    "title": "Comida y bebida",
+    "de": "Essen & Trinken",
+    "desc": "Café, cocina, restaurantes, recetas y bebidas",
+    "image": "img/topic_essen.webp"
+  },
+  {
+    "id": "reisen",
+    "title": "Viajes y transporte",
+    "de": "Reisen & Verkehr",
+    "desc": "Trenes, vuelos, ciudad, hoteles, direcciones y vacaciones",
+    "image": "img/topic_reisen.webp"
+  },
+  {
+    "id": "arbeit",
+    "title": "Trabajo y estudio",
+    "de": "Arbeit, Büro & Studium",
+    "desc": "Oficina, e-mails, universidad, idiomas, dinero y proyectos",
+    "image": "img/topic_arbeit.webp"
+  },
+  {
+    "id": "menschen",
+    "title": "Personas y familia",
+    "de": "Menschen & Familie",
+    "desc": "Familia, amigos, pareja, emociones y conversación",
+    "image": "img/topic_menschen.webp"
+  },
+  {
+    "id": "gesundheit",
+    "title": "Salud y cuerpo",
+    "de": "Gesundheit & Körper",
+    "desc": "Médico, bienestar, sueño, deporte, cuerpo y ropa",
+    "image": "img/topic_gesundheit.webp"
+  },
+  {
+    "id": "freizeit",
+    "title": "Ocio y cultura",
+    "de": "Freizeit & Kultur",
+    "desc": "Cine, libros, música, arte, aficiones y tecnología",
+    "image": "img/topic_freizeit.webp"
+  },
+  {
+    "id": "natur",
+    "title": "Naturaleza y clima",
+    "de": "Natur, Wetter & Tiere",
+    "desc": "Tiempo atmosférico, estaciones, animales y paisajes",
+    "image": "img/topic_natur.webp"
+  },
+  {
+    "id": "deutschland",
+    "title": "Alemania y trámites",
+    "de": "Leben in Deutschland",
+    "desc": "Bürgeramt, alquiler, Pfand, costumbres y burocracia",
+    "image": "img/topic_deutschland.webp"
+  },
+  {
+    "id": "ausdruecke",
+    "title": "Expresiones y trampas",
+    "de": "Ausdrücke & Falsche Freunde",
+    "desc": "Diálogos reales, partículas modales y falsos amigos ES→DE",
+    "image": "img/topic_ausdruecke.webp"
+  },
+  {
+    "id": "gesellschaft",
+    "title": "Ideas, tiempo y sociedad",
+    "de": "Wissen, Zeit & Gesellschaft",
+    "desc": "Opiniones, tiempo, decisiones, sociedad y pensamiento",
+    "image": "img/topic_gesellschaft.webp"
+  }
+]

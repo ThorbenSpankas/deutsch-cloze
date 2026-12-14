@@ -1,0 +1,167 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
+const DOCS = path.join(ROOT, 'docs');
+
+function makeElement(id = '', tag = 'div') {
+  const classes = new Set();
+  const children = [];
+  const attrs = new Map();
+  return {
+    id,
+    tagName: tag.toUpperCase(),
+    style: {},
+    dataset: {},
+    value: '',
+    checked: false,
+    disabled: false,
+    textContent: '',
+    _innerHTML: '',
+    get innerHTML() { return this._innerHTML; },
+    set innerHTML(v) { this._innerHTML = String(v); children.length = 0; },
+    children,
+    classList: {
+      add: (...cs) => cs.forEach(c => classes.add(c)),
+      remove: (...cs) => cs.forEach(c => classes.delete(c)),
+      toggle: (c, force) => (force === undefined ? (classes.has(c) ? classes.delete(c) : classes.add(c)) : (force ? classes.add(c) : classes.delete(c))),
+      contains: (c) => classes.has(c),
+    },
+    get className() { return [...classes].join(' '); },
+    set className(v) { classes.clear(); String(v).split(/\s+/).filter(Boolean).forEach(c => classes.add(c)); },
+    setAttribute: (k, v) => attrs.set(k, String(v)),
+    getAttribute: (k) => attrs.get(k) ?? null,
+    removeAttribute: (k) => attrs.delete(k),
+    appendChild: (node) => { children.push(node); if (node?.id) elements.set(node.id, node); return node; },
+    focus: () => {},
+    setSelectionRange: () => {},
+    click: () => {},
+  };
+}
+
+const elements = new Map();
+
+test('index.html inline module boots, renders cards, sorts topics, runs placement, and grades answers cleanly', async () => {
+  const html = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+  const scriptMatch = html.match(/<script type="module">([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch, 'Inline module script missing');
+
+  // Seed all static HTML IDs into fake DOM
+  elements.clear();
+  for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
+    const id = m[1];
+    elements.set(id, makeElement(id));
+  }
+  elements.get('cfg-daily-limit').value = '30';
+  elements.get('cfg-show-images').checked = true;
+  elements.get('cfg-translate-mode').checked = true;
+  elements.get('topic-sort').value = 'recommended';
+
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+  };
+  globalThis.window = {
+    addEventListener: () => {},
+    matchMedia: () => ({ matches: true, addEventListener: () => {} }),
+  };
+  globalThis.document = {
+    hidden: false,
+    documentElement: makeElement('html', 'html'),
+    getElementById: (id) => elements.get(id) || null,
+    querySelectorAll: () => [],
+    createElement: (tag) => makeElement('', tag),
+    createTextNode: (text) => ({ textContent: String(text) }),
+    addEventListener: () => {},
+  };
+  globalThis.fetch = async (url) => {
+    const fname = String(url).replace(/^\.\//, '');
+    const data = fs.readFileSync(path.join(DOCS, fname), 'utf8');
+    return { ok: true, json: async () => JSON.parse(data) };
+  };
+
+  // Rewrite relative imports inside inline script to absolute file URLs in docs/
+  const rewritten = scriptMatch[1].replace(
+    /from\s+'\.\/([^']+)'/g,
+    (_, file) => `from '${pathToFileURL(path.join(DOCS, file)).href}'`
+  );
+  const tmpFile = path.join(ROOT, 'tests', '.tmp_index_smoke.mjs');
+  fs.writeFileSync(tmpFile, rewritten, 'utf8');
+
+  try {
+    await import(pathToFileURL(tmpFile).href + `?t=${Date.now()}`);
+
+    // 1. App booted, rendered initial card & onboarding
+    assert.equal(elements.get('onboard-card').style.display, 'block');
+    assert.ok(elements.get('cloze-input'), 'Cloze input rendered');
+    assert.equal(elements.get('badge-topics').textContent, '12');
+
+    // 2. Pick B1 starting level -> hides onboarding & updates header pill
+    window.pickInitialLevel('B1');
+    assert.equal(elements.get('onboard-card').style.display, 'none');
+    assert.ok(elements.get('btn-level-pill').textContent.includes('B1'));
+
+    // 3. Switch to Topics tab & test every sort mode + search + CEFR filter
+    window.switchTab('topics');
+    const grid = elements.get('topics-grid');
+    assert.ok(grid.innerHTML.includes('Comida y bebida'), 'Topics grid rendered');
+    assert.ok(grid.innerHTML.includes('img/topic_essen.webp'), 'Nano Banana artwork referenced in grid');
+    elements.get('topic-sort').value = 'level_asc';
+    window.renderTopics();
+    assert.ok(grid.innerHTML.includes('Gramática'));
+    window.setTopicCefrChip('B2');
+    assert.ok(grid.innerHTML.includes('article class="topic-card'));
+    window.setTopicCefrChip('ALL');
+
+    // 4. Select a specific topic -> switches back to practice with active filter chip
+    window.selectTopic('essen');
+    assert.ok(elements.get('active-filters').innerHTML.includes('Comida y bebida'));
+    assert.equal(elements.get('hero-topic-title').textContent, 'Comida y bebida');
+
+    // 5. Submit a wrong answer -> shows override button, then click override -> converts to correct
+    elements.get('cloze-input').value = 'totallywronganswerxyz';
+    window.submitAnswer();
+    assert.equal(elements.get('btn-override').style.display, 'inline-block');
+    window.overrideCorrect();
+    assert.equal(elements.get('btn-override').style.display, 'none');
+    assert.ok(elements.get('fb-text').textContent.startsWith('✓'));
+
+    // 6. Test progressive hint & German special character insertion
+    window.loadNext();
+    window.showHint();
+    assert.ok(elements.get('hint-box').children.length > 0);
+    elements.get('cloze-input').value = '';
+    window.insertChar('ä');
+    assert.ok(['ä', 'Ä'].includes(elements.get('cloze-input').value));
+
+    // 7. Run complete adaptive placement test from start to finish
+    window.startPlacement();
+    assert.equal(elements.get('placement-card').style.display, 'block');
+    for (let i = 0; i < 10; i++) {
+      if (elements.get('placement-card').style.display === 'none') break;
+      window.skipPlacementItem();
+      window.nextPlacementStep();
+    }
+    assert.equal(elements.get('placement-card').style.display, 'none');
+    assert.equal(elements.get('study-card').style.display, 'block');
+    assert.ok(elements.get('btn-level-pill').textContent.includes('A1'));
+
+    // 8. Level view renders all 5 CEFR rows cleanly
+    window.switchTab('level');
+    assert.ok(elements.get('lvl-breakdown').innerHTML.includes('A1'));
+    assert.ok(elements.get('lvl-breakdown').innerHTML.includes('C1'));
+
+    // 9. Settings modal & updateApp work cleanly
+    window.openSettingsModal();
+    await window.updateApp();
+    assert.ok(elements.get('cfg-status').textContent.includes('4467 tarjetas'));
+    window.closeSettingsModal();
+  } finally {
+    fs.rmSync(tmpFile, { force: true });
+  }
+});

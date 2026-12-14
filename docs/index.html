@@ -20,8 +20,8 @@
     --bg2: #24283b;
     --bg3: #292e42;
     --fg: #c0caf5;
-    --sentence-fg: #d5ddff;
-    --muted: #7882ab;
+    --sentence-fg: #e2e8ff;
+    --muted: #8b95bf;
     --blue: #7aa2f7;
     --btn-primary-fg: #13141c;
     --green: #9ece6a;
@@ -30,21 +30,22 @@
     --purple: #bb9af7;
     --cyan: #7dcfff;
     --border: #3b4261;
-    --shadow: 0 10px 30px rgba(0,0,0,0.28);
-    --ok-bg: rgba(158,206,106,0.12);
-    --mid-bg: rgba(224,175,104,0.12);
-    --err-bg: rgba(247,118,142,0.14);
-    --focus-ring: rgba(187,154,247,0.25);
+    --shadow: 0 12px 32px rgba(0,0,0,0.32);
+    --ok-bg: rgba(158,206,106,0.13);
+    --mid-bg: rgba(224,175,104,0.14);
+    --err-bg: rgba(247,118,142,0.15);
+    --focus-ring: rgba(187,154,247,0.28);
     --btn-hover-filter: brightness(1.12);
+    --scrim: linear-gradient(180deg, rgba(16,18,28,0.10) 0%, rgba(16,18,28,0.78) 100%);
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
       --bg: #eae5d7;
       --bg2: #f4f0e4;
-      --bg3: #dfdacb;
+      --bg3: #e3decb;
       --fg: #1a1917;
-      --sentence-fg: #000000;
-      --muted: #33312e;
+      --sentence-fg: #11100e;
+      --muted: #545049;
       --blue: #0f3a73;
       --btn-primary-fg: #f4f0e4;
       --green: #265208;
@@ -53,21 +54,22 @@
       --purple: #7d1a52;
       --cyan: #08524c;
       --border: #cbc5b4;
-      --shadow: 0 4px 16px rgba(26,25,23,0.06);
+      --shadow: 0 6px 20px rgba(26,25,23,0.08);
       --ok-bg: rgba(38,82,8,0.10);
       --mid-bg: rgba(110,75,0,0.10);
       --err-bg: rgba(140,24,16,0.09);
       --focus-ring: rgba(15,58,115,0.18);
-      --btn-hover-filter: brightness(0.94);
+      --btn-hover-filter: brightness(0.95);
+      --scrim: linear-gradient(180deg, rgba(20,18,14,0.06) 0%, rgba(20,18,14,0.74) 100%);
     }
   }
   :root[data-theme="light"] {
     --bg: #eae5d7;
     --bg2: #f4f0e4;
-    --bg3: #dfdacb;
+    --bg3: #e3decb;
     --fg: #1a1917;
-    --sentence-fg: #000000;
-    --muted: #33312e;
+    --sentence-fg: #11100e;
+    --muted: #545049;
     --blue: #0f3a73;
     --btn-primary-fg: #f4f0e4;
     --green: #265208;
@@ -76,42 +78,57 @@
     --purple: #7d1a52;
     --cyan: #08524c;
     --border: #cbc5b4;
-    --shadow: 0 4px 16px rgba(26,25,23,0.06);
+    --shadow: 0 6px 20px rgba(26,25,23,0.08);
     --ok-bg: rgba(38,82,8,0.10);
     --mid-bg: rgba(110,75,0,0.10);
     --err-bg: rgba(140,24,16,0.09);
     --focus-ring: rgba(15,58,115,0.18);
-    --btn-hover-filter: brightness(0.94);
+    --btn-hover-filter: brightness(0.95);
+    --scrim: linear-gradient(180deg, rgba(20,18,14,0.06) 0%, rgba(20,18,14,0.74) 100%);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg);
     color: var(--fg);
     font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
     min-height: 100dvh;
-    padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
     line-height: 1.5;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     -webkit-tap-highlight-color: transparent;
   }
-  .shell { max-width: 640px; width: 100%; margin: 0 auto; }
+  .shell { max-width: 720px; width: 100%; margin: 0 auto; }
 
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
-    padding: 0 4px;
-    gap: 10px;
+    margin-bottom: 10px;
+    padding: 0 2px;
+    gap: 8px;
   }
-  .brand { font-size: 1rem; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
-  .top-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .brand {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--sentence-fg);
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--yellow), var(--red));
+    display: inline-block;
+  }
+  .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
   .pill {
     font-family: inherit;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 650;
     padding: 5px 10px;
     border-radius: 999px;
     background: transparent;
@@ -119,31 +136,225 @@
     color: var(--muted);
     cursor: pointer;
     transition: 0.12s;
+    white-space: nowrap;
   }
   .pill:hover { filter: var(--btn-hover-filter); }
+  .pill.accent { color: var(--blue); border-color: var(--blue); }
+  .pill.ok { color: var(--green); border-color: var(--green); }
+  .pill.warn { color: var(--red); border-color: var(--red); }
 
+  /* Segmented Navigation Tabs */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 4px;
+    margin-bottom: 14px;
+  }
+  .nav-tab {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 650;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: 0.14s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .nav-tab.active {
+    background: var(--blue);
+    color: var(--btn-primary-fg);
+  }
+  .tab-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(128,128,128,0.18);
+  }
+  .nav-tab.active .tab-badge {
+    background: rgba(255,255,255,0.22);
+    color: var(--btn-primary-fg);
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Active filter chips strip */
+  .active-filters {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .active-filters.show { display: flex; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 650;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg2);
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    cursor: pointer;
+  }
+  .chip-clear { opacity: 0.8; font-weight: 800; }
+
+  /* Onboarding Banner */
+  .onboard-card {
+    background: var(--bg2);
+    border: 1px solid var(--blue);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .onboard-card h2 { font-size: 1.04rem; color: var(--sentence-fg); margin-bottom: 4px; }
+  .onboard-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+  .level-quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .lvl-btn {
+    padding: 7px 13px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .lvl-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* Main Study Card */
   .card {
     background: var(--bg2);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
+    border-radius: 18px;
+    overflow: hidden;
     box-shadow: var(--shadow);
   }
-  @media (max-width: 600px) {
-    .card { padding: 20px; }
+  .card-hero {
+    position: relative;
+    height: 138px;
+    width: 100%;
+    background: var(--bg3);
+    overflow: hidden;
+  }
+  @media (max-width: 520px) {
+    .card-hero { height: 112px; }
+  }
+  .card-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+  .card-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--scrim);
+    pointer-events: none;
+  }
+  .hero-overlay {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 10px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .hero-topic {
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.55);
+    line-height: 1.25;
+  }
+  .hero-sub {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+  }
+  .hero-right { display: flex; gap: 6px; align-items: center; }
+  .hero-badge {
+    background: rgba(16,18,28,0.72);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    font-size: 0.74rem;
+    font-weight: 750;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .audio-btn {
+    background: rgba(16,18,28,0.72);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 999px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .audio-btn-inline {
+    background: var(--bg3);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 0.78rem;
+    cursor: pointer;
   }
 
-  .meta-line { font-size: 0.8rem; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+  .card-body { padding: 20px 22px 18px; }
+  @media (max-width: 520px) { .card-body { padding: 16px 16px 16px; } }
+
+  .meta-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
   .sentence-box {
-    font-size: 1.42rem;
-    line-height: 1.75;
-    margin: 6px 0 18px;
+    font-size: 1.38rem;
+    line-height: 1.72;
+    margin: 4px 0 12px;
     color: var(--sentence-fg);
     font-weight: 500;
+    word-break: break-word;
   }
+  @media (max-width: 520px) { .sentence-box { font-size: 1.24rem; } }
+
   .cloze-input {
     font-family: inherit;
-    font-size: 1.25rem;
+    font-size: 1.18rem;
     font-weight: 700;
     background: var(--bg);
     color: var(--blue);
@@ -151,36 +362,79 @@
     border-radius: 10px;
     padding: 4px 10px;
     width: 170px;
+    max-width: 100%;
     text-align: center;
     outline: none;
     transition: border-color 0.15s;
+    vertical-align: baseline;
   }
-  .cloze-input::placeholder { color: var(--muted); opacity: 0.65; }
+  .cloze-input.full {
+    width: 100%;
+    text-align: left;
+    padding: 9px 12px;
+    margin-top: 8px;
+    font-size: 1.05rem;
+  }
+  .cloze-input::placeholder { color: var(--muted); opacity: 0.6; }
   .cloze-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px var(--focus-ring); }
   .cloze-input.ok { border-color: var(--green); color: var(--green); }
+  .cloze-input.mid { border-color: var(--yellow); color: var(--yellow); }
   .cloze-input.err { border-color: var(--red); color: var(--red); }
 
-  .hint-box { font-size: 0.92rem; color: var(--muted); min-height: 22px; margin-bottom: 16px; }
-  .hint-box span { color: var(--yellow); font-weight: 600; }
+  .cue-box {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    line-height: 1.4;
+  }
+  .cue-box strong { color: var(--fg); font-weight: 650; }
+  .hint-box { font-size: 0.88rem; color: var(--muted); min-height: 20px; margin-bottom: 10px; }
+  .hint-box span { color: var(--yellow); font-weight: 650; }
 
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .umlaut-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .umlaut-btn {
+    min-width: 40px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    cursor: pointer;
+    user-select: none;
+  }
+  .umlaut-btn:active { transform: scale(0.95); border-color: var(--blue); }
+  .umlaut-label { font-size: 0.72rem; color: var(--muted); margin-left: 4px; }
+
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   button {
     font-family: inherit;
-    font-size: 0.92rem;
-    font-weight: 600;
+    font-size: 0.9rem;
+    font-weight: 650;
     cursor: pointer;
     border-radius: 11px;
     border: 1px solid var(--border);
-    padding: 11px 16px;
+    padding: 10px 15px;
     background: var(--bg3);
     color: var(--fg);
     transition: 0.12s;
   }
   button:hover { filter: var(--btn-hover-filter); }
   button.primary { background: var(--blue); color: var(--btn-primary-fg); border-color: var(--blue); }
+  button.good-btn { background: var(--ok-bg); color: var(--green); border-color: var(--green); }
 
   .feedback {
-    margin-top: 16px;
+    margin-top: 14px;
     padding: 12px 14px;
     border-radius: 12px;
     display: none;
@@ -189,13 +443,295 @@
     border: 1px solid var(--border);
   }
   .feedback.ok { display: block; background: var(--ok-bg); border-color: var(--green); color: var(--green); }
+  .feedback.mid { display: block; background: var(--mid-bg); border-color: var(--yellow); color: var(--yellow); }
   .feedback.err { display: block; background: var(--err-bg); border-color: var(--red); color: var(--red); }
-  .fb-meta { font-size: 0.78rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
+  .fb-trans { font-size: 0.86rem; font-weight: 500; color: var(--fg); margin-top: 5px; }
+  .fb-meta { font-size: 0.76rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
 
+  .card-footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  /* Topics Explorer View */
+  .topics-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .toolbar-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .toolbar-row input, .toolbar-row select {
+    font-family: inherit;
+    font-size: 0.86rem;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--bg2);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    outline: none;
+  }
+  .toolbar-row input { flex: 1 1 180px; }
+  .toolbar-row select { flex: 0 1 210px; }
+  .toolbar-row input:focus, .toolbar-row select:focus { border-color: var(--blue); }
+
+  .cefr-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .cefr-chip {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .cefr-chip.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--btn-primary-fg);
+  }
+
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 580px) {
+    .topics-grid { grid-template-columns: 1fr; }
+  }
+  .topic-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.14s, border-color 0.14s;
+  }
+  .topic-card:hover { border-color: var(--blue); }
+  .topic-card.selected { border-color: var(--blue); box-shadow: 0 0 0 2px var(--focus-ring); }
+  .topic-img-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--bg3);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .topic-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .topic-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--scrim);
+  }
+  .topic-img-badges {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .topic-badge {
+    font-size: 0.71rem;
+    font-weight: 750;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(16,18,28,0.75);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .topic-badge.weak { background: rgba(190,34,54,0.88); }
+  .topic-badge.strong { background: rgba(45,112,35,0.88); }
+  .topic-badge.due { background: rgba(25,75,160,0.9); }
+
+  .topic-content { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; }
+  .topic-title { font-size: 0.98rem; font-weight: 750; color: var(--sentence-fg); line-height: 1.25; }
+  .topic-de { font-size: 0.77rem; color: var(--blue); font-weight: 600; margin-bottom: 4px; }
+  .topic-desc { font-size: 0.79rem; color: var(--muted); margin-bottom: 10px; line-height: 1.38; flex: 1; }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--bg3);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .topic-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .topic-actions { display: flex; gap: 6px; }
+  .topic-actions button { padding: 7px 11px; font-size: 0.8rem; border-radius: 9px; }
+  .subtopics-list {
+    display: none;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    gap: 5px;
+    flex-direction: column;
+  }
+  .subtopics-list.open { display: flex; }
+  .subtopic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.77rem;
+    color: var(--fg);
+    cursor: pointer;
+    text-align: left;
+  }
+  .subtopic-item:hover { border-color: var(--blue); }
+
+  /* Level & Placement View */
+  .panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .panel h3 { font-size: 1rem; color: var(--sentence-fg); margin-bottom: 6px; }
+  .panel p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+  .level-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .level-big {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .level-code {
+    font-size: 2rem;
+    font-weight: 850;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .level-name { font-size: 0.96rem; font-weight: 700; color: var(--sentence-fg); }
+
+  .cefr-scale {
+    position: relative;
+    margin: 14px 0 10px;
+  }
+  .cefr-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--bg3);
+    overflow: hidden;
+  }
+  .cefr-track-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--blue), var(--purple));
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .cefr-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .cefr-labels span.cur { color: var(--blue); }
+
+  .level-row {
+    display: grid;
+    grid-template-columns: 46px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .level-row:last-child { border-bottom: none; }
+  .level-row-code {
+    font-size: 0.92rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 5px 0;
+    border-radius: 9px;
+    background: var(--bg3);
+    color: var(--sentence-fg);
+  }
+  .level-row-code.active { background: var(--blue); color: var(--btn-primary-fg); }
+  .level-row-meta { font-size: 0.77rem; color: var(--muted); }
+
+  .health-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  /* Toast notification for adaptive level up/down */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--bg2);
+    color: var(--sentence-fg);
+    border: 1px solid var(--blue);
+    box-shadow: var(--shadow);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s, transform 0.22s;
+    z-index: 200;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.52);
+    background: rgba(0,0,0,0.55);
     display: none;
     align-items: center;
     justify-content: center;
@@ -205,7 +741,9 @@
   .modal-backdrop.open { display: flex; }
   .modal {
     width: 100%;
-    max-width: 440px;
+    max-width: 460px;
+    max-height: 88dvh;
+    overflow-y: auto;
     background: var(--bg2);
     color: var(--fg);
     border: 1px solid var(--border);
@@ -213,24 +751,38 @@
     padding: 20px;
     box-shadow: var(--shadow);
   }
-  .modal h3 { font-size: 1rem; margin-bottom: 6px; color: var(--sentence-fg); }
-  .modal p { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
-  .modal label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
-  .modal input, .modal select {
+  .modal h3 { font-size: 1.02rem; margin-bottom: 6px; color: var(--sentence-fg); }
+  .modal p { font-size: 0.83rem; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+  .modal label.field-label { display: block; font-size: 0.78rem; font-weight: 650; color: var(--muted); margin: 10px 0 4px; }
+  .modal select {
     width: 100%;
     padding: 9px 11px;
     border-radius: 10px;
     font-family: inherit;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     background: var(--bg);
     color: var(--fg);
     border: 1px solid var(--border);
     outline: none;
   }
-  .modal input:focus, .modal select:focus { border-color: var(--blue); }
-  .modal a { color: var(--blue); text-decoration: underline; }
-  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .modal-divider { height: 1px; background: var(--border); margin: 14px 0; }
+  .toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .toggle-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .modal-divider { height: 1px; background: var(--border); margin: 13px 0; }
   .modal-status { font-size: 0.8rem; margin-top: 10px; color: var(--muted); min-height: 18px; }
 </style>
 </head>
@@ -238,101 +790,388 @@
 
 <div class="shell">
   <header>
-    <span class="brand">Deutsch</span>
+    <span class="brand" onclick="switchTab('practice')"><span class="brand-dot"></span>Deutsch</span>
     <div class="top-actions">
-      <button id="btn-install" class="pill" onclick="installApp()" style="display:none;color:var(--green);border-color:var(--green)" title="Instalar app en el móvil">Instalar</button>
-      <button id="btn-plan-toggle" class="pill" onclick="togglePlan()" title="Progresión automática multi-ruta o todas las tarjetas">Auto</button>
+      <button id="btn-install" class="pill ok" onclick="installApp()" style="display:none" title="Instalar app en el móvil">Instalar</button>
+      <button id="btn-level-pill" class="pill accent" onclick="switchTab('level')" title="Ver y ajustar tu nivel de alemán">Nivel A1 · Auto</button>
       <button id="btn-theme-toggle" class="pill" onclick="toggleTheme()">Light</button>
-      <button id="btn-sync-cfg" class="pill" onclick="openSyncModal()" title="Ajustes y progreso">⚙</button>
+      <button id="btn-sync-cfg" class="pill" onclick="openSettingsModal()" title="Ajustes y actualizar app">⚙</button>
     </div>
   </header>
 
-  <main class="card">
-    <div class="meta-line" id="c-meta">Cargando…</div>
-    <div class="sentence-box" id="sentence-box">Cargando tarjetas…</div>
-    <div class="hint-box" id="hint-box"></div>
+  <nav class="nav-tabs" aria-label="Navegación principal">
+    <button class="nav-tab active" id="tab-practice" onclick="switchTab('practice')">
+      Practicar <span class="tab-badge" id="badge-quota">0/30</span>
+    </button>
+    <button class="nav-tab" id="tab-topics" onclick="switchTab('topics')">
+      Temas <span class="tab-badge" id="badge-topics">12</span>
+    </button>
+    <button class="nav-tab" id="tab-level" onclick="switchTab('level')">
+      Nivel <span class="tab-badge" id="badge-level">A1</span>
+    </button>
+  </nav>
 
-    <div class="actions">
-      <button class="primary" id="btn-submit" onclick="submitAnswer()">Comprobar</button>
-      <button id="btn-hint" onclick="showHint()">Pista</button>
-      <button id="btn-trans" onclick="showTrans()">Traducción</button>
-      <button id="btn-next" onclick="loadNext()" style="display:none">Siguiente</button>
+  <!-- VIEW 1: PRACTICAR -->
+  <section id="view-practice" class="view active">
+    <div class="onboard-card" id="onboard-card" style="display:none">
+      <h2>¿Cuál es tu nivel actual de alemán?</h2>
+      <p>Elige tu punto de partida o haz un test rápido de 1 minuto. Después la app se adapta automáticamente a tu ritmo.</p>
+      <div class="level-quick-row">
+        <button class="lvl-btn" onclick="pickInitialLevel('A1')">A1</button>
+        <button class="lvl-btn" onclick="pickInitialLevel('A2')">A2</button>
+        <button class="lvl-btn" onclick="pickInitialLevel('B1')">B1</button>
+        <button class="lvl-btn" onclick="pickInitialLevel('B2')">B2</button>
+        <button class="lvl-btn" onclick="pickInitialLevel('C1')">C1</button>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="startPlacement()">Test rápido de nivel (1 min)</button>
+        <button onclick="dismissOnboard()">Empezar ya</button>
+      </div>
     </div>
 
-    <div class="feedback" id="feedback">
-      <div id="fb-text"></div>
-      <div class="fb-meta" id="fb-meta"></div>
+    <div class="active-filters" id="active-filters"></div>
+
+    <!-- Placement test card (shown only while test is running) -->
+    <main class="card" id="placement-card" style="display:none">
+      <div class="card-body">
+        <div class="meta-line">
+          <span id="pl-progress">Test de nivel · Pregunta 1 / 8</span>
+          <span id="pl-cefr" class="pill accent" style="cursor:default">A2</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="pl-bar" style="width:12%"></div></div>
+        <div class="sentence-box" id="pl-sentence"></div>
+        <div class="cue-box" id="pl-cue"></div>
+        <div class="umlaut-bar">
+          <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ä','pl-input')">ä</button>
+          <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ö','pl-input')">ö</button>
+          <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ü','pl-input')">ü</button>
+          <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ß','pl-input')">ß</button>
+        </div>
+        <div class="actions">
+          <button class="primary" id="pl-submit" onclick="submitPlacement()">Comprobar</button>
+          <button id="pl-skip" onclick="skipPlacementItem()">No lo sé</button>
+          <button id="pl-next" onclick="nextPlacementStep()" style="display:none">Siguiente</button>
+          <button onclick="cancelPlacement()" style="margin-left:auto">Salir</button>
+        </div>
+        <div class="feedback" id="pl-feedback">
+          <div id="pl-fb-text"></div>
+          <div class="fb-trans" id="pl-fb-trans"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Regular Study Card -->
+    <main class="card" id="study-card">
+      <div class="card-hero" id="card-hero">
+        <img id="hero-img" src="img/topic_alltag.webp" alt="" loading="eager">
+        <div class="hero-overlay">
+          <div class="hero-topic">
+            <span id="hero-topic-title">Cargando…</span>
+            <span class="hero-sub" id="hero-subtopic"></span>
+          </div>
+          <div class="hero-right">
+            <span class="hero-badge" id="hero-cefr">A1</span>
+            <button class="audio-btn" id="btn-audio-hero" onclick="speakCurrent()" title="Escuchar pronunciación en alemán">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="meta-line" id="c-meta-bar" style="display:none">
+          <span id="c-meta">Cargando…</span>
+          <button class="audio-btn-inline" id="btn-audio-inline" onclick="speakCurrent()" title="Escuchar pronunciación">🔊 DE</button>
+        </div>
+
+        <div class="sentence-box" id="sentence-box">Cargando tarjetas…</div>
+        <div class="cue-box" id="cue-box" style="display:none"></div>
+        <div class="hint-box" id="hint-box"></div>
+
+        <div class="umlaut-bar" id="umlaut-bar">
+          <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ä')">ä</button>
+          <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ö')">ö</button>
+          <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ü')">ü</button>
+          <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ß')">ß</button>
+          <span class="umlaut-label">teclas DE</span>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="btn-submit" onclick="submitAnswer()">Comprobar</button>
+          <button id="btn-hint" onclick="showHint()">Pista</button>
+          <button id="btn-trans" onclick="showTrans()">Traducción</button>
+          <button id="btn-next" onclick="loadNext()" style="display:none">Siguiente</button>
+          <button class="good-btn" id="btn-override" onclick="overrideCorrect()" style="display:none">También era correcto ✓</button>
+        </div>
+
+        <div class="feedback" id="feedback">
+          <div id="fb-text"></div>
+          <div class="fb-trans" id="fb-trans"></div>
+          <div class="fb-meta" id="fb-meta"></div>
+        </div>
+
+        <div class="card-footer">
+          <span id="footer-today">Hoy: 0/30 nuevas · 0 repasos</span>
+          <span id="footer-level">Nivel A1 (Auto)</span>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 2: TEMAS -->
+  <section id="view-topics" class="view">
+    <div class="topics-toolbar">
+      <div class="toolbar-row">
+        <input id="topic-search" type="search" placeholder="Buscar tema o gramática (ej. comida, Perfekt, trenes)…" oninput="renderTopics()">
+        <select id="topic-sort" onchange="renderTopics()" aria-label="Ordenar temas">
+          <option value="recommended">Orden: Recomendado</option>
+          <option value="weak">Orden: Más débiles primero</option>
+          <option value="due">Orden: Pendientes hoy</option>
+          <option value="level_asc">Orden: Nivel (A1 → C1)</option>
+          <option value="level_desc">Orden: Nivel (C1 → A1)</option>
+          <option value="progress_asc">Orden: Menor progreso</option>
+          <option value="progress_desc">Orden: Mayor progreso</option>
+          <option value="cards_desc">Orden: Más tarjetas</option>
+          <option value="alpha">Orden: Alfabético (A → Z)</option>
+        </select>
+      </div>
+      <div class="cefr-chips" id="topic-cefr-chips">
+        <button class="cefr-chip active" data-cefr="ALL" onclick="setTopicCefrChip('ALL')">Todos los niveles</button>
+        <button class="cefr-chip" data-cefr="A1" onclick="setTopicCefrChip('A1')">A1</button>
+        <button class="cefr-chip" data-cefr="A2" onclick="setTopicCefrChip('A2')">A2</button>
+        <button class="cefr-chip" data-cefr="B1" onclick="setTopicCefrChip('B1')">B1</button>
+        <button class="cefr-chip" data-cefr="B2" onclick="setTopicCefrChip('B2')">B2</button>
+        <button class="cefr-chip" data-cefr="C1" onclick="setTopicCefrChip('C1')">C1</button>
+      </div>
     </div>
-  </main>
+    <div class="topics-grid" id="topics-grid"></div>
+  </section>
+
+  <!-- VIEW 3: NIVEL -->
+  <section id="view-level" class="view">
+    <div class="panel">
+      <div class="level-hero">
+        <div class="level-big">
+          <span class="level-code" id="lvl-code">A1</span>
+          <div>
+            <div class="level-name" id="lvl-name">Principiante</div>
+            <p id="lvl-desc" style="margin:0"></p>
+          </div>
+        </div>
+        <button class="primary" onclick="startPlacement()">Test de nivel (1 min)</button>
+      </div>
+
+      <div class="cefr-scale">
+        <div class="cefr-track"><div class="cefr-track-fill" id="lvl-scale-fill" style="width:15%"></div></div>
+        <div class="cefr-labels" id="lvl-scale-labels">
+          <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span>
+        </div>
+      </div>
+
+      <p id="lvl-adapt-summary" style="margin-top:8px"></p>
+
+      <div class="cefr-chips" style="margin-top:12px" id="lvl-mode-chips">
+        <button class="cefr-chip active" data-mode="auto" onclick="setLevelMode('auto')">Auto adaptativo</button>
+        <button class="cefr-chip" data-mode="A1" onclick="setLevelMode('A1')">Solo A1</button>
+        <button class="cefr-chip" data-mode="A2" onclick="setLevelMode('A2')">Solo A2</button>
+        <button class="cefr-chip" data-mode="B1" onclick="setLevelMode('B1')">Solo B1</button>
+        <button class="cefr-chip" data-mode="B2" onclick="setLevelMode('B2')">Solo B2</button>
+        <button class="cefr-chip" data-mode="C1" onclick="setLevelMode('C1')">Solo C1</button>
+        <button class="cefr-chip" data-mode="ALL" onclick="setLevelMode('ALL')">Mezclar todos</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Progreso por nivel (A1–C1)</h3>
+      <div id="lvl-breakdown"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Salud por temas</h3>
+      <p>La app acorta los intervalos (×0,7) y hace repasos de refuerzo en temas débiles (&lt; 75 %), y acelera los fuertes (≥ 92 %).</p>
+      <div class="health-pills" id="lvl-health-pills"></div>
+    </div>
+  </section>
 </div>
 
-<div class="modal-backdrop" id="sync-modal" onclick="if(event.target===this)closeSyncModal()">
+<div class="toast" id="toast"></div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-backdrop" id="sync-modal" onclick="if(event.target===this)closeSettingsModal()">
   <div class="modal">
-    <h3>Ajustes</h3>
+    <h3>Ajustes · Deutsch Cloze v2.0</h3>
     <p id="cfg-stats">Cargando progreso…</p>
 
-    <label for="cat-filter">Filtro de categoría</label>
-    <select id="cat-filter" onchange="onFilterChange()">
-      <option value="ALL">Todas las categorías</option>
+    <label class="field-label" for="cfg-daily-limit">Meta diaria de tarjetas nuevas</label>
+    <select id="cfg-daily-limit" onchange="savePrefs()">
+      <option value="15">15 nuevas / día (suave)</option>
+      <option value="30" selected>30 nuevas / día (recomendado)</option>
+      <option value="50">50 nuevas / día (intensivo)</option>
     </select>
+
+    <div style="margin-top:8px">
+      <label class="toggle-row">
+        <span>Mostrar ilustraciones de temas</span>
+        <input type="checkbox" id="cfg-show-images" checked onchange="savePrefs()">
+      </label>
+      <label class="toggle-row">
+        <span>Audio alemán automático al responder</span>
+        <input type="checkbox" id="cfg-auto-audio" onchange="savePrefs()">
+      </label>
+      <label class="toggle-row">
+        <span>Modo traducción ES → DE (tarjetas conocidas)</span>
+        <input type="checkbox" id="cfg-translate-mode" checked onchange="savePrefs()">
+      </label>
+      <label class="toggle-row">
+        <span>Ocultar pista inicial (modo difícil)</span>
+        <input type="checkbox" id="cfg-hard-mode" onchange="savePrefs()">
+      </label>
+    </div>
 
     <div class="modal-divider"></div>
 
     <div class="modal-actions" style="margin-top:0">
-      <button class="primary" onclick="updateDeck()">Actualizar tarjetas</button>
+      <button class="primary" onclick="updateApp()">Actualizar app y tarjetas</button>
+      <button onclick="forceReloadApp()" title="Borra caché de archivos y recarga la última versión (tu progreso local no se borra)">Recarga limpia</button>
+    </div>
+    <div class="modal-status" id="cfg-status"></div>
+
+    <div class="modal-divider"></div>
+
+    <div class="modal-actions" style="margin-top:0">
       <button class="pill" onclick="exportProgress()">Exportar copia</button>
       <button class="pill" onclick="document.getElementById('import-file').click()">Importar copia</button>
       <input id="import-file" type="file" accept=".json" style="display:none" onchange="importProgress(event)">
-      <button onclick="closeSyncModal()">Cerrar</button>
+      <button onclick="closeSettingsModal()" style="margin-left:auto">Cerrar</button>
     </div>
-    <div class="modal-status" id="cfg-status"></div>
   </div>
 </div>
 
 <script type="module">
 import { Rating, reviewCard, retrievability } from './fsrs.js';
+import {
+  DAILY_NEW_LIMIT, BONUS_NEW_STEP, newToday, reviewsToday, areaHealth, intervalMultiplier,
+} from './adapt.js';
+import {
+  CEFR_LEVELS, CEFR_META, defaultLevelProfile, normalizeLevelProfile, setStartingLevel,
+  recentAccuracy, updateLevelProfile, createPlacementSession, nextPlacementItem,
+  answerPlacement, computeLevelStats, computeTopicStats, sortTopics, pickNextCard, indexToCefr,
+} from './level.js';
+import {
+  TRANSLATE_P, TRANSLATE_MIN_REPS, gradeCloze, translationTask, gradeTranslation, progressiveHint,
+} from './translate.js';
 
+const APP_VERSION = '2.0';
 const STATE_KEY = 'deutsch_fsrs_state_v1';
-const PLAN_KEY = 'deutsch_study_plan';
-const SOLID_STABILITY = 1.5;
-const UNLOCK_RATIO = 0.75;
-const NODE_UNSTABLE_CAP = 4;
-const MAX_ACTIVE_GRAMMAR = 2;
-
-const CORE_NODES = [
-  ['g_sein', 'G', 'sein, haben y preguntas', []],
-  ['g_pres', 'G', 'Verbos en presente', []],
-  ['g_art', 'G', 'Artículos, género y negación', ['g_sein']],
-  ['g_modal', 'G', 'Verbos modales y Satzklammer', ['g_pres']],
-  ['g_trenn', 'G', 'Verbos separables', ['g_pres']],
-  ['g_akk_dat', 'G', 'Acusativo, dativo y pronombres', ['g_art', 'g_pres']],
-  ['g_perf', 'G', 'Perfekt (haben vs. sein)', ['g_sein', 'g_pres']],
-  ['g_praep', 'G', 'Preposiciones de lugar y tiempo', ['g_art']],
-  ['g_praet', 'G', 'Präteritum y Plusquamperfekt', ['g_perf']],
-  ['g_neb', 'G', 'Subordinadas y conectores', ['g_pres', 'g_modal']],
-  ['g_konj', 'G', 'Konjunktiv II, pasiva y relativas', ['g_praet', 'g_neb']],
-  ['g_c1', 'G', 'Genitivo, verbos con prep. y C1', ['g_akk_dat', 'g_neb']],
-  ['w_a1', 'W', 'Vocabulario A1', []],
-  ['w_a2', 'W', 'Vocabulario A2', ['w_a1']],
-  ['w_b1', 'W', 'Vocabulario B1', ['w_a2']],
-  ['w_b2', 'W', 'Vocabulario B2', ['w_b1']],
-  ['c_a2', 'C', 'Diálogo y frases A1–A2', []],
-  ['c_b1', 'C', 'Expresiones y partículas B1', ['c_a2']],
-  ['c_b2', 'C', 'Expresiones B2 y trabajo', ['c_b1']],
-  ['a_alltag', 'A', 'Vida diaria en Alemania', []],
-  ['a_buro', 'A', 'Oficina, e-mail y trámites', ['a_alltag']],
-  ['a_trampas', 'A', 'Falsos amigos ES→DE', ['a_alltag']],
-];
-const NODE_PREFIXES = CORE_NODES.map(n => n[0]);
+const PREFS_KEY = 'deutsch_prefs_v2';
+const BONUS_KEY = 'deutsch_bonus_new_v1';
+const REVIEW_LOG_CAP = 800;
 
 let allCards = [];
+let topicsMeta = [];
+let topicsById = new Map();
+let cardById = new Map();
 let state = loadState();
+let prefs = loadPrefs();
 let current = null;
 let answered = false;
 let usedHint = false;
+let hintStep = 0;
 let autoNextTimer = null;
+let showingDone = false;
+let tmode = null;
+let pendingWrong = null;
 let deferredInstallPrompt = null;
-let studyPlan = localStorage.getItem(PLAN_KEY) === 'all' ? 'all' : 'auto';
+
+// Active view & filters
+let activeTab = 'practice';
+let topicFilter = 'ALL';
+let subtopicFilter = 'ALL';
+let topicCefrChip = 'ALL';
+let expandedTopics = new Set();
+
+// Placement test state
+let placement = null;
+let placementCurrent = null;
+let placementAnswered = false;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[ch]));
+}
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {};
+    if (!raw.cards) raw.cards = {};
+    if (!Array.isArray(raw.reviews)) raw.reviews = [];
+    raw.level = normalizeLevelProfile(raw.level);
+    return raw;
+  } catch {
+    return { cards: {}, reviews: [], level: defaultLevelProfile() };
+  }
+}
+
+function saveState() {
+  if (!state.cards) state.cards = {};
+  if (!Array.isArray(state.reviews)) state.reviews = [];
+  state.level = normalizeLevelProfile(state.level);
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+}
+
+function loadPrefs() {
+  const def = {
+    dailyLimit: DAILY_NEW_LIMIT,
+    showImages: true,
+    autoAudio: false,
+    translateMode: true,
+    hardMode: false,
+  };
+  try {
+    const raw = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') || {};
+    return { ...def, ...raw };
+  } catch {
+    return def;
+  }
+}
+
+window.savePrefs = () => {
+  prefs = {
+    dailyLimit: Number(document.getElementById('cfg-daily-limit').value) || DAILY_NEW_LIMIT,
+    showImages: document.getElementById('cfg-show-images').checked,
+    autoAudio: document.getElementById('cfg-auto-audio').checked,
+    translateMode: document.getElementById('cfg-translate-mode').checked,
+    hardMode: document.getElementById('cfg-hard-mode').checked,
+  };
+  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  applyVisualPrefs();
+  updateTopChrome();
+  if (current && !showingDone && !answered) renderCard(current);
+};
+
+function applyVisualPrefs() {
+  document.getElementById('cfg-daily-limit').value = String(prefs.dailyLimit);
+  document.getElementById('cfg-show-images').checked = Boolean(prefs.showImages);
+  document.getElementById('cfg-auto-audio').checked = Boolean(prefs.autoAudio);
+  document.getElementById('cfg-translate-mode').checked = Boolean(prefs.translateMode);
+  document.getElementById('cfg-hard-mode').checked = Boolean(prefs.hardMode);
+}
+
+function todayKey(now = Date.now()) { return new Date(now).toDateString(); }
+function bonusNewToday(now = Date.now()) {
+  try {
+    const b = JSON.parse(localStorage.getItem(BONUS_KEY) || 'null');
+    return b && b.day === todayKey(now) ? Number(b.extra || 0) : 0;
+  } catch { return 0; }
+}
+function grantBonusNew() {
+  localStorage.setItem(BONUS_KEY, JSON.stringify({ day: todayKey(), extra: bonusNewToday() + BONUS_NEW_STEP }));
+}
+function dailyCap(now = Date.now()) {
+  return (Number(prefs.dailyLimit) || DAILY_NEW_LIMIT) + bonusNewToday(now);
+}
+function newQuotaLeft(now = Date.now()) {
+  return dailyCap(now) - newToday(state.cards, state.reviews, now);
+}
 
 function clearAutoNext() {
   if (autoNextTimer) {
@@ -341,194 +1180,17 @@ function clearAutoNext() {
   }
 }
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const btn = document.getElementById('btn-install');
-  if (btn) btn.style.display = 'inline-block';
-});
-window.addEventListener('appinstalled', () => {
-  deferredInstallPrompt = null;
-  const btn = document.getElementById('btn-install');
-  if (btn) btn.style.display = 'none';
-});
-window.installApp = async () => {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  try { await deferredInstallPrompt.userChoice; } catch {}
-  deferredInstallPrompt = null;
-  const btn = document.getElementById('btn-install');
-  if (btn) btn.style.display = 'none';
-};
-
-function isCardSolid(id) {
-  const c = state.cards?.[id];
-  return Number(c?.reps || 0) > 0 && Number(c?.stability || 0) >= SOLID_STABILITY;
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
 }
 
-function isCardUnstable(id) {
-  const c = state.cards?.[id];
-  return Number(c?.reps || 0) > 0 && Number(c?.stability || 0) < SOLID_STABILITY;
-}
-
-function coreNode(id) {
-  if (/^t_\d{2}_/.test(id || '')) return id.slice(0, 4);
-  for (const nid of NODE_PREFIXES) {
-    if ((id || '').startsWith(nid + '_')) return nid;
-  }
-  return 'a_alltag';
-}
-
-function assignNodes(cards) {
-  const nodeMap = new Map();
-  for (const c of cards) {
-    nodeMap.set(c.id, coreNode(c.id));
-  }
-  return nodeMap;
-}
-
-function compareNodePriority(a, b) {
-  if (a.throttled !== b.throttled) return a.throttled ? 1 : -1;
-  if (a.mastered !== b.mastered) return a.mastered ? 1 : -1;
-  const aStarted = a.seen > 0;
-  const bStarted = b.seen > 0;
-  if (aStarted !== bStarted) return aStarted ? -1 : 1;
-  return a.order - b.order;
-}
-
-function computeDagState(cards) {
-  const nodeMap = assignNodes(cards);
-  const grouped = new Map();
-  for (const c of cards) {
-    const nid = nodeMap.get(c.id);
-    if (!grouped.has(nid)) grouped.set(nid, []);
-    grouped.get(nid).push(c);
-  }
-
-  const nodesMeta = CORE_NODES.map(n => [...n]);
-  const tatoebaIds = [...grouped.keys()].filter(k => /^t_\d{2}$/.test(k)).sort();
-  for (let idx = 0; idx < tatoebaIds.length; idx++) {
-    const tid = tatoebaIds[idx];
-    const prereq = idx === 0 ? ['w_a1'] : [tatoebaIds[idx - 1]];
-    nodesMeta.push([tid, 'T', `Frases ${idx + 1}`, prereq]);
-  }
-
-  const stats = new Map();
-  nodesMeta.forEach(([nid, track, label, prereqs], order) => {
-    const nCards = grouped.get(nid) || [];
-    const total = nCards.length;
-    const seen = nCards.filter(c => Number(state.cards?.[c.id]?.reps || 0) > 0).length;
-    const solid = nCards.filter(c => isCardSolid(c.id)).length;
-    const unstable = nCards.filter(c => isCardUnstable(c.id)).length;
-    const unseen = total - seen;
-    const mastered = total === 0 || (solid / total >= UNLOCK_RATIO) || (unseen === 0 && solid / total >= 0.70);
-    const throttled = unstable >= NODE_UNSTABLE_CAP;
-    stats.set(nid, {
-      id: nid, track, label, prereqs, order,
-      total, seen, solid, unstable, unseen, mastered, throttled, unlocked: false,
-    });
-  });
-
-  for (const st of stats.values()) {
-    st.unlocked = st.prereqs.every(p => stats.get(p)?.mastered);
-  }
-
-  const allStats = [...stats.values()];
-  const frontier = [];
-  const gCands = allStats
-    .filter(s => s.track === 'G' && s.unlocked && s.unseen > 0)
-    .sort(compareNodePriority);
-  const gHealthy = gCands.filter(s => !s.throttled);
-  frontier.push(...(gHealthy.length ? gHealthy.slice(0, MAX_ACTIVE_GRAMMAR) : gCands.slice(0, 1)));
-
-  for (const tr of ['W', 'C', 'A', 'T']) {
-    const tCands = allStats
-      .filter(s => s.track === tr && s.unlocked && s.unseen > 0)
-      .sort(compareNodePriority);
-    const tHealthy = tCands.filter(s => !s.throttled);
-    if (tHealthy.length) frontier.push(tHealthy[0]);
-    else if (tCands.length) frontier.push(tCands[0]);
-  }
-
-  const healthyFrontier = frontier.filter(s => !s.throttled);
-  const pickNodes = healthyFrontier.length
-    ? healthyFrontier
-    : allStats.filter(s => s.unlocked && s.unseen > 0).sort((a, b) => (a.unstable - b.unstable) || (a.order - b.order));
-
-  const nonEmptyCore = CORE_NODES.map(([nid]) => stats.get(nid)).filter(s => s.total > 0);
-  const masteredCore = nonEmptyCore.filter(s => s.mastered).length;
-  const tatoebaWavesMastered = tatoebaIds.filter(tid => stats.get(tid)?.mastered).length;
-  const unlockedCards = allStats.filter(s => s.unlocked && s.total > 0).reduce((acc, s) => acc + s.total, 0);
-  const throttledNodes = allStats.filter(s => s.unlocked && s.unseen > 0 && s.throttled).map(s => s.label);
-
-  return {
-    nodeMap,
-    stats,
-    frontier,
-    pickNodes,
-    masteredCore,
-    totalCore: nonEmptyCore.length,
-    tatoebaWavesMastered,
-    unlockedCards,
-    totalCards: cards.length,
-    throttledNodes,
-  };
-}
-
-function applyPlanUi() {
-  const btn = document.getElementById('btn-plan-toggle');
-  if (!btn) return;
-  const isAuto = studyPlan !== 'all';
-  if (isAuto) {
-    if (allCards.length) {
-      const prog = computeDagState(allCards);
-      btn.textContent = (prog.masteredCore >= prog.totalCore && prog.tatoebaWavesMastered > 0)
-        ? `Auto · +T${prog.tatoebaWavesMastered}`
-        : `Auto · ${prog.masteredCore}/${prog.totalCore}`;
-      const activeText = prog.frontier
-        .map(n => `${n.label} ${n.solid}/${n.total}${n.throttled ? ' ⏸' : ''}`)
-        .join(' · ');
-      const brakeText = prog.throttledNodes.length ? ` · Pausa: ${prog.throttledNodes.join(', ')}` : '';
-      btn.title = `Rutas asíncronas (${prog.masteredCore}/${prog.totalCore} bloques · ${prog.unlockedCards}/${prog.totalCards} activas): ${activeText}${brakeText}`;
-    } else {
-      btn.textContent = 'Auto';
-      btn.title = 'Progresión automática multi-ruta activa (clic cambia a Todas)';
-    }
-    btn.style.color = 'var(--blue)';
-    btn.style.borderColor = 'var(--blue)';
-  } else {
-    btn.textContent = 'Todas';
-    btn.style.color = 'var(--muted)';
-    btn.style.borderColor = 'var(--border)';
-    btn.title = 'Todas las tarjetas mezcladas (clic vuelve a rutas Auto)';
-  }
-}
-
-window.togglePlan = () => {
-  clearAutoNext();
-  studyPlan = studyPlan === 'all' ? 'auto' : 'all';
-  localStorage.setItem(PLAN_KEY, studyPlan);
-  applyPlanUi();
-  renderCard(pickNext());
-};
-
-function loadState() {
-  try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{"cards":{},"reviews":[]}'); }
-  catch { return { cards: {}, reviews: [] }; }
-}
-function saveState() {
-  localStorage.setItem(STATE_KEY, JSON.stringify(state));
-}
-
-function normDeStrip(s) {
-  return s.replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
-function normDeDigraph(s) {
-  return s
-    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
-
+// Theme
 function isLightActive() {
   const saved = localStorage.getItem('theme');
   if (saved === 'light') return true;
@@ -551,154 +1213,241 @@ window.toggleTheme = () => {
 };
 window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
 
-function updateModalStats() {
-  const el = document.getElementById('cfg-stats');
-  if (!el) return;
-  const learned = Object.values(state.cards || {}).filter(c => (c?.reps || 0) > 0).length;
-  const revCount = (state.reviews || []).length;
-  if (!allCards.length) {
-    el.textContent = `${learned} aprendidas · ${revCount} repasos · 0 tarjetas`;
+// PWA install prompt
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('btn-install');
+  if (btn) btn.style.display = 'inline-block';
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById('btn-install');
+  if (btn) btn.style.display = 'none';
+});
+window.installApp = async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  try { await deferredInstallPrompt.userChoice; } catch {}
+  deferredInstallPrompt = null;
+  const btn = document.getElementById('btn-install');
+  if (btn) btn.style.display = 'none';
+};
+
+// Audio TTS (de-DE)
+const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window;
+function pickGermanVoice() {
+  if (!hasSpeech) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  return voices.find(v => /^de(-DE)?$/i.test(v.lang))
+    || voices.find(v => /^de/i.test(v.lang))
+    || null;
+}
+function speakGerman(text) {
+  if (!hasSpeech || !text) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    u.rate = 0.94;
+    const v = pickGermanVoice();
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+window.speakCurrent = () => {
+  if (!current) return;
+  if (tmode) {
+    if (answered) speakGerman(tmode.de);
+    else showToast('Responde primero para escuchar la frase en alemán');
     return;
   }
-  const prog = computeDagState(allCards);
-  const activeSummary = prog.frontier.map(n => `${n.label} (${n.solid}/${n.total})`).join(', ');
-  el.textContent = `${learned} aprendidas · ${revCount} repasos · Bloques ${prog.masteredCore}/${prog.totalCore} · Activos: ${activeSummary}`;
-}
-
-window.openSyncModal = () => {
-  document.getElementById('cfg-status').textContent = '';
-  updateModalStats();
-  document.getElementById('sync-modal').classList.add('open');
-};
-window.closeSyncModal = () => {
-  document.getElementById('sync-modal').classList.remove('open');
-};
-
-function rebuildCategoryDropdown() {
-  const sel = document.getElementById('cat-filter');
-  const prev = sel.value;
-  const cats = [...new Set(allCards.map(c => c.category))].sort();
-  sel.innerHTML = `<option value="ALL">Todas (${allCards.length})</option>` +
-    cats.map(c => `<option value="${c}">${c}</option>`).join('');
-  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
-  applyPlanUi();
-  updateModalStats();
-}
-
-async function fetchCards(forceNetwork = false) {
-  const res = await fetch('./cards.json', forceNetwork ? { cache: 'no-store' } : {});
-  allCards = await res.json();
-  rebuildCategoryDropdown();
-}
-
-window.updateDeck = async () => {
-  const stEl = document.getElementById('cfg-status');
-  if (stEl) stEl.textContent = 'Actualizando…';
-  try {
-    swReg?.update().catch(() => {});
-    await fetchCards(true);
-    if (stEl) stEl.textContent = `Actualizado: ${allCards.length} tarjetas listas offline.`;
-  } catch {
-    if (stEl) stEl.textContent = 'Sin conexión (se mantiene el mazo local).';
+  const full = current.sentence.replace('____', current.target);
+  if (answered) {
+    speakGerman(full);
+  } else {
+    // Speak sentence context without spoiling the missing word
+    const masked = current.sentence.replace('____', ', ... ,');
+    speakGerman(masked);
   }
 };
 
-function pickWeightedNode(nodes) {
-  let totalWeight = 0;
-  const weights = nodes.map(n => {
-    const w = n.seen > 0 ? 2.0 : 1.0;
-    totalWeight += w;
-    return w;
-  });
-  let r = Math.random() * totalWeight;
-  for (let i = 0; i < nodes.length; i++) {
-    r -= weights[i];
-    if (r <= 0) return nodes[i];
+// Insert German special characters at cursor without closing mobile keyboard
+window.insertChar = (ch, inputId = 'cloze-input') => {
+  const inp = document.getElementById(inputId);
+  if (!inp || inp.disabled) return;
+  const start = inp.selectionStart ?? inp.value.length;
+  const end = inp.selectionEnd ?? inp.value.length;
+  let outChar = ch;
+  // Auto-capitalize ä/ö/ü at position 0 when blank starts the sentence
+  const startsSentence = current?.sentence?.trim().startsWith('____') || placementCurrent?.item?.sentence?.trim().startsWith('____');
+  if (start === 0 && startsSentence && ch !== 'ß') {
+    outChar = ch.toUpperCase();
   }
-  return nodes[nodes.length - 1];
+  inp.value = inp.value.slice(0, start) + outChar + inp.value.slice(end);
+  const pos = start + outChar.length;
+  inp.focus();
+  try { inp.setSelectionRange(pos, pos); } catch {}
+};
+
+// Infer initial level cleanly for returning users who already had FSRS reviews before v2
+function bootstrapLegacyLevelIfNeeded() {
+  if (state.level.calibrated || state.level.samples > 0) return;
+  const startedIds = Object.keys(state.cards || {}).filter(id => Number(state.cards[id]?.reps || 0) > 0);
+  if (!startedIds.length) return;
+  let p = defaultLevelProfile();
+  const recentRevs = [...(state.reviews || [])].reverse().slice(-30);
+  for (const rv of recentRevs) {
+    const c = cardById.get(rv.id);
+    if (!c) continue;
+    p = updateLevelProfile(p, c.cefr, { ok: Boolean(rv.ok), ratingName: rv.ok ? 'Good' : 'Again' }).profile;
+  }
+  p.calibrated = true;
+  state.level = p;
+  saveState();
 }
 
-function pickNext() {
-  const filter = document.getElementById('cat-filter').value;
-  if (!allCards.length) return null;
+function activeLevelLabel() {
+  const lp = state.level;
+  if (lp.mode === 'ALL') return 'Todos';
+  if (lp.mode === 'auto') return `${indexToCefr(lp.levelIdx)} · Auto`;
+  return `${lp.mode} (fijo)`;
+}
+
+function currentHealthMap() {
+  return areaHealth(state.reviews, id => cardById.get(id)?.topic);
+}
+
+function updateTopChrome() {
   const now = Date.now();
-  const curId = current?.id;
-  const curCat = current?.category;
+  const nt = newToday(state.cards, state.reviews, now);
+  const cap = dailyCap(now);
+  const rt = reviewsToday(state.reviews, now);
+  const activeCefr = state.level.mode === 'auto' ? indexToCefr(state.level.levelIdx) : state.level.mode;
 
-  if (filter !== 'ALL') {
-    const pool = allCards.filter(c => c.category === filter);
-    if (!pool.length) return null;
-    const due = pool.filter(c => state.cards?.[c.id]?.reps > 0 && state.cards[c.id].due <= now && c.id !== curId)
-      .sort((a, b) => state.cards[a.id].due - state.cards[b.id].due);
-    if (due.length) return due[0];
+  document.getElementById('btn-level-pill').textContent = `Nivel ${activeLevelLabel()}`;
+  document.getElementById('badge-quota').textContent = `${nt}/${cap}`;
+  document.getElementById('badge-topics').textContent = String(topicsMeta.length || 12);
+  document.getElementById('badge-level').textContent = activeCefr === 'ALL' ? '∞' : activeCefr;
+  document.getElementById('footer-today').textContent = `Hoy: ${nt}/${cap} nuevas · ${rt} repasos`;
+  document.getElementById('footer-level').textContent = `Nivel ${activeLevelLabel()}`;
 
-    const unseen = pool.filter(c => !state.cards?.[c.id]?.reps && c.id !== curId);
-    if (unseen.length) return unseen[Math.floor(Math.random() * unseen.length)];
+  // Show first-run welcome / level chooser if never calibrated and no reviews yet
+  const showOnboard = !state.level.calibrated && state.level.samples === 0 && Object.keys(state.cards || {}).length === 0 && !placement;
+  document.getElementById('onboard-card').style.display = showOnboard ? 'block' : 'none';
 
-    const sorted = [...pool].sort((a, b) => (state.cards?.[a.id]?.due || 0) - (state.cards?.[b.id]?.due || 0));
-    return sorted.find(c => c.id !== curId) || sorted[0];
-  }
-
-  const dag = computeDagState(allCards);
-  const curNode = curId ? dag.nodeMap.get(curId) : null;
-
-  // 1. Overdue started cards first
-  const due = allCards
-    .filter(c => state.cards?.[c.id]?.reps > 0 && state.cards[c.id].due <= now && c.id !== curId)
-    .sort((a, b) => state.cards[a.id].due - state.cards[b.id].due);
-  if (due.length) return due[0];
-
-  // 2. Async Multi-Track i+1 unseen card
-  if (studyPlan === 'all') {
-    const unseen = allCards.filter(c => !state.cards?.[c.id]?.reps && c.id !== curId);
-    if (unseen.length) {
-      const diffCat = unseen.filter(c => c.category !== curCat);
-      const picks = diffCat.length ? diffCat : unseen;
-      return picks[Math.floor(Math.random() * picks.length)];
-    }
-  } else if (dag.pickNodes.length) {
-    const cands = dag.pickNodes.length > 1
-      ? dag.pickNodes.filter(s => s.id !== curNode)
-      : dag.pickNodes;
-    const chosenNode = pickWeightedNode(cands);
-    const nodeUnseen = allCards.filter(
-      c => dag.nodeMap.get(c.id) === chosenNode.id && !state.cards?.[c.id]?.reps && c.id !== curId
-    );
-    if (nodeUnseen.length) {
-      const diffCat = nodeUnseen.filter(c => c.category !== curCat);
-      const picks = diffCat.length ? diffCat : nodeUnseen;
-      return picks[Math.floor(Math.random() * picks.length)];
-    }
-  }
-
-  // 3. Soonest due fallback within eligible pool
-  let eligible = studyPlan === 'all'
-    ? allCards
-    : allCards.filter(c => dag.stats.get(dag.nodeMap.get(c.id))?.unlocked || state.cards?.[c.id]?.reps > 0);
-  if (!eligible.length) eligible = allCards;
-  const sorted = [...eligible].sort((a, b) => (state.cards?.[a.id]?.due || 0) - (state.cards?.[b.id]?.due || 0));
-  return sorted.find(c => c.id !== curId) || sorted[0];
+  renderActiveFilters();
+  updateModalStats();
 }
 
-function renderCard(card) {
-  clearAutoNext();
-  current = card;
-  answered = false;
-  usedHint = false;
-  if (!card) return;
-  document.getElementById('c-meta').textContent = `${card.category} · ${card.cefr}`;
-  document.getElementById('hint-box').innerHTML = '';
-  document.getElementById('feedback').className = 'feedback';
-  document.getElementById('btn-submit').style.display = 'inline-block';
-  document.getElementById('btn-next').style.display = 'none';
+function renderActiveFilters() {
+  const bar = document.getElementById('active-filters');
+  const chips = [];
+  if (topicFilter !== 'ALL') {
+    const t = topicsById.get(topicFilter);
+    chips.push(`<span class="chip" onclick="clearTopicFilter()">Tema: ${esc(t?.title || topicFilter)} <span class="chip-clear">×</span></span>`);
+  }
+  if (subtopicFilter !== 'ALL') {
+    chips.push(`<span class="chip" onclick="clearSubtopicFilter()">Subtema: ${esc(subtopicFilter.replace(/^[^·]+·\s*/, ''))} <span class="chip-clear">×</span></span>`);
+  }
+  if (state.level.mode !== 'auto') {
+    const lbl = state.level.mode === 'ALL' ? 'Todos los niveles' : `Solo ${state.level.mode}`;
+    chips.push(`<span class="chip" onclick="setLevelMode('auto')">${esc(lbl)} <span class="chip-clear">×</span></span>`);
+  }
+  bar.innerHTML = chips.join('');
+  bar.classList.toggle('show', chips.length > 0 && !placement);
+}
 
-  const parts = card.sentence.split('____');
-  const box = document.getElementById('sentence-box');
+function clearTopicFilter() {
+  topicFilter = 'ALL';
+  subtopicFilter = 'ALL';
+  updateTopChrome();
+  renderCard(pickNext());
+}
+window.clearTopicFilter = clearTopicFilter;
+
+function clearSubtopicFilter() {
+  subtopicFilter = 'ALL';
+  updateTopChrome();
+  renderCard(pickNext());
+}
+window.clearSubtopicFilter = clearSubtopicFilter;
+
+// Navigation Tabs
+function switchTab(tab) {
+  clearAutoNext();
+  flushPending();
+  activeTab = tab;
+  for (const name of ['practice', 'topics', 'level']) {
+    document.getElementById(`view-${name}`).classList.toggle('active', name === tab);
+    document.getElementById(`tab-${name}`).classList.toggle('active', name === tab);
+  }
+  if (tab === 'topics') renderTopics();
+  if (tab === 'level') renderLevelView();
+  if (tab === 'practice' && !placement && !current && !showingDone && allCards.length) {
+    renderCard(pickNext());
+  }
+}
+window.switchTab = switchTab;
+
+// Onboarding quick picks
+window.pickInitialLevel = (cefr) => {
+  state.level = setStartingLevel(state.level, cefr, true);
+  saveState();
+  updateTopChrome();
+  showToast(`Nivel inicial ${cefr} · Adaptación automática activa`);
+  renderCard(pickNext());
+};
+window.dismissOnboard = () => {
+  state.level = { ...state.level, calibrated: true };
+  saveState();
+  updateTopChrome();
+};
+
+// Adaptive Placement Test
+window.startPlacement = () => {
+  clearAutoNext();
+  flushPending();
+  placement = createPlacementSession();
+  placementAnswered = false;
+  switchTab('practice');
+  document.getElementById('onboard-card').style.display = 'none';
+  document.getElementById('study-card').style.display = 'none';
+  document.getElementById('placement-card').style.display = 'block';
+  renderActiveFilters();
+  renderPlacementStep();
+};
+
+window.cancelPlacement = () => {
+  placement = null;
+  placementCurrent = null;
+  document.getElementById('placement-card').style.display = 'none';
+  document.getElementById('study-card').style.display = 'block';
+  updateTopChrome();
+  renderCard(pickNext());
+};
+
+function renderPlacementStep() {
+  placementCurrent = nextPlacementItem(placement);
+  if (!placementCurrent) {
+    finishPlacement();
+    return;
+  }
+  placementAnswered = false;
+  const { item } = placementCurrent;
+  const qNum = placement.step + 1;
+  document.getElementById('pl-progress').textContent = `Test de nivel · Pregunta ${qNum} / 8`;
+  document.getElementById('pl-cefr').textContent = item.cefr;
+  document.getElementById('pl-bar').style.width = `${Math.round((qNum / 8) * 100)}%`;
+
+  const box = document.getElementById('pl-sentence');
   box.innerHTML = '';
+  const parts = item.sentence.split('____');
   box.appendChild(document.createTextNode(parts[0] || ''));
   const inp = document.createElement('input');
-  inp.id = 'cloze-input';
+  inp.id = 'pl-input';
   inp.className = 'cloze-input';
+  inp.style.width = `${Math.max(110, Math.min(240, item.target.length * 13 + 34))}px`;
   inp.autocomplete = 'off';
   inp.autocapitalize = 'none';
   inp.spellcheck = false;
@@ -706,24 +1455,266 @@ function renderCard(card) {
   inp.placeholder = '…';
   box.appendChild(inp);
   box.appendChild(document.createTextNode(parts[1] || ''));
+
+  const cue = document.getElementById('pl-cue');
+  cue.innerHTML = `<strong>Pista:</strong> ${esc(item.cue)}`;
+  document.getElementById('pl-feedback').className = 'feedback';
+  document.getElementById('pl-submit').style.display = 'inline-block';
+  document.getElementById('pl-skip').style.display = 'inline-block';
+  document.getElementById('pl-next').style.display = 'none';
   inp.focus();
 }
 
-window.onFilterChange = () => { clearAutoNext(); renderCard(pickNext()); };
-window.loadNext = () => { clearAutoNext(); renderCard(pickNext()); };
+function showPlacementFeedback(item, ok, exact, msg) {
+  placementAnswered = true;
+  const inp = document.getElementById('pl-input');
+  if (inp) {
+    inp.disabled = true;
+    inp.classList.add(ok ? (exact ? 'ok' : 'mid') : 'err');
+  }
+  const fb = document.getElementById('pl-feedback');
+  fb.className = 'feedback ' + (ok ? (exact ? 'ok' : 'mid') : 'err');
+  document.getElementById('pl-fb-text').textContent = msg;
+  document.getElementById('pl-fb-trans').textContent = `ES: ${item.translation}`;
+  document.getElementById('pl-submit').style.display = 'none';
+  document.getElementById('pl-skip').style.display = 'none';
+  const nextBtn = document.getElementById('pl-next');
+  nextBtn.textContent = placement.done ? 'Ver mi nivel →' : 'Siguiente';
+  nextBtn.style.display = 'inline-block';
+}
+
+window.submitPlacement = () => {
+  if (!placement || !placementCurrent || placementAnswered) return;
+  const inp = document.getElementById('pl-input');
+  const ans = (inp?.value || '').trim();
+  if (!ans) return;
+  const { bankIndex, item } = placementCurrent;
+  const g = gradeCloze(ans, item.target);
+  placement = answerPlacement(placement, bankIndex, { ok: g.ok, exact: g.kind === 'exact' });
+  const msg = g.ok
+    ? (g.kind === 'exact' ? `✓ ${item.target}` : `~ ${item.target}`)
+    : `✗ ${item.target}`;
+  showPlacementFeedback(item, g.ok, g.kind === 'exact', msg);
+};
+
+window.skipPlacementItem = () => {
+  if (!placement || !placementCurrent || placementAnswered) return;
+  const { bankIndex, item } = placementCurrent;
+  placement = answerPlacement(placement, bankIndex, { ok: false, exact: false });
+  showPlacementFeedback(item, false, false, `Solución: ${item.target}`);
+};
+
+window.nextPlacementStep = () => {
+  if (!placement) return;
+  if (placement.done) finishPlacement();
+  else renderPlacementStep();
+};
+
+function finishPlacement() {
+  const res = placement.result;
+  state.level = {
+    ...state.level,
+    mode: 'auto',
+    levelIdx: res.levelIdx,
+    score: res.score,
+    calibrated: true,
+  };
+  saveState();
+  placement = null;
+  placementCurrent = null;
+  document.getElementById('placement-card').style.display = 'none';
+  document.getElementById('study-card').style.display = 'block';
+  updateTopChrome();
+  showToast(`✓ Nivel calibrado: ${res.cefr} (${res.correctCount}/${res.total} aciertos)`);
+  renderCard(pickNext());
+}
+
+// Card selection & rendering
+function pickNext() {
+  const now = Date.now();
+  return pickNextCard({
+    cards: allCards,
+    state,
+    levelProfile: state.level,
+    topicFilter,
+    subtopicFilter,
+    curCard: current,
+    nowMs: now,
+    quotaLeft: newQuotaLeft(now),
+    healthMap: currentHealthMap(),
+  });
+}
+
+function flushPending() {
+  if (pendingWrong) {
+    const out = pendingWrong;
+    pendingWrong = null;
+    recordOutcome(out);
+  }
+}
+
+function renderCard(card) {
+  clearAutoNext();
+  flushPending();
+  tmode = null;
+  hintStep = 0;
+  document.getElementById('btn-override').style.display = 'none';
+  showingDone = Boolean(card?.done);
+
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.textContent = 'Siguiente';
+
+  if (showingDone) {
+    current = null;
+    answered = true;
+    document.getElementById('card-hero').style.display = 'none';
+    document.getElementById('c-meta-bar').style.display = 'flex';
+    document.getElementById('c-meta').textContent = 'Meta diaria cumplida ✓';
+    document.getElementById('btn-audio-inline').style.display = 'none';
+    document.getElementById('sentence-box').textContent =
+      `Has aprendido ${dailyCap()} tarjetas nuevas hoy y completado todos los repasos pendientes. ¡Genial!`;
+    document.getElementById('cue-box').style.display = 'none';
+    document.getElementById('hint-box').innerHTML = '';
+    document.getElementById('umlaut-bar').style.display = 'none';
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('btn-submit').style.display = 'none';
+    document.getElementById('btn-hint').style.display = 'none';
+    document.getElementById('btn-trans').style.display = 'none';
+    nextBtn.textContent = `+${BONUS_NEW_STEP} nuevas hoy`;
+    nextBtn.style.display = 'inline-block';
+    updateTopChrome();
+    return;
+  }
+
+  current = card;
+  answered = false;
+  usedHint = false;
+  if (!card) return;
+
+  const topicObj = topicsById.get(card.topic) || { title: 'Alemán', image: 'img/topic_alltag.webp' };
+  const isTatoeba = card.id.startsWith('t_');
+
+  // Decide whether to ask full ES -> DE translation on mature cards (>= 2 reps)
+  if (prefs.translateMode && Number(state.cards?.[card.id]?.reps || 0) >= TRANSLATE_MIN_REPS && Math.random() < TRANSLATE_P) {
+    tmode = translationTask(card);
+  }
+
+  // Hero illustration or compact meta bar
+  const heroEl = document.getElementById('card-hero');
+  const metaBar = document.getElementById('c-meta-bar');
+  const subLabel = tmode
+    ? 'Traduce al alemán (ES → DE)'
+    : (card.category && !card.category.startsWith('Frases · Tatoeba') ? card.category.replace(/^[^·]+·\s*/, '') : topicObj.de || '');
+
+  if (prefs.showImages && topicObj.image) {
+    heroEl.style.display = 'block';
+    metaBar.style.display = 'none';
+    const imgEl = document.getElementById('hero-img');
+    if (imgEl.getAttribute('src') !== topicObj.image) imgEl.setAttribute('src', topicObj.image);
+    imgEl.alt = topicObj.title;
+    document.getElementById('hero-topic-title').textContent = topicObj.title;
+    document.getElementById('hero-subtopic').textContent = subLabel;
+    document.getElementById('hero-cefr').textContent = card.cefr;
+    document.getElementById('btn-audio-hero').style.display = hasSpeech ? 'inline-flex' : 'none';
+  } else {
+    heroEl.style.display = 'none';
+    metaBar.style.display = 'flex';
+    document.getElementById('c-meta').textContent = `${topicObj.title}${subLabel ? ' · ' + subLabel : ''} · ${card.cefr}`;
+    document.getElementById('btn-audio-inline').style.display = hasSpeech ? 'inline-block' : 'none';
+  }
+
+  document.getElementById('hint-box').innerHTML = '';
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('umlaut-bar').style.display = 'flex';
+  document.getElementById('btn-submit').style.display = 'inline-block';
+  document.getElementById('btn-hint').style.display = 'inline-block';
+  document.getElementById('btn-trans').style.display = isTatoeba && !prefs.hardMode && !tmode ? 'none' : 'inline-block';
+  document.getElementById('btn-next').style.display = 'none';
+
+  const box = document.getElementById('sentence-box');
+  box.innerHTML = '';
+  const cueEl = document.getElementById('cue-box');
+
+  if (tmode) {
+    const promptDiv = document.createElement('div');
+    promptDiv.textContent = tmode.es;
+    box.appendChild(promptDiv);
+    const tinp = document.createElement('input');
+    tinp.id = 'cloze-input';
+    tinp.className = 'cloze-input full';
+    tinp.autocomplete = 'off';
+    tinp.autocapitalize = 'none';
+    tinp.spellcheck = false;
+    tinp.setAttribute('enterkeyhint', 'go');
+    tinp.placeholder = 'Escribe la frase en alemán…';
+    box.appendChild(tinp);
+    cueEl.style.display = 'none';
+    document.getElementById('btn-trans').style.display = 'none';
+    tinp.focus();
+    updateTopChrome();
+    return;
+  }
+
+  const parts = card.sentence.split('____');
+  box.appendChild(document.createTextNode(parts[0] || ''));
+  const inp = document.createElement('input');
+  inp.id = 'cloze-input';
+  inp.className = 'cloze-input';
+  const dynWidth = Math.max(115, Math.min(265, (card.target || '').length * 13 + 36));
+  inp.style.width = `${dynWidth}px`;
+  inp.autocomplete = 'off';
+  inp.autocapitalize = 'none';
+  inp.spellcheck = false;
+  inp.setAttribute('enterkeyhint', 'go');
+  inp.placeholder = '…';
+  box.appendChild(inp);
+  box.appendChild(document.createTextNode(parts[1] || ''));
+
+  // Smart cue: Tatoeba shows Spanish translation so blank is unambiguous; Core cards show grammar/meaning cue.
+  if (!prefs.hardMode) {
+    const cueText = isTatoeba ? (card.translation || '') : (card.hint || '');
+    if (cueText) {
+      cueEl.style.display = 'block';
+      cueEl.innerHTML = isTatoeba
+        ? `<strong>ES:</strong> ${esc(cueText)}`
+        : `<strong>Clave:</strong> ${esc(cueText)}`;
+    } else {
+      cueEl.style.display = 'none';
+    }
+  } else {
+    cueEl.style.display = 'none';
+  }
+
+  inp.focus();
+  updateTopChrome();
+}
+
+window.loadNext = () => {
+  clearAutoNext();
+  flushPending();
+  if (showingDone) grantBonusNew();
+  renderCard(pickNext());
+};
+
 window.showHint = () => {
-  if (!current) return;
+  if (!current || answered) return;
   usedHint = true;
+  hintStep += 1;
   const el = document.getElementById('hint-box');
-  el.textContent = 'Pista: ';
+  el.textContent = tmode ? 'Palabra clave: ' : 'Pista: ';
   const sp = document.createElement('span');
-  sp.textContent = current.hint;
+  if (tmode) {
+    sp.textContent = hintStep === 1 ? progressiveHint(current.target, 1) : current.target;
+  } else {
+    sp.textContent = progressiveHint(current.target, hintStep);
+  }
   el.appendChild(sp);
   document.getElementById('cloze-input')?.focus();
 };
+
 window.showTrans = () => {
   if (!current) return;
-  usedHint = true;
+  if (!answered && prefs.hardMode) usedHint = true;
   const el = document.getElementById('hint-box');
   el.textContent = 'ES: ';
   const sp = document.createElement('span');
@@ -732,100 +1723,476 @@ window.showTrans = () => {
   document.getElementById('cloze-input')?.focus();
 };
 
-window.submitAnswer = () => {
-  if (!current || answered) return;
-  const inp = document.getElementById('cloze-input');
-  const ans = (inp?.value || '').trim();
-  if (!ans) return;
-  const exp = current.target.trim();
-  const aLow = ans.toLowerCase();
-  const eLow = exp.toLowerCase();
-
-  let ok = false, rating = Rating.Again, ratingName = 'Again', errType = current.category, fbText = `✗ ${exp}`;
-  if (aLow === eLow) {
-    ok = true;
-    rating = usedHint ? Rating.Hard : Rating.Good;
-    ratingName = usedHint ? 'Hard' : 'Good';
-    errType = 'none';
-    fbText = `✓ ${exp}`;
-  } else if (normDeStrip(aLow) === normDeStrip(eLow) || normDeDigraph(aLow) === normDeDigraph(eLow)) {
-    ok = true;
-    rating = Rating.Hard;
-    ratingName = 'Hard';
-    errType = 'umlaut';
-    fbText = `~ ${exp} (ä/ö/ü/ß)`;
-  }
-
-  const prev = state.cards?.[current.id];
-  const updated = reviewCard(prev, rating);
+function recordOutcome(out, card = current) {
+  if (!card) return null;
+  const prev = state.cards?.[card.id];
+  const h = currentHealthMap().get(card.topic);
+  const updated = reviewCard(prev, out.rating, Date.now(), intervalMultiplier(h?.status));
   if (!state.cards) state.cards = {};
-  if (!state.reviews) state.reviews = [];
-  state.cards[current.id] = updated;
-  state.reviews.unshift({ id: current.id, cat: current.category, ok, errType, ts: Date.now() });
-  if (state.reviews.length > 300) state.reviews.length = 300;
+  if (!Array.isArray(state.reviews)) state.reviews = [];
+  state.cards[card.id] = updated;
+  state.reviews.unshift({
+    id: card.id,
+    topic: card.topic,
+    cat: card.category,
+    cefr: card.cefr,
+    ok: out.ok,
+    errType: out.errType,
+    ts: Date.now(),
+  });
+  if (state.reviews.length > REVIEW_LOG_CAP) state.reviews.length = REVIEW_LOG_CAP;
+
+  // Update adaptive CEFR level profile continuously
+  const lvlRes = updateLevelProfile(state.level, card.cefr, { ok: out.ok, ratingName: out.ratingName });
+  state.level = { ...lvlRes.profile, calibrated: true };
   saveState();
 
+  if (state.level.mode === 'auto' && lvlRes.changed === 'up') {
+    showToast(`↗ ¡Subiste a nivel ${lvlRes.newLevel}!`);
+  } else if (state.level.mode === 'auto' && lvlRes.changed === 'down') {
+    showToast(`↘ Ajustado a ${lvlRes.newLevel} para reforzar base`);
+  }
+  return updated;
+}
+
+function showOutcome(out, updated, fbText) {
   answered = true;
+  const inp = document.getElementById('cloze-input');
+  const isMid = out.ok && out.errType !== 'none' && out.errType !== 'variante';
   if (inp) {
     inp.disabled = true;
-    inp.classList.add(ok ? 'ok' : 'err');
+    inp.classList.remove('ok', 'mid', 'err');
+    inp.classList.add(out.ok ? (isMid ? 'mid' : 'ok') : 'err');
   }
   const fb = document.getElementById('feedback');
-  fb.className = 'feedback ' + (ok ? 'ok' : 'err');
+  fb.className = 'feedback ' + (out.ok ? (isMid ? 'mid' : 'ok') : 'err');
   document.getElementById('fb-text').textContent = fbText;
+  document.getElementById('fb-trans').textContent = current.translation ? `ES: ${current.translation}` : '';
   const rPct = Math.round((retrievability(updated) ?? 1) * 100);
-  document.getElementById('fb-meta').textContent = `FSRS: ${ratingName} · ${updated.stability.toFixed(1)}d · R=${rPct}%`;
+  const days = updated.stability >= 1 ? `${updated.stability.toFixed(1)}d` : `${Math.round(updated.stability * 24)}h`;
+  document.getElementById('fb-meta').textContent = `FSRS-6: ${out.ratingName} · estabilidad ${days} · R=${rPct}%`;
+  document.getElementById('btn-override').style.display = 'none';
 
-  const exactOk = ok && errType === 'none';
-  if (ok) {
+  if (prefs.autoAudio && current) {
+    speakGerman(current.sentence.replace('____', current.target));
+  }
+
+  const exactOk = out.ok && out.errType === 'none';
+  if (out.ok) {
     document.getElementById('btn-submit').style.display = 'none';
     document.getElementById('btn-next').style.display = 'none';
     autoNextTimer = setTimeout(() => {
       autoNextTimer = null;
       window.loadNext();
-    }, exactOk ? 250 : 700);
+    }, exactOk ? 420 : 900);
   } else {
-    const el = document.getElementById('hint-box');
-    el.textContent = 'ES: ';
-    const sp = document.createElement('span');
-    sp.textContent = current.translation || current.hint;
-    el.appendChild(sp);
     document.getElementById('btn-submit').style.display = 'none';
     document.getElementById('btn-next').style.display = 'inline-block';
   }
-  applyPlanUi();
+  updateTopChrome();
+}
+
+// Deferred wrong override ("También era correcto ✓") for synonyms / tú vs Sie
+window.overrideCorrect = () => {
+  if (!pendingWrong || !current) return;
+  pendingWrong = null;
+  const out = {
+    ok: true,
+    rating: usedHint ? Rating.Hard : Rating.Good,
+    ratingName: usedHint ? 'Hard' : 'Good',
+    errType: 'variante',
+  };
+  const updated = recordOutcome(out);
+  const fullAns = tmode ? tmode.de : current.target;
+  showOutcome(out, updated, `✓ ${fullAns} (tu variante cuenta como correcta)`);
+};
+
+window.submitAnswer = () => {
+  if (!current || answered) return;
+  const inp = document.getElementById('cloze-input');
+  const ans = (inp?.value || '').trim();
+  if (!ans) return;
+
+  if (tmode) {
+    const g = gradeTranslation(ans, tmode.de);
+    if (!g.ok) {
+      pendingWrong = { ok: false, rating: Rating.Again, ratingName: 'Again', errType: current.topic };
+      answered = true;
+      inp.disabled = true;
+      inp.classList.add('err');
+      document.getElementById('feedback').className = 'feedback err';
+      document.getElementById('fb-text').textContent = `✗ ${tmode.de}`;
+      document.getElementById('fb-trans').textContent = `Similitud ${Math.round(g.ratio * 100)}% · ¿tu variante también era válida?`;
+      document.getElementById('fb-meta').textContent = 'Pulsa «Siguiente» para registrar el fallo o «También era correcto ✓».';
+      document.getElementById('btn-submit').style.display = 'none';
+      document.getElementById('btn-next').style.display = 'inline-block';
+      document.getElementById('btn-override').style.display = 'inline-block';
+      if (prefs.autoAudio) speakGerman(tmode.de);
+      return;
+    }
+    const exact = g.kind === 'exact';
+    const out = {
+      ok: true,
+      rating: exact && !usedHint ? Rating.Good : Rating.Hard,
+      ratingName: exact && !usedHint ? 'Good' : 'Hard',
+      errType: exact ? 'none' : (g.kind === 'umlaut' ? 'umlaut' : 'typo'),
+    };
+    const fb = exact
+      ? `✓ ${tmode.de}`
+      : `~ ${tmode.de} (${g.kind === 'umlaut' ? 'ä/ö/ü/ß' : 'pequeño error'})`;
+    showOutcome(out, recordOutcome(out), fb);
+    return;
+  }
+
+  const g = gradeCloze(ans, current.target);
+  if (!g.ok) {
+    pendingWrong = { ok: false, rating: Rating.Again, ratingName: 'Again', errType: current.topic };
+    answered = true;
+    inp.disabled = true;
+    inp.classList.add('err');
+    document.getElementById('feedback').className = 'feedback err';
+    document.getElementById('fb-text').textContent = `✗ ${current.target}`;
+    document.getElementById('fb-trans').textContent = current.translation ? `ES: ${current.translation}` : '';
+    document.getElementById('fb-meta').textContent = '¿Era un sinónimo válido? Puedes marcar «También era correcto ✓».';
+    document.getElementById('btn-submit').style.display = 'none';
+    document.getElementById('btn-next').style.display = 'inline-block';
+    document.getElementById('btn-override').style.display = 'inline-block';
+    if (prefs.autoAudio) speakGerman(current.sentence.replace('____', current.target));
+    return;
+  }
+
+  const exact = g.kind === 'exact';
+  const out = {
+    ok: true,
+    rating: exact && !usedHint ? Rating.Good : Rating.Hard,
+    ratingName: exact && !usedHint ? 'Good' : 'Hard',
+    errType: exact ? 'none' : g.kind,
+  };
+  const note = g.kind === 'umlaut' ? ' (ä/ö/ü/ß)' : g.kind === 'typo' ? ' (pequeño error tipográfico)' : '';
+  const fbText = exact ? `✓ ${current.target}` : `~ ${current.target}${note}`;
+  showOutcome(out, recordOutcome(out), fbText);
+};
+
+// TEMAS VIEW
+window.setTopicCefrChip = (cefr) => {
+  topicCefrChip = cefr;
+  document.querySelectorAll('#topic-cefr-chips .cefr-chip').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.cefr === cefr);
+  });
+  renderTopics();
+};
+
+function selectTopic(tid, subcat = 'ALL') {
+  topicFilter = tid;
+  subtopicFilter = subcat;
+  if (topicCefrChip !== 'ALL') {
+    state.level = setStartingLevel(state.level, topicCefrChip, false);
+    saveState();
+  }
+  switchTab('practice');
+  updateTopChrome();
+  renderCard(pickNext());
+}
+window.selectTopic = selectTopic;
+
+function toggleSubtopics(tid) {
+  if (expandedTopics.has(tid)) expandedTopics.delete(tid);
+  else expandedTopics.add(tid);
+  renderTopics();
+}
+window.toggleSubtopics = toggleSubtopics;
+
+function renderTopics() {
+  const grid = document.getElementById('topics-grid');
+  if (!grid || !topicsMeta.length) return;
+  const query = (document.getElementById('topic-search')?.value || '').trim().toLowerCase();
+  const sortBy = document.getElementById('topic-sort')?.value || 'recommended';
+  const healthMap = currentHealthMap();
+  const activeIdx = state.level.levelIdx;
+
+  // Filter cards by CEFR chip if active
+  const scopedCards = topicCefrChip === 'ALL'
+    ? allCards
+    : allCards.filter(c => c.cefr === topicCefrChip);
+
+  let stats = computeTopicStats(scopedCards, topicsMeta, state, Date.now(), activeIdx, healthMap);
+  if (topicCefrChip !== 'ALL') {
+    stats = stats.filter(t => t.total > 0);
+  }
+  if (query) {
+    stats = stats.filter((t) =>
+      t.title.toLowerCase().includes(query)
+      || (t.de || '').toLowerCase().includes(query)
+      || (t.desc || '').toLowerCase().includes(query)
+      || t.subtopics.some(s => s.name.toLowerCase().includes(query))
+    );
+  }
+  stats = sortTopics(stats, sortBy);
+
+  if (!stats.length) {
+    grid.innerHTML = `<div class="panel" style="grid-column:1/-1"><p>No hay temas que coincidan con «${esc(query)}» en este nivel.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = stats.map((t) => {
+    const isSel = topicFilter === t.id;
+    const isExp = expandedTopics.has(t.id);
+    const hasSub = t.subtopics.length > 1 && t.subtopics.some(s => !s.name.startsWith('Frases · Tatoeba'));
+    const healthBadge = t.health.status === 'weak'
+      ? `<span class="topic-badge weak">Débil · ${Math.round(t.health.acc * 100)}%</span>`
+      : t.health.status === 'strong'
+      ? `<span class="topic-badge strong">Fuerte · ${Math.round(t.health.acc * 100)}%</span>`
+      : t.due > 0
+      ? `<span class="topic-badge due">${t.due} pendientes</span>`
+      : '';
+    const cefrRange = t.minCefr === t.maxCefr ? t.minCefr : `${t.minCefr}–${t.maxCefr}`;
+
+    const subsHtml = hasSub ? `
+      <div class="subtopics-list ${isExp ? 'open' : ''}">
+        ${t.subtopics.map(s => `
+          <button type="button" class="subtopic-item" data-topic="${esc(t.id)}" data-sub="${esc(s.name)}" onclick="selectTopic(this.dataset.topic, this.dataset.sub)">
+            <span>${esc(s.name.replace(/^[^·]+·\s*/, ''))}</span>
+            <span style="color:var(--muted);white-space:nowrap">${s.solid}/${s.total}${s.due ? ` · ${s.due} pend.` : ''}</span>
+          </button>
+        `).join('')}
+      </div>` : '';
+
+    return `
+      <article class="topic-card ${isSel ? 'selected' : ''}">
+        <div class="topic-img-wrap" onclick="selectTopic('${esc(t.id)}')">
+          <img src="${esc(t.image)}" alt="${esc(t.title)}" loading="lazy">
+          <div class="topic-img-badges">
+            <span class="topic-badge">${esc(cefrRange)}</span>
+            ${healthBadge}
+          </div>
+        </div>
+        <div class="topic-content">
+          <div class="topic-title">${esc(t.title)}</div>
+          <div class="topic-de">${esc(t.de)}</div>
+          <div class="topic-desc">${esc(t.desc)}</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${t.progressPct}%"></div></div>
+          <div class="topic-meta-row">
+            <span>${t.solid}/${t.total} dominadas (${t.progressPct}%)</span>
+            <span>${t.seen} vistas</span>
+          </div>
+          <div class="topic-actions">
+            <button class="primary" style="flex:1" onclick="selectTopic('${esc(t.id)}')">Practicar</button>
+            ${hasSub ? `<button onclick="toggleSubtopics('${esc(t.id)}')">${isExp ? 'Ocultar' : `Subtemas (${t.subtopics.length})`}</button>` : ''}
+          </div>
+          ${subsHtml}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+window.renderTopics = renderTopics;
+
+// NIVEL VIEW
+function setLevelMode(mode) {
+  if (mode === 'auto') {
+    state.level = { ...state.level, mode: 'auto', calibrated: true };
+    showToast(`Modo adaptativo activo (${indexToCefr(state.level.levelIdx)})`);
+  } else if (mode === 'ALL') {
+    state.level = { ...state.level, mode: 'ALL', calibrated: true };
+    showToast('Todos los niveles mezclados');
+  } else {
+    state.level = setStartingLevel(state.level, mode, false);
+    showToast(`Nivel fijado en ${mode}`);
+  }
+  saveState();
+  updateTopChrome();
+  if (activeTab === 'level') renderLevelView();
+  else renderCard(pickNext());
+}
+window.setLevelMode = setLevelMode;
+
+function practiceLevel(cefr) {
+  state.level = setStartingLevel(state.level, cefr, false);
+  topicFilter = 'ALL';
+  subtopicFilter = 'ALL';
+  saveState();
+  switchTab('practice');
+  updateTopChrome();
+  renderCard(pickNext());
+}
+window.practiceLevel = practiceLevel;
+
+function renderLevelView() {
+  const lp = state.level;
+  const activeCefr = lp.mode === 'auto' ? indexToCefr(lp.levelIdx) : (lp.mode === 'ALL' ? indexToCefr(lp.levelIdx) : lp.mode);
+  const meta = CEFR_META[activeCefr] || CEFR_META.A2;
+  document.getElementById('lvl-code').textContent = activeCefr;
+  document.getElementById('lvl-name').textContent = `${meta.name} ${lp.mode === 'auto' ? '(Auto adaptativo)' : lp.mode === 'ALL' ? '(Todos)' : '(Fijo)'}`;
+  document.getElementById('lvl-desc').textContent = meta.desc;
+
+  const pct = Math.max(6, Math.min(100, Math.round((lp.score / 4.8) * 100)));
+  document.getElementById('lvl-scale-fill').style.width = `${pct}%`;
+  const labels = document.getElementById('lvl-scale-labels');
+  labels.innerHTML = CEFR_LEVELS.map(l => `<span class="${l === activeCefr ? 'cur' : ''}">${l}</span>`).join('');
+
+  const recAcc = recentAccuracy(lp);
+  const accStr = recAcc === null
+    ? 'Responde algunas tarjetas o haz el test rápido para calibrar tu ritmo.'
+    : `Precisión reciente: ${Math.round(recAcc * 100)}% (${lp.recent.length} últimas respuestas) · Puntuación estimada: ${lp.score.toFixed(2)}/5.0`;
+  document.getElementById('lvl-adapt-summary').textContent = accStr;
+
+  document.querySelectorAll('#lvl-mode-chips .cefr-chip').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.mode === lp.mode);
+  });
+
+  const rows = computeLevelStats(allCards, state);
+  document.getElementById('lvl-breakdown').innerHTML = rows.map(r => `
+    <div class="level-row">
+      <div class="level-row-code ${r.cefr === activeCefr ? 'active' : ''}">${r.cefr}</div>
+      <div>
+        <div style="font-size:0.86rem;font-weight:700;color:var(--sentence-fg)">${esc(r.name)} <span style="font-weight:500;color:var(--muted)">· ${r.solid}/${r.total} dominadas</span></div>
+        <div class="progress-bar" style="margin:5px 0 3px"><div class="progress-fill" style="width:${r.progressPct}%"></div></div>
+        <div class="level-row-meta">${r.seen} vistas${r.due ? ` · ${r.due} pendientes` : ''}${r.accPct !== null ? ` · ${r.accPct}% acierto` : ''}</div>
+      </div>
+      <button class="pill" onclick="practiceLevel('${r.cefr}')">Practicar</button>
+    </div>
+  `).join('');
+
+  const hm = currentHealthMap();
+  const healthItems = topicsMeta
+    .map(t => ({ t, h: hm.get(t.id) }))
+    .filter(x => x.h && x.h.n >= 4)
+    .sort((a, b) => a.h.acc - b.h.acc);
+
+  const hp = document.getElementById('lvl-health-pills');
+  if (!healthItems.length) {
+    hp.innerHTML = `<span class="pill" style="cursor:default">Aún no hay suficientes repasos repetidos por tema.</span>`;
+  } else {
+    hp.innerHTML = healthItems.map(({ t, h }) => {
+      const cls = h.status === 'weak' ? 'warn' : h.status === 'strong' ? 'ok' : '';
+      const tag = h.status === 'weak' ? 'Reforzar' : h.status === 'strong' ? 'Fuerte' : 'Bien';
+      return `<button class="pill ${cls}" onclick="selectTopic('${esc(t.id)}')">${esc(t.title)} · ${Math.round(h.acc * 100)}% (${tag})</button>`;
+    }).join('');
+  }
+}
+
+// Settings modal & phone update
+function updateModalStats() {
+  const el = document.getElementById('cfg-stats');
+  if (!el) return;
+  const learned = Object.values(state.cards || {}).filter(c => Number(c?.reps || 0) > 0).length;
+  const revCount = (state.reviews || []).length;
+  el.textContent = `Versión v${APP_VERSION} · ${allCards.length} tarjetas en ${topicsMeta.length} temas · ${learned} aprendidas · ${revCount} repasos · Nivel ${activeLevelLabel()}`;
+}
+
+window.openSettingsModal = () => {
+  document.getElementById('cfg-status').textContent = '';
+  applyVisualPrefs();
   updateModalStats();
+  document.getElementById('sync-modal').classList.add('open');
+};
+window.closeSettingsModal = () => {
+  document.getElementById('sync-modal').classList.remove('open');
+};
+
+async function fetchDeck(forceNetwork = false) {
+  const opts = forceNetwork ? { cache: 'no-store' } : {};
+  const [cardsRes, topicsRes] = await Promise.all([
+    fetch('./cards.json', opts),
+    fetch('./topics.json', opts),
+  ]);
+  allCards = await cardsRes.json();
+  topicsMeta = await topicsRes.json();
+  topicsById = new Map(topicsMeta.map(t => [t.id, t]));
+  cardById = new Map(allCards.map(c => [c.id, c]));
+}
+
+window.updateApp = async () => {
+  const stEl = document.getElementById('cfg-status');
+  if (stEl) stEl.textContent = 'Buscando actualizaciones…';
+  try {
+    if (swReg) {
+      await swReg.update();
+      if (swReg.waiting) {
+        swReg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        if (stEl) stEl.textContent = 'Nueva versión instalada. Recargando…';
+        return;
+      }
+    }
+    await fetchDeck(true);
+    updateTopChrome();
+    if (activeTab === 'topics') renderTopics();
+    if (stEl) stEl.textContent = `Al día (v${APP_VERSION}): ${allCards.length} tarjetas y ${topicsMeta.length} temas listos offline.`;
+  } catch {
+    if (stEl) stEl.textContent = 'Sin conexión (se mantiene tu copia offline local).';
+  }
+};
+
+window.forceReloadApp = async () => {
+  const stEl = document.getElementById('cfg-status');
+  if (stEl) stEl.textContent = 'Limpiando caché y recargando…';
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if (swReg) await swReg.update().catch(() => {});
+  } catch {}
+  location.reload();
 };
 
 window.exportProgress = () => {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ state, prefs }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `deutsch_fsrs_backup_${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
 };
+
 window.importProgress = (e) => {
   const f = e.target.files?.[0];
   if (!f) return;
   const rd = new FileReader();
   rd.onload = () => {
     try {
-      state = JSON.parse(rd.result);
-      saveState();
-      updateModalStats();
+      const parsed = JSON.parse(rd.result);
+      const importedState = parsed.state || parsed;
+      if (importedState && typeof importedState === 'object') {
+        state = {
+          cards: importedState.cards || {},
+          reviews: Array.isArray(importedState.reviews) ? importedState.reviews : [],
+          level: normalizeLevelProfile(importedState.level),
+        };
+        saveState();
+      }
+      if (parsed.prefs) {
+        prefs = { ...prefs, ...parsed.prefs };
+        localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+        applyVisualPrefs();
+      }
+      updateTopChrome();
       renderCard(pickNext());
-    } catch {}
+      showToast('Copia restaurada ✓');
+    } catch {
+      showToast('Error al leer el archivo de copia');
+    }
   };
   rd.readAsText(f);
 };
 
+// Keyboard Enter handling
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    if (answered) window.loadNext(); else window.submitAnswer();
+  if (e.key !== 'Enter') return;
+  if (document.getElementById('sync-modal').classList.contains('open')) return;
+  const tag = document.activeElement?.tagName;
+  if (activeTab !== 'practice' || tag === 'SELECT') return;
+  e.preventDefault();
+  if (placement) {
+    if (placementAnswered) window.nextPlacementStep();
+    else window.submitPlacement();
+    return;
   }
+  if (showingDone) return;
+  if (answered) window.loadNext();
+  else window.submitAnswer();
 });
 
+// Service Worker automatic phone updates
 let swReg = null;
 let swReloading = false;
 if ('serviceWorker' in navigator) {
@@ -844,13 +2211,20 @@ if ('serviceWorker' in navigator) {
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     swReg?.update().catch(() => {});
+    updateTopChrome();
+    if (showingDone && allCards.length) {
+      const next = pickNext();
+      if (next && !next.done) renderCard(next);
+    }
   }
 });
 
+// Boot
 applyTheme();
-applyPlanUi();
-await fetchCards();
-updateModalStats();
+applyVisualPrefs();
+await fetchDeck();
+bootstrapLegacyLevelIfNeeded();
+updateTopChrome();
 renderCard(pickNext());
 </script>
 </body>

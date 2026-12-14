@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Deutsch Cloze · FSRS",
   "short_name": "Deutsch",
-  "description": "Entrenador de alemán por huecos (ES→DE) con FSRS y progresión multi-ruta",
+  "description": "Entrenador adaptativo de alemán (ES→DE) con FSRS-6, niveles A1–C1 y temas ilustrados",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
