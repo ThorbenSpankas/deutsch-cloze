@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deutsch-cloze-v8';
+const CACHE_NAME = 'deutsch-cloze-v9';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const APP_ASSETS = [
   './translate.js',
   './fun.js',
   './companions.js',
+  './ambient.js',
   './topics.json',
   './manifest.webmanifest',
   './icon.svg',
@@ -19,12 +20,17 @@ const IMAGE_ASSETS = [
   './img/char_bombonig.webp',
   './img/char_corazonig.webp',
   './img/char_coconig.webp',
+  './img/char_gemeinonig.webp',
   './img/char_squad.webp',
   './img/scene_juist.webp',
   './img/scene_almtal.webp',
+  './img/scene_almtal_ski.webp',
   './img/scene_heide.webp',
   './img/scene_tretboot.webp',
   './img/scene_fidelio_pferde.webp',
+  './img/scene_lutzhansa.webp',
+  './img/scene_oldenburg_essen.webp',
+  './img/scene_weihnachten_kamin.svg',
   './img/topic_grammatik.webp',
   './img/topic_alltag.webp',
   './img/topic_essen.webp',
@@ -68,8 +74,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // Cache-first with background refresh for WebP topic artwork (fast offline & snappy UI)
-  if (url.pathname.includes('/img/') && url.pathname.endsWith('.webp')) {
+  // Cache-first with background refresh for WebP/SVG artwork (fast offline & snappy UI)
+  if (url.pathname.includes('/img/') && (url.pathname.endsWith('.webp') || url.pathname.endsWith('.svg'))) {
     e.respondWith(
       caches.match(e.request).then((cached) => {
         const net = fetch(e.request)

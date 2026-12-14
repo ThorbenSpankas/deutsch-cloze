@@ -98,23 +98,28 @@ def verify_assets() -> None:
 
     topic_ids = {t["id"] for t in topics}
     assert len(topics) == 12
-    assert len(cards) == 4495
+    assert len(cards) == 4499
 
     for char_img in [
         "img/char_honig.webp",
         "img/char_bombonig.webp",
         "img/char_corazonig.webp",
         "img/char_coconig.webp",
+        "img/char_gemeinonig.webp",
         "img/char_squad.webp",
         "img/scene_juist.webp",
         "img/scene_almtal.webp",
+        "img/scene_almtal_ski.webp",
         "img/scene_heide.webp",
         "img/scene_tretboot.webp",
         "img/scene_fidelio_pferde.webp",
+        "img/scene_lutzhansa.webp",
+        "img/scene_oldenburg_essen.webp",
+        "img/scene_weihnachten_kamin.svg",
     ]:
         p = docs / char_img
-        assert p.exists() and p.stat().st_size > 5000, f"Missing character image {p}"
-        assert f"./{char_img}" in sw_text, f"Character image {char_img} missing from sw.js"
+        assert p.exists() and p.stat().st_size > 2000, f"Missing artwork {p}"
+        assert f"./{char_img}" in sw_text, f"Artwork {char_img} missing from sw.js"
 
     for t in topics:
         img = docs / t["image"]

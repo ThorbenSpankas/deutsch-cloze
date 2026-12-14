@@ -162,19 +162,30 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     assert.equal(elements.get('study-card').style.display, 'block');
     assert.ok(elements.get('btn-level-pill').textContent.includes('A1'));
 
-    // 8. Level view renders squad gallery, 5 CEFR rows and badges cleanly
+    // 8. Level view renders all 5 mascots, 5 CEFR rows and badges cleanly
     window.switchTab('level');
     assert.ok(elements.get('squad-grid').innerHTML.includes('Honig'));
     assert.ok(elements.get('squad-grid').innerHTML.includes('Bombonig'));
     assert.ok(elements.get('squad-grid').innerHTML.includes('Corazonig'));
     assert.ok(elements.get('squad-grid').innerHTML.includes('Coconig'));
+    assert.ok(elements.get('squad-grid').innerHTML.includes('Gemeinonig'));
     assert.ok(elements.get('lvl-breakdown').innerHTML.includes('A1'));
     assert.ok(elements.get('lvl-breakdown').innerHTML.includes('C1'));
     assert.ok(elements.get('badges-grid').innerHTML.includes('Primera chispa'));
 
-    // 8b. Story mode & interactive animated companion tap work cleanly
+    // 8b. Interactive Journey Map, Ambient soundscapes, Story & Companion tap work cleanly
+    window.switchTab('journey');
+    assert.ok(elements.get('story-map-wrap').innerHTML.includes('Insel Juist'));
+    assert.ok(elements.get('story-map-wrap').innerHTML.includes('Oldenburg (Oldb)'));
+    assert.ok(elements.get('story-map-wrap').innerHTML.includes('Grünau im Almtal'));
+    window.selectMapStop(7);
+    assert.ok(elements.get('map-stop-preview').innerHTML.includes('Navidad'));
+    window.toggleAmbientDrawer();
+    window.setAmbientMode('kamin');
+    assert.ok(elements.get('btn-ambient-pill').innerHTML.includes('Chimenea'));
+    window.setAmbientMode('off');
     window.toggleStoryChapters();
-    assert.ok(elements.get('story-chapters').innerHTML.includes('Llegada a Oldenburg'));
+    assert.ok(elements.get('story-chapters').innerHTML.includes('Oldenburg'));
     window.startStory();
     assert.ok(elements.get('active-filters').innerHTML.includes('Historia'));
     window.tapCompanion();
@@ -183,7 +194,7 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     // 9. Settings modal & updateApp work cleanly
     window.openSettingsModal();
     await window.updateApp();
-    assert.ok(elements.get('cfg-status').textContent.includes('4495 tarjetas'));
+    assert.ok(elements.get('cfg-status').textContent.includes('4499 tarjetas'));
     window.closeSettingsModal();
   } finally {
     fs.rmSync(tmpFile, { force: true });

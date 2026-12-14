@@ -1,4 +1,5 @@
-// Story & Teaching Companions: Honig, Bombonig, Corazonig & Coconig.
+// Story & Teaching Companions: Honig, Bombonig, Corazonig, Coconig & Gemeinonig.
+// Plus the 8-chapter interactive travel-map story: "La gran búsqueda de los tacos picantes".
 // Pure module (no DOM / no globals) — fully unit-tested in Node.
 
 export const COMPANIONS = {
@@ -6,44 +7,47 @@ export const COMPANIONS = {
     id: 'honig',
     name: 'Honig',
     origin: 'como «Honig» (miel)',
-    role: 'Guía cálido · Día a día y calma',
+    role: 'Guía cálido · Calma y día a día',
     avatar: 'img/char_honig.webp',
     accent: 'var(--yellow)',
+    sparkle: '🍯',
     bio: 'Dulce, paciente y amante del Heidehonig, del Tretboot junto al Schlossgarten y de pasear con Fidelio, Famiro y Rosi.',
     tips: [
       'En alemán todos los sustantivos se escriben con mayúscula: der Kaffee, das Brot, die Heide.',
-      'Paso a paso como una gota de Heidehonig: 10 minutos al día valen más que 2 horas una vez al mes.',
-      'Lee la frase completa en voz alta con 🔊: tu oído recuerda la música del alemán.',
-      'Si una palabra lleva «-ung», «-heit» o «-keit», casi siempre es femenina (die).',
+      'Respira tranquilo: 10 minutos con calma y sonido ambiente valen más que estudiar con prisa.',
+      'Escucha la frase completa con 🔊: tu oído guarda la música del alemán sin esfuerzo.',
+      'Las palabras terminadas en «-ung», «-heit» o «-keit» son casi siempre femeninas (die).',
     ],
   },
   bombonig: {
     id: 'bombonig',
     name: 'Bombonig',
     origin: 'como «Bonbon» (caramelo)',
-    role: 'Maestro juguetón · Combos, pistas y frases',
+    role: 'Maestro juguetón · Combos y pistas',
     avatar: 'img/char_bombonig.webp',
     accent: 'var(--red)',
-    bio: 'Chispeante y festivo: celebra tus rachas, adora los pasteles junto al Lappan de Oldenburg y siempre guarda una pista dulce.',
+    sparkle: '🍬',
+    bio: 'Chispeante y dulce: celebra tus rachas, sueña con tacos picantes en Oldenburg y siempre guarda una pista amable.',
     tips: [
-      '¡Ojo con «bekommen»! No es «convertirse», significa «recibir / conseguir».',
-      'Las partículas «doch», «mal» y «halt» hacen que tu alemán suene natural de verdad.',
-      'En alemán «fast» no es rápido: significa «casi». ¡Una trampa clásica para hispanohablantes!',
-      '«Gift» en alemán no es un regalo bonito... ¡significa veneno! Regalo es «das Geschenk».',
+      'Las partículas «doch», «mal» y «halt» hacen que tu alemán suene natural y cercano.',
+      'Con «Ich möchte…» pides cualquier café, pastel o taco con total cortesía en alemán.',
+      'Aprender frases completas (chunks) es más rápido que memorizar palabras sueltas.',
+      'Cuando encadenas 5 aciertos seguidos, ¡Bombonig saca el confeti!',
     ],
   },
   corazonig: {
     id: 'corazonig',
     name: 'Corazonig',
     origin: 'como «Corazón»',
-    role: 'Alma y gramática · Reglas con sentido',
+    role: 'Alma y gramática · Reglas claras',
     avatar: 'img/char_corazonig.webp',
     accent: 'var(--purple)',
+    sparkle: '❤️',
     bio: 'Cariñoso y clarísimo: convierte los casos, el Perfekt y las subordinadas en trucos sencillos que se quedan en el corazón.',
     tips: [
       'Truco de oro: «mit, nach, bei, seit, von, zu» piden siempre dativo.',
       'En el Satzklammer (con modales o Perfekt), el segundo verbo viaja al final de la frase.',
-      'En frases subordinadas con «weil», «dass» u «obwohl», el verbo conjugado salta al final.',
+      'En subordinadas con «weil», «dass» u «obwohl», el verbo conjugado salta al final.',
       'Con «haben» van casi todos los verbos en Perfekt; «sein» es para movimiento o cambio de estado.',
     ],
   },
@@ -51,15 +55,32 @@ export const COMPANIONS = {
     id: 'coconig',
     name: 'Coconig',
     origin: 'como «Coco»',
-    role: 'Explorador · Oldenburg, Juist, Heide & Almtal',
+    role: 'Explorador · Lutzhansa, Juist & Almtal',
     avatar: 'img/char_coconig.webp',
     accent: 'var(--green)',
-    bio: 'Curioso y aventurero: pedalea por Oldenburg, cruza en ferry a Juist, camina por la Heide y sube hasta Grünau im Almtal.',
+    sparkle: '🥥',
+    bio: 'Aventurero curioso: vuela en la «Lutzhansa» con papá Lutz y Fidelio, pedalea por Oldenburg y esquía en Grünau im Almtal.',
     tips: [
-      'En Oldenburg casi todo el mundo va en bici («Fahrradstadt»): ¡fíjate siempre en el carril bici!',
-      'En la isla de Juist («Töwerland») no hay coches: todo se mueve a pie, en bici o en «Pferdekutsche».',
-      'En Austria (como en Grünau im Almtal) suelen saludar con un cálido «Grüß Gott!» o «Servus!».',
-      'Atreverse con tarjetas un nivel por encima (i+1) es el atajo más rápido para subir de nivel.',
+      'En Oldenburg casi todo el mundo va en bici («Fahrradstadt»): ¡mira siempre el carril bici!',
+      'En Juist («Töwerland») no hay coches: llegas en barco o en la «Lutzhansa» con papá Lutz y Fidelio.',
+      'En Austria (Grünau im Almtal) te reciben con un cálido «Grüß Gott!» o «Servus!».',
+      'Atreverse con tarjetas un nivel por encima (i+1) es el atajo más divertido para subir de nivel.',
+    ],
+  },
+  gemeinonig: {
+    id: 'gemeinonig',
+    name: 'Gemeinonig',
+    origin: 'como «gemein» (travieso / pícaro)',
+    role: 'Pícaro · Verbos irregulares y trampas',
+    avatar: 'img/char_gemeinonig.webp',
+    accent: 'var(--orange)',
+    sparkle: '🌶️',
+    bio: '¡El travieso adorable del grupo! Esconde el chile picante para los tacos y vigila los verbos irregulares, excepciones y falsos amigos.',
+    tips: [
+      'Jeje, ¡trampa irregular! Muchos verbos fuertes cambian la vocal con du/er: fahren→fährt, sprechen→spricht, nehmen→nimmt.',
+      '¡Ojo con «bekommen»! No es «convertirse», significa «recibir». ¡Casi te pillo!',
+      '«Gift» en alemán no es un regalo bonito... ¡significa veneno! Regalo es «das Geschenk».',
+      'En alemán «fast» no significa rápido, significa «casi». ¡Una de mis trampas favoritas!',
     ],
   },
 };
@@ -69,6 +90,7 @@ export const COMPANION_LIST = [
   COMPANIONS.bombonig,
   COMPANIONS.corazonig,
   COMPANIONS.coconig,
+  COMPANIONS.gemeinonig,
 ];
 
 export const STORY_CHAPTERS = [
@@ -76,89 +98,139 @@ export const STORY_CHAPTERS = [
     id: 'story_01',
     num: 1,
     cefr: 'A1',
-    title: 'Cap. 1 · Llegada a Oldenburg',
-    category: 'Historia · Cap. 1 · Llegada a Oldenburg',
+    region: 'Oldenburg (Oldb)',
+    title: 'Cap. 1 · Oldenburg: Mett, Grünkohl y ¡sin chile!',
+    shortTitle: 'Oldenburg · Sin tacos',
+    category: 'Historia · Cap. 1 · Oldenburg: Mett, Grünkohl y sin chile',
     lead: 'honig',
-    image: 'img/scene_zug.webp',
-    summary: 'Honig, Bombonig, Corazonig y Coconig llegan en tren a Oldenburg y estrenan piso junto al Schlossgarten.',
+    ambient: 'rain',
+    mapX: 43,
+    mapY: 36,
+    image: 'img/scene_oldenburg_essen.webp',
+    summary: 'En Oldenburg hay Mettbrötchen, Grünkohl y Krabbensalat... pero ¡ningún taco picante! Y Gemeinonig se ríe escondiendo el chile.',
   },
   {
     id: 'story_02',
     num: 2,
     cefr: 'A1–A2',
+    region: 'Schlossgarten · Oldenburg',
     title: 'Cap. 2 · Fidelio, Famiro, Rosi y Tretboot',
+    shortTitle: 'Schlossgarten · Tretboot',
     category: 'Historia · Cap. 2 · Fidelio, Famiro, Rosi y Tretboot',
     lead: 'honig',
+    ambient: 'heide',
+    mapX: 52,
+    mapY: 43,
     image: 'img/scene_tretboot.webp',
-    summary: 'Paseo con Fidelio, manzanas para los caballos Famiro y Rosi, y barca a pedales (Tretboot) junto al Schlossgarten.',
+    summary: 'Calma en Oldenburg: paseo con Fidelio, manzanas para Famiro y Rosi, y barca a pedales (Tretboot) en el pequeño río del Schlossgarten.',
   },
   {
     id: 'story_03',
     num: 3,
-    cefr: 'A1–A2',
-    title: 'Cap. 3 · En bici y panadería por Oldenburg',
-    category: 'Historia · Cap. 3 · En bici y panadería por Oldenburg',
-    lead: 'bombonig',
-    image: 'img/scene_fahrrad.webp',
-    summary: 'Pan fresco junto al Lappan, tarta de manzana para Bombonig y ruta ciclista por Oldenburg.',
+    cefr: 'A2',
+    region: 'La Heide en flor',
+    title: 'Cap. 3 · La Heide y las trampas de Gemeinonig',
+    shortTitle: 'La Heide en flor',
+    category: 'Historia · Cap. 3 · La Heide y las trampas de Gemeinonig',
+    lead: 'gemeinonig',
+    ambient: 'heide',
+    mapX: 70,
+    mapY: 44,
+    image: 'img/scene_heide.webp',
+    summary: 'Brezo lila, ovejas y Heidehonig para Honig... hasta que Gemeinonig intenta liar a todos con verbos irregulares.',
   },
   {
     id: 'story_04',
     num: 4,
     cefr: 'A2',
-    title: 'Cap. 4 · Paseo por la Heide en flor',
-    category: 'Historia · Cap. 4 · Paseo por la Heide en flor',
-    lead: 'honig',
-    image: 'img/scene_heide.webp',
-    summary: 'Brezo lila en flor, ovejas Heidschnucken entre abedules, Fidelio olfateando y Heidehonig para Honig.',
+    region: 'Vuelo «Lutzhansa»',
+    title: 'Cap. 4 · En la «Lutzhansa» con papá Lutz y Fidelio',
+    shortTitle: 'Vuelo Lutzhansa',
+    category: 'Historia · Cap. 4 · En la Lutzhansa con papá Lutz y Fidelio',
+    lead: 'coconig',
+    ambient: 'ocean',
+    mapX: 30,
+    mapY: 25,
+    image: 'img/scene_lutzhansa.webp',
+    summary: 'Papá Lutz pilota su avioneta «Lutzhansa» hacia la costa — ¡hasta Fidelio lleva su propio headset en las orejas!',
   },
   {
     id: 'story_05',
     num: 5,
     cefr: 'A2–B1',
-    title: 'Cap. 5 · En ferry a la isla de Juist',
-    category: 'Historia · Cap. 5 · En ferry a la isla de Juist',
-    lead: 'coconig',
+    region: 'Insel Juist (Nordsee)',
+    title: 'Cap. 5 · Isla de Juist: Krabbenbrötchen y olas',
+    shortTitle: 'Insel Juist',
+    category: 'Historia · Cap. 5 · Isla de Juist: Krabbenbrötchen y olas',
+    lead: 'bombonig',
+    ambient: 'ocean',
+    mapX: 16,
+    mapY: 17,
     image: 'img/scene_juist.webp',
-    summary: 'Ferry al «Töwerland» sin coches, coche de caballos, sillas de playa y tarde acogedora con lluvia.',
+    summary: 'Aterrizaje en la isla sin coches, coche de caballos, panecillo de Krabbensalat en el Strandkorb y la brisa del mar del Norte.',
   },
   {
     id: 'story_06',
     num: 6,
     cefr: 'B1',
-    title: 'Cap. 6 · Trámites y fiesta en Oldenburg',
-    category: 'Historia · Cap. 6 · Trámites y fiesta en Oldenburg',
+    region: 'Hunte · Oldenburg',
+    title: 'Cap. 6 · Noche de Grünkohl junto al Hunte',
+    shortTitle: 'Fiesta en Oldenburg',
+    category: 'Historia · Cap. 6 · Noche de Grünkohl junto al Hunte',
     lead: 'corazonig',
+    ambient: 'rain',
+    mapX: 46,
+    mapY: 54,
     image: 'img/scene_party.webp',
-    summary: 'Del Bürgerbüro Oldenburg a una noche con sopa casera, Fidelio en la cocina, guitarra y brindis junto al Hunte.',
+    summary: 'De vuelta en Oldenburg: Bürgerbüro, Grünkohl calentito, guitarra de Bombonig y una postal con pista desde Austria.',
   },
   {
     id: 'story_07',
     num: 7,
     cefr: 'B1–B2',
-    title: 'Cap. 7 · Grünau im Almtal (Austria)',
-    category: 'Historia · Cap. 7 · Grünau im Almtal (Austria)',
+    region: 'Grünau im Almtal',
+    title: 'Cap. 7 · Esquí y nieve en Grünau im Almtal',
+    shortTitle: 'Almtal · Esquí',
+    category: 'Historia · Cap. 7 · Esquí y nieve en Grünau im Almtal',
     lead: 'coconig',
-    image: 'img/scene_almtal.webp',
-    summary: 'Senderos alpinos en Grünau im Almtal, el lago Almsee esmeralda y expresiones B2 entre montañas.',
+    ambient: 'kamin',
+    mapX: 73,
+    mapY: 75,
+    image: 'img/scene_almtal_ski.webp',
+    summary: 'Pistas nevadas entre abetos en Grünau im Almtal, bajadas en esquí y el lago Almsee brillando bajo las montañas.',
+  },
+  {
+    id: 'story_08',
+    num: 8,
+    cefr: 'B2',
+    region: 'Cabaña · Almtal',
+    title: 'Cap. 8 · Árbol de Navidad, chimenea y ¡tacos picantes!',
+    shortTitle: 'Navidad, Kamin y Tacos',
+    category: 'Historia · Cap. 8 · Árbol de Navidad, chimenea y tacos picantes',
+    lead: 'gemeinonig',
+    ambient: 'kamin',
+    mapX: 56,
+    mapY: 85,
+    image: 'img/scene_weihnachten_kamin.svg',
+    summary: 'Junto al árbol de Navidad y el fuego de la chimenea, Gemeinonig saca su tarro de chile picante: ¡por fin tacos caseros para todos!',
   },
 ];
 
 const GRAMMAR_TEACHING = {
   g_sein: 'Verbos base «sein/haben» y preguntas W-: fíjate bien en el sujeto (ich/du/er/wir/ihr).',
-  g_pres: 'En presente algunos verbos cambian la vocal en 2.ª/3.ª sg. (e→i, e→ie, a→ä).',
+  g_pres: '¡Trampa irregular de Gemeinonig! En presente algunos verbos cambian la vocal en du/er (e→i, e→ie, a→ä).',
   g_art: 'El artículo depende de género y caso: Nominativo (sujeto), Acusativo (objeto directo) o Dativo.',
   g_modal: 'Satzklammer: el verbo modal va conjugado en posición 2 y el infinitivo cierra al final.',
   g_trenn: 'Verbo separable: el prefijo (auf, mit, ein, ab…) vuela al final en frases principales.',
   g_akk_dat: 'Acusativo vs. Dativo: «mit, nach, bei, seit, von, zu» piden siempre dativo.',
-  g_perf: 'Perfekt: «sein» con desplazamiento/cambio de estado; «haben» en la gran mayoría.',
+  g_perf: 'Perfekt: «sein» con desplazamiento/cambio de estado; ¡cuidado con participios irregulares en -en!',
   g_praep: 'Wechselpräpositionen: ¿dónde? (Wo → Dativo) vs. ¿adónde? (Wohin → Acusativo).',
-  g_praet: 'En narración escrita y con «sein/haben/modales» los alemanes prefieren Präteritum.',
+  g_praet: '¡Zona traviesa de Gemeinonig! Los verbos irregulares en Präteritum cambian su raíz (ging, sah, sprach…).',
   g_neb: 'Subordinadas con «weil, dass, wenn, obwohl»: el verbo conjugado salta al final.',
-  g_konj: 'Konjunktiv II (wäre, hätte, könnte, würde): perfecto para cortesía e hipótesis.',
-  g_c1: 'Nivel avanzado: presta atención al genitivo y a la preposición fija de cada verbo.',
-  a_trampas: '¡Alerta de falso amigo ES→DE! No te fíes de cómo suena en español.',
-  a_alltag: 'Vocabulario práctico para moverte como local en Oldenburg y toda Alemania.',
+  g_konj: 'Konjunktiv II irregular (wäre, hätte, könnte, würde): cortesía, deseos e hipótesis.',
+  g_c1: 'Nivel avanzado: genitivo y preposiciones fijas — ¡ni Gemeinonig te frena!',
+  a_trampas: '¡Alerta de falso amigo ES→DE de Gemeinonig! No te fíes de cómo suena en español.',
+  a_alltag: 'Vocabulario práctico para moverte con calma por Oldenburg y toda Alemania.',
   a_buro: 'Registro profesional alemán: claro, directo y cortés con «Sie».',
 };
 
@@ -177,13 +249,28 @@ const TOPIC_DEFAULT_COMPANION = {
   deutschland: 'coconig',
 };
 
+// Irregular / tricky cards where cheeky Gemeinonig loves popping up!
+const IRREGULAR_HINT_RE = /(irregular|e→i|e→ie|a→ä|au→äu|falso|trampa|Präteritum|Konjunktiv|genitivo)/i;
+
 export function isStoryCard(card) {
   return String(card?.id || '').startsWith('story_');
+}
+
+export function isGemeinonigCard(card) {
+  const cid = String(card?.id || '');
+  if (cid.startsWith('a_trampas_') || cid.startsWith('g_praet_') || cid.startsWith('g_konj_') || cid.startsWith('g_c1_')) {
+    return true;
+  }
+  if (cid.startsWith('g_pres_') && IRREGULAR_HINT_RE.test(card?.hint || '')) {
+    return true;
+  }
+  return false;
 }
 
 export function pickCompanionForCard(card, { isStretch = false } = {}) {
   const full = `${card?.sentence || ''} ${card?.translation || ''}`;
   if (isStoryCard(card)) {
+    if (/\bGemeinonig\b/.test(full)) return COMPANIONS.gemeinonig;
     if (/\bHonig\b/.test(full)) return COMPANIONS.honig;
     if (/\bBombonig\b/.test(full)) return COMPANIONS.bombonig;
     if (/\bCorazonig\b/.test(full)) return COMPANIONS.corazonig;
@@ -191,10 +278,11 @@ export function pickCompanionForCard(card, { isStretch = false } = {}) {
     const ch = STORY_CHAPTERS.find(c => (card.id || '').startsWith(c.id));
     return COMPANIONS[ch?.lead || 'honig'];
   }
+  if (isGemeinonigCard(card)) return COMPANIONS.gemeinonig;
   if (isStretch) return COMPANIONS.coconig;
   const cid = String(card?.id || '');
   if (cid.startsWith('g_')) return COMPANIONS.corazonig;
-  if (cid.startsWith('a_trampas_') || cid.startsWith('c_')) return COMPANIONS.bombonig;
+  if (cid.startsWith('c_')) return COMPANIONS.bombonig;
   if (cid.startsWith('a_alltag_') || cid.startsWith('a_buro_')) return COMPANIONS.coconig;
   const tid = TOPIC_DEFAULT_COMPANION[card?.topic] || 'honig';
   return COMPANIONS[tid];
@@ -205,11 +293,11 @@ export function teachingLineForCard(card, companion, { isStretch = false, isTran
   if (isStoryCard(card)) {
     const ch = STORY_CHAPTERS.find(c => cid.startsWith(c.id));
     return ch
-      ? `${ch.title}: ¡sigue nuestra aventura!`
-      : '¡Aventura de Honig, Bombonig, Corazonig y Coconig!';
+      ? `${ch.title}`
+      : '¡La gran búsqueda de los tacos picantes!';
   }
   if (isTranslation) {
-    return '¡Modo producción! Traduce la idea completa al alemán sin miedo a probar tu propia variante.';
+    return '¡Modo producción! Traduce la idea completa al alemán con calma y a tu manera.';
   }
   if (isVisualOnly) {
     return '¡Reto visual! Mira la ilustración y completa el hueco solo por contexto.';
@@ -235,7 +323,8 @@ export function teachingLineForCard(card, companion, { isStretch = false, isTran
 export function reactionLine(companion, { ok, exact, errType, combo = 0, target = '', isStory = false }) {
   const id = companion?.id || 'honig';
   if (!ok) {
-    if (id === 'honig') return `¡Sin prisa! Era «${target}». La repetiremos pronto y verás que se queda.`;
+    if (id === 'gemeinonig') return `¡Jeje, te pillé con «${target}»! Pero la próxima vez seguro que me ganas 🌶️`;
+    if (id === 'honig') return `¡Sin prisa! Era «${target}». Respira hondo, la repetiremos pronto con calma.`;
     if (id === 'bombonig') return `¡Uy, casi! Apúntate «${target}» — la próxima cae segurísimo.`;
     if (id === 'corazonig') return `Cada fallo fija mejor la regla: «${target}». ¡Sigue con cariño y ritmo!`;
     return `¡Buen intento de explorador! La palabra exacta era «${target}».`;
@@ -245,10 +334,11 @@ export function reactionLine(companion, { ok, exact, errType, combo = 0, target 
     if (errType === 'typo') return `¡La sabías! Pequeño baile de dedos en «${target}».`;
     return `¡Bien resuelto con ayuda! «${target}» ya va entrando en memoria.`;
   }
-  if (combo >= 10) return `¡×${combo} seguidas! Toda la pandilla (Honig, Bombonig, Corazonig y Coconig) te aplaude.`;
-  if (combo >= 5) return `¡Racha ×${combo}! Más dulce que Bombonig — ¡sigue así!`;
-  if (isStory) return `¡Capítulo en marcha! «${target}» encaja perfecto en la historia.`;
-  if (id === 'honig') return `¡Qué suave! «${target}» salió natural y redondo.`;
+  if (id === 'gemeinonig') return `¡Agh, me pillaste! Ni mi trampa con «${target}» pudo contigo 🌶️`;
+  if (combo >= 10) return `¡×${combo} seguidas! Honig, Bombonig, Corazonig, Coconig y hasta Gemeinonig aplauden.`;
+  if (combo >= 5) return `¡Racha ×${combo}! Más dulce que Bombonig — ¡qué calma y qué ritmo!`;
+  if (isStory) return `¡Escena superada! «${target}» nos acerca un paso más a los tacos picantes.`;
+  if (id === 'honig') return `¡Qué suave! «${target}» salió natural y tranquilo.`;
   if (id === 'bombonig') return `¡Dulce acierto! «${target}» directo a tu vocabulario.`;
   if (id === 'corazonig') return `¡De corazón, clavado! Dominas «${target}».`;
   return `¡Ruta despejada! «${target}» superado como un local.`;

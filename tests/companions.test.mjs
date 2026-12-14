@@ -2,46 +2,52 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  COMPANIONS, COMPANION_LIST, STORY_CHAPTERS, isStoryCard,
+  COMPANIONS, COMPANION_LIST, STORY_CHAPTERS, isStoryCard, isGemeinonigCard,
   pickCompanionForCard, teachingLineForCard, reactionLine, computeStoryProgress,
 } from '../docs/companions.js';
 import { pickNextCard, defaultLevelProfile, isCardSolid } from '../docs/level.js';
 
 const cards = JSON.parse(fs.readFileSync(new URL('../docs/cards.json', import.meta.url), 'utf8'));
 
-test('companions metadata and 7 story chapters cover all 28 story cards', () => {
-  assert.equal(COMPANION_LIST.length, 4);
-  assert.deepEqual(COMPANION_LIST.map(c => c.id), ['honig', 'bombonig', 'corazonig', 'coconig']);
-  assert.equal(STORY_CHAPTERS.length, 7);
+test('5 companions and 8 story chapters cover all 32 taco-quest story cards', () => {
+  assert.equal(COMPANION_LIST.length, 5);
+  assert.deepEqual(
+    COMPANION_LIST.map(c => c.id),
+    ['honig', 'bombonig', 'corazonig', 'coconig', 'gemeinonig']
+  );
+  assert.equal(STORY_CHAPTERS.length, 8);
 
   const storyCards = cards.filter(isStoryCard);
-  assert.equal(storyCards.length, 28);
+  assert.equal(storyCards.length, 32);
   const progress = computeStoryProgress(cards, { cards: {} }, isCardSolid);
-  assert.equal(progress.reduce((acc, ch) => acc + ch.total, 0), 28);
+  assert.equal(progress.reduce((acc, ch) => acc + ch.total, 0), 32);
   for (const ch of progress) {
     assert.equal(ch.total, 4, `Chapter ${ch.id} should have 4 story cards`);
+    assert.ok(Number.isFinite(ch.mapX) && Number.isFinite(ch.mapY));
   }
 });
 
-test('pickCompanionForCard matches story characters, grammar, false friends, and stretch cards', () => {
-  const s1 = cards.find(c => c.id === 'story_01_01');
-  const s2 = cards.find(c => c.id === 'story_01_02');
-  const s3 = cards.find(c => c.id === 'story_01_03');
-  const s4 = cards.find(c => c.id === 'story_01_04');
+test('pickCompanionForCard assigns Gemeinonig to irregulars/traps and story companions accurately', () => {
+  const s1 = cards.find(c => c.id === 'story_01_01'); // Honig
+  const s3 = cards.find(c => c.id === 'story_01_03'); // Bombonig
+  const s4 = cards.find(c => c.id === 'story_01_04'); // Gemeinonig
   assert.equal(pickCompanionForCard(s1).id, 'honig');
-  assert.equal(pickCompanionForCard(s2).id, 'bombonig');
-  assert.equal(pickCompanionForCard(s3).id, 'corazonig');
-  assert.equal(pickCompanionForCard(s4).id, 'coconig');
+  assert.equal(pickCompanionForCard(s3).id, 'bombonig');
+  assert.equal(pickCompanionForCard(s4).id, 'gemeinonig');
 
-  const gCard = cards.find(c => c.id.startsWith('g_perf_'));
-  assert.equal(pickCompanionForCard(gCard).id, 'corazonig');
-  assert.ok(teachingLineForCard(gCard, COMPANIONS.corazonig).includes('Perfekt'));
+  const trampa = cards.find(c => c.id.startsWith('a_trampas_'));
+  assert.equal(isGemeinonigCard(trampa), true);
+  assert.equal(pickCompanionForCard(trampa).id, 'gemeinonig');
 
-  const stretch = pickCompanionForCard({ id: 't_00_001', topic: 'alltag', cefr: 'B2' }, { isStretch: true });
-  assert.equal(stretch.id, 'coconig');
+  const gPraet = cards.find(c => c.id.startsWith('g_praet_'));
+  assert.equal(pickCompanionForCard(gPraet).id, 'gemeinonig');
 
-  assert.ok(reactionLine(COMPANIONS.bombonig, { ok: true, exact: true, combo: 5, target: 'Brot' }).includes('×5'));
-  assert.ok(reactionLine(COMPANIONS.honig, { ok: false, target: 'Schlüssel' }).includes('Schlüssel'));
+  const gPerf = cards.find(c => c.id.startsWith('g_perf_'));
+  assert.equal(pickCompanionForCard(gPerf).id, 'corazonig');
+  assert.ok(teachingLineForCard(gPerf, COMPANIONS.corazonig).includes('Perfekt'));
+
+  assert.ok(reactionLine(COMPANIONS.gemeinonig, { ok: true, exact: true, target: 'fährt' }).includes('fährt'));
+  assert.ok(reactionLine(COMPANIONS.gemeinonig, { ok: false, target: 'nimmt' }).includes('nimmt'));
 });
 
 test('pickNextCard plays STORY mode in exact narrative sequence', () => {

@@ -134,6 +134,19 @@
     40% { transform: translateY(-3px) rotate(3deg); }
     80% { transform: translateY(-1px) rotate(-2.5deg); }
   }
+  @keyframes charGemeinonig {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    30% { transform: translateY(-3px) rotate(-5deg) scale(1.03); }
+    65% { transform: translateY(-1px) rotate(5deg) scale(1.02); }
+  }
+  @keyframes mapPulse {
+    0%, 100% { transform: scale(1); opacity: 0.72; }
+    50% { transform: scale(1.45); opacity: 0.15; }
+  }
+  @keyframes ambientDot {
+    0%, 100% { opacity: 0.55; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
   @keyframes charCelebrate {
     0% { transform: translateY(0) scale(1); }
     25% { transform: translateY(-12px) scale(1.14, 0.92) rotate(-7deg); }
@@ -177,7 +190,16 @@
   }
   .shell { max-width: 720px; width: 100%; margin: 0 auto; position: relative; }
 
-  /* Confetti Canvas Overlay */
+  /* Background Ambient Atmosphere Canvas & Confetti Canvas */
+  #ambient-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+  }
   #confetti-canvas {
     position: fixed;
     inset: 0;
@@ -186,6 +208,7 @@
     pointer-events: none;
     z-index: 300;
   }
+  .shell { max-width: 720px; width: 100%; margin: 0 auto; position: relative; z-index: 2; }
 
   header {
     display: flex;
@@ -234,23 +257,23 @@
   .pill.warm { color: var(--orange); border-color: var(--orange); background: var(--warm-bg); }
   .pill.warn { color: var(--red); border-color: var(--red); }
 
-  /* Segmented Navigation Tabs */
+  /* Segmented Navigation Tabs (4 views: Practicar, Viaje, Temas, Nivel) */
   .nav-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
     background: var(--bg2);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 4px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     box-shadow: var(--shadow);
   }
   .nav-tab {
     font-family: inherit;
-    font-size: 0.85rem;
+    font-size: 0.81rem;
     font-weight: 700;
-    padding: 8px 10px;
+    padding: 8px 6px;
     border: none;
     border-radius: 10px;
     background: transparent;
@@ -260,8 +283,153 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
+    white-space: nowrap;
   }
+  @media (max-width: 440px) {
+    .nav-tab { font-size: 0.76rem; padding: 8px 4px; gap: 3px; }
+    .tab-badge { display: none; }
+  }
+
+  /* Ambient Soundscape Bar */
+  .ambient-drawer {
+    display: none;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    animation: cardEnter 0.2s ease;
+  }
+  .ambient-drawer.open { display: block; }
+  .ambient-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .ambient-btn {
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .ambient-btn.active {
+    background: var(--ok-bg);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .ambient-vol-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .ambient-vol-row input[type="range"] { flex: 1; accent-color: var(--green); cursor: pointer; }
+  .pill.ambient-on {
+    color: var(--green);
+    border-color: var(--green);
+    background: var(--ok-bg);
+  }
+  .ambient-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--green);
+    display: inline-block;
+    margin-right: 4px;
+    animation: ambientDot 2.2s ease-in-out infinite;
+  }
+
+  /* Interactive Storybook Map (Viaje Tab) */
+  .map-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .map-header {
+    padding: 14px 16px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .map-header h2 { font-size: 1.02rem; font-weight: 800; color: var(--sentence-fg); }
+  .map-header p { font-size: 0.78rem; color: var(--muted); }
+  .map-canvas-wrap {
+    position: relative;
+    width: 100%;
+    background: #d8d2be;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .story-map-svg { width: 100%; height: auto; display: block; }
+  .map-pin { cursor: pointer; }
+  .map-pin-ring { transform-box: fill-box; transform-origin: center; animation: mapPulse 2.4s ease-in-out infinite; }
+  .map-stop-preview {
+    padding: 14px 16px 16px;
+  }
+  .stop-preview-grid {
+    display: grid;
+    grid-template-columns: 205px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  @media (max-width: 560px) {
+    .stop-preview-grid { grid-template-columns: 1fr; gap: 10px; }
+  }
+  .stop-preview-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 13px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .stop-kicker {
+    font-size: 0.73rem;
+    font-weight: 750;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .stop-title { font-size: 1rem; font-weight: 800; color: var(--sentence-fg); margin: 2px 0 4px; line-height: 1.25; }
+  .stop-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.42; margin-bottom: 10px; }
+  .stop-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 14px 14px;
+    scrollbar-width: none;
+  }
+  .stop-strip::-webkit-scrollbar { display: none; }
+  .stop-pill {
+    flex: 0 0 auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .stop-pill.active { border-color: var(--blue); color: var(--blue); background: var(--bg3); }
+  .stop-pill.done { border-color: var(--green); color: var(--green); }
   .nav-tab.active {
     background: var(--blue);
     color: var(--btn-primary-fg);
@@ -358,6 +526,7 @@
   .companion-avatar.anim-bombonig { animation: charBombonig 2.4s ease-in-out infinite; border-color: var(--red); }
   .companion-avatar.anim-corazonig { animation: charCorazonig 2.2s ease-in-out infinite; border-color: var(--purple); }
   .companion-avatar.anim-coconig { animation: charCoconig 2.8s ease-in-out infinite; border-color: var(--green); }
+  .companion-avatar.anim-gemeinonig { animation: charGemeinonig 2.1s ease-in-out infinite; border-color: var(--orange); }
   .companion-avatar.mood-happy { animation: charCelebrate 0.58s ease !important; }
   .companion-avatar.mood-comfort { animation: charComfort 0.52s ease !important; }
   .companion-avatar.mood-squish { animation: charSquish 0.42s ease !important; }
@@ -470,6 +639,7 @@
   .squad-avatar.anim-bombonig { animation: charBombonig 2.4s ease-in-out infinite; border-color: var(--red); }
   .squad-avatar.anim-corazonig { animation: charCorazonig 2.2s ease-in-out infinite; border-color: var(--purple); }
   .squad-avatar.anim-coconig { animation: charCoconig 2.8s ease-in-out infinite; border-color: var(--green); }
+  .squad-avatar.anim-gemeinonig { animation: charGemeinonig 2.1s ease-in-out infinite; border-color: var(--orange); }
   .squad-info { flex: 1; min-width: 0; }
   .squad-name { font-size: 0.9rem; font-weight: 800; color: var(--sentence-fg); }
   .squad-origin { font-size: 0.72rem; color: var(--blue); font-weight: 650; }
@@ -1157,6 +1327,7 @@
 </head>
 <body>
 
+<canvas id="ambient-canvas"></canvas>
 <canvas id="confetti-canvas"></canvas>
 
 <div class="shell">
@@ -1164,6 +1335,7 @@
     <span class="brand" onclick="switchTab('practice')"><span class="brand-dot"></span>Deutsch</span>
     <div class="top-actions">
       <button id="btn-install" class="pill ok" onclick="installApp()" style="display:none" title="Instalar app en el móvil">Instalar</button>
+      <button id="btn-ambient-pill" class="pill" onclick="toggleAmbientDrawer()" title="Sonido ambiente relajante (Nordsee, lluvia, Heide, chimenea)">🌿 Calma</button>
       <button id="btn-streak-pill" class="pill warm" onclick="switchTab('level')" title="Tu racha diaria y XP">🔥 0 · 0 XP</button>
       <button id="btn-level-pill" class="pill accent" onclick="switchTab('level')" title="Ver y ajustar tu nivel de alemán">A1 · Auto</button>
       <button id="btn-theme-toggle" class="pill" onclick="toggleTheme()">Light</button>
@@ -1171,9 +1343,21 @@
     </div>
   </header>
 
+  <div class="ambient-drawer" id="ambient-drawer">
+    <div class="ambient-row" id="ambient-buttons"></div>
+    <div class="ambient-vol-row">
+      <span>Volumen suave</span>
+      <input id="ambient-volume" type="range" min="0.1" max="1" step="0.05" value="0.4" oninput="onAmbientVolume(this.value)">
+      <span id="ambient-desc">Relájate mientras aprendes</span>
+    </div>
+  </div>
+
   <nav class="nav-tabs" aria-label="Navegación principal">
     <button class="nav-tab active" id="tab-practice" onclick="switchTab('practice')">
       Practicar <span class="tab-badge" id="badge-quota">0/30</span>
+    </button>
+    <button class="nav-tab" id="tab-journey" onclick="switchTab('journey')">
+      Viaje <span class="tab-badge" id="badge-journey">0/8</span>
     </button>
     <button class="nav-tab" id="tab-topics" onclick="switchTab('topics')">
       Temas <span class="tab-badge" id="badge-topics">12</span>
@@ -1200,8 +1384,8 @@
           <button class="lvl-btn" onclick="pickInitialLevel('C1')">C1</button>
         </div>
         <div class="actions">
-          <button class="primary" onclick="startPlacement()">Test rápido con Coconig (1 min)</button>
-          <button onclick="startStory()">Empezar historia</button>
+          <button class="primary" onclick="switchTab('journey')">Abrir mapa del viaje 🗺</button>
+          <button onclick="startPlacement()">Test rápido (1 min)</button>
           <button onclick="dismissOnboard()">Practicar ya</button>
         </div>
       </div>
@@ -1327,20 +1511,36 @@
     </main>
   </section>
 
-  <!-- VIEW 2: TEMAS -->
+  <!-- VIEW 2: VIAJE (INTERACTIVE STORYBOOK MAP) -->
+  <section id="view-journey" class="view">
+    <div class="map-card">
+      <div class="map-header">
+        <div>
+          <h2>Mapa del viaje · En busca de los tacos picantes 🌶️</h2>
+          <p id="map-progress-sub">Camina de punto en punto: Oldenburg · Heide · Lutzhansa a Juist · Grünau im Almtal</p>
+        </div>
+        <button class="primary" style="padding:7px 13px;font-size:0.8rem" onclick="startStory()">Seguir historia</button>
+      </div>
+      <div class="map-canvas-wrap" id="story-map-wrap"></div>
+      <div class="stop-strip" id="stop-strip"></div>
+      <div class="map-stop-preview" id="map-stop-preview"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: TEMAS -->
   <section id="view-topics" class="view">
     <div class="story-section" id="story-section">
-      <div class="story-hero" onclick="startStory()">
-        <img src="img/char_squad.webp" alt="Historia de Honig, Bombonig, Corazonig y Coconig" loading="lazy">
+      <div class="story-hero" onclick="switchTab('journey')">
+        <img src="img/char_squad.webp" alt="Historia de Honig, Bombonig, Corazonig, Coconig y Gemeinonig" loading="lazy">
         <div class="story-hero-text">
-          <h3>Historia · Honig, Bombonig, Corazonig y Coconig</h3>
-          <p id="story-hero-sub">Oldenburg · Heide · Juist · Grünau im Almtal (A1 → B2)</p>
+          <h3>Mapa e Historia · En busca de los tacos picantes 🌶️</h3>
+          <p id="story-hero-sub">Oldenburg · Heide · Lutzhansa a Juist · Grünau im Almtal (A1 → B2)</p>
         </div>
       </div>
       <div class="story-body">
         <div class="actions" style="justify-content:space-between;align-items:center">
-          <button class="primary" onclick="startStory()">Jugar toda la historia (28)</button>
-          <button class="pill" id="btn-story-toggle" onclick="toggleStoryChapters()">Ver 7 capítulos ▾</button>
+          <button class="primary" onclick="switchTab('journey')">Abrir mapa interactivo 🗺</button>
+          <button class="pill" id="btn-story-toggle" onclick="toggleStoryChapters()">Ver 8 capítulos ▾</button>
         </div>
         <div class="story-chapters" id="story-chapters" style="display:none"></div>
       </div>
@@ -1424,7 +1624,7 @@
 
     <div class="panel">
       <h3>Tu pandilla de profes</h3>
-      <p>Honig, Bombonig, Corazonig y Coconig te guían con trucos de gramática, historias y ánimo en cada tarjeta.</p>
+      <p>Honig, Bombonig, Corazonig, Coconig y el travieso Gemeinonig te acompañan en cada parada y en cada regla del alemán.</p>
       <div class="squad-grid" id="squad-grid"></div>
     </div>
 
@@ -1457,7 +1657,7 @@
 <!-- SETTINGS MODAL -->
 <div class="modal-backdrop" id="sync-modal" onclick="if(event.target===this)closeSettingsModal()">
   <div class="modal">
-    <h3>Ajustes · Deutsch Cloze v2.3</h3>
+    <h3>Ajustes · Deutsch Cloze v3.0</h3>
     <p id="cfg-stats">Cargando progreso…</p>
 
     <label class="field-label" for="cfg-daily-limit">Meta diaria de tarjetas nuevas</label>
@@ -1527,11 +1727,14 @@ import {
   BADGES, defaultFunState, normalizeFunState, currentStreak, todayXpValue, recordFunOutcome,
 } from './fun.js';
 import {
-  COMPANIONS, COMPANION_LIST, isStoryCard, pickCompanionForCard,
+  COMPANIONS, COMPANION_LIST, STORY_CHAPTERS, isStoryCard, pickCompanionForCard,
   teachingLineForCard, reactionLine, computeStoryProgress,
 } from './companions.js';
+import {
+  AMBIENT_MODES, suggestAmbientForCard, createAmbientEngine,
+} from './ambient.js';
 
-const APP_VERSION = '2.3';
+const APP_VERSION = '3.0';
 const STATE_KEY = 'deutsch_fsrs_state_v1';
 const PREFS_KEY = 'deutsch_prefs_v2';
 const BONUS_KEY = 'deutsch_bonus_new_v1';
@@ -1562,9 +1765,12 @@ let expandedTopics = new Set();
 let storyChaptersOpen = false;
 let activeCompanion = COMPANIONS.honig;
 let companionTipCursor = 0;
+let selectedMapChapterIdx = 0;
+let ambientDrawerOpen = false;
+const ambient = createAmbientEngine();
 
-const COMP_SPARKLE = { honig: '🍯', bombonig: '🍬', corazonig: '❤️', coconig: '🥥' };
-const COMP_TOPIC = { honig: 'alltag', bombonig: 'ausdruecke', corazonig: 'grammatik', coconig: 'reisen' };
+const COMP_SPARKLE = { honig: '🍯', bombonig: '🍬', corazonig: '❤️', coconig: '🥥', gemeinonig: '🌶️' };
+const COMP_TOPIC = { honig: 'alltag', bombonig: 'ausdruecke', corazonig: 'grammatik', coconig: 'reisen', gemeinonig: 'grammatik' };
 
 function setCompanion(comp, text, mood = 'idle', roleOverride = null) {
   activeCompanion = comp || COMPANIONS.honig;
@@ -1617,9 +1823,266 @@ window.toggleStoryChapters = () => {
   const box = document.getElementById('story-chapters');
   const btn = document.getElementById('btn-story-toggle');
   if (box) box.style.display = storyChaptersOpen ? 'grid' : 'none';
-  if (btn) btn.textContent = storyChaptersOpen ? 'Ocultar capítulos ▴' : 'Ver 7 capítulos ▾';
+  if (btn) btn.textContent = storyChaptersOpen ? 'Ocultar capítulos ▴' : 'Ver 8 capítulos ▾';
   if (storyChaptersOpen) renderStorySection();
 };
+
+// Ambient soundscape drawer & calm particle atmosphere
+function renderAmbientControls() {
+  const row = document.getElementById('ambient-buttons');
+  if (!row) return;
+  const cur = ambient.getMode();
+  row.innerHTML = AMBIENT_MODES.map((m) => `
+    <button type="button" class="ambient-btn ${cur === m.id ? 'active' : ''}" onclick="setAmbientMode('${m.id}')">${m.icon} ${esc(m.label)}</button>
+  `).join('');
+  const pill = document.getElementById('btn-ambient-pill');
+  const activeObj = AMBIENT_MODES.find(m => m.id === cur) || AMBIENT_MODES[0];
+  if (pill) {
+    pill.classList.toggle('ambient-on', cur !== 'off');
+    pill.innerHTML = cur === 'off'
+      ? '🌿 Calma'
+      : `<span class="ambient-live-dot"></span>${activeObj.icon} ${esc(activeObj.label.split(' · ')[0])}`;
+  }
+  const desc = document.getElementById('ambient-desc');
+  if (desc) desc.textContent = activeObj.desc;
+}
+
+window.toggleAmbientDrawer = () => {
+  ambientDrawerOpen = !ambientDrawerOpen;
+  document.getElementById('ambient-drawer')?.classList.toggle('open', ambientDrawerOpen);
+  renderAmbientControls();
+};
+
+window.setAmbientMode = (mode) => {
+  ambient.setMode(mode);
+  renderAmbientControls();
+  startAmbientParticles(mode);
+};
+
+window.onAmbientVolume = (val) => {
+  ambient.setVolume(Number(val));
+};
+
+// Gentle low-opacity floating ambient atmosphere particles (snow, rain, petals, sunlit sparkles)
+let ambAnimId = null;
+let ambParticleMode = 'off';
+function startAmbientParticles(mode) {
+  ambParticleMode = mode;
+  const canvas = document.getElementById('ambient-canvas');
+  if (!canvas || typeof canvas.getContext !== 'function' || typeof requestAnimationFrame !== 'function') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (ambAnimId && typeof cancelAnimationFrame === 'function') {
+    cancelAnimationFrame(ambAnimId);
+    ambAnimId = null;
+  }
+  const ctx = canvas.getContext('2d');
+  const w = (canvas.width = window.innerWidth || 400);
+  const h = (canvas.height = window.innerHeight || 700);
+  ctx.clearRect(0, 0, w, h);
+  if (mode === 'off') return;
+
+  const count = mode === 'rain' ? 38 : 26;
+  const parts = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: mode === 'rain' ? 1.2 : (1.8 + Math.random() * 2.8),
+    vx: mode === 'rain' ? -0.9 : (Math.random() - 0.5) * 0.45,
+    vy: mode === 'rain' ? (4.2 + Math.random() * 2.5) : mode === 'kamin' ? (-0.35 - Math.random() * 0.55) : (0.28 + Math.random() * 0.45),
+    alpha: 0.16 + Math.random() * 0.34,
+    phase: Math.random() * Math.PI * 2,
+  }));
+
+  function step() {
+    if (ambParticleMode !== mode) return;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+      p.phase += 0.015;
+      p.x += p.vx + (mode === 'rain' ? 0 : Math.sin(p.phase) * 0.25);
+      p.y += p.vy;
+      if (p.y > h + 14) { p.y = -10; p.x = Math.random() * w; }
+      if (p.y < -14) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -14) p.x = w + 10;
+      if (p.x > w + 14) p.x = -10;
+
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      if (mode === 'rain') {
+        ctx.strokeStyle = '#7aa2f7';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - 2.5, p.y + 11);
+        ctx.stroke();
+      } else if (mode === 'heide') {
+        ctx.fillStyle = p.phase % 2 > 1 ? '#bb9af7' : '#e0af68';
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r * 1.4, p.r * 0.75, p.phase, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (mode === 'kamin') {
+        ctx.fillStyle = p.phase % 2 > 1.2 ? '#ff9e64' : '#f4f0e4';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#7dcfff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    ambAnimId = requestAnimationFrame(step);
+  }
+  ambAnimId = requestAnimationFrame(step);
+}
+
+// Interactive Storybook Map (Viaje Tab)
+window.selectMapStop = (idx) => {
+  selectedMapChapterIdx = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, Number(idx) || 0));
+  renderJourneyView();
+};
+
+window.enterMapChapter = (idx) => {
+  const ch = STORY_CHAPTERS[idx] || STORY_CHAPTERS[0];
+  if (ambient.getMode() !== 'off' && ch.ambient) {
+    window.setAmbientMode(ch.ambient);
+  }
+  window.startStory(ch.category);
+};
+
+function renderJourneyView() {
+  const chaps = computeStoryProgress(allCards, state, isCardSolid);
+  const doneCount = chaps.filter(c => c.done).length;
+  const totalSolid = chaps.reduce((acc, c) => acc + c.solid, 0);
+  const totalCards = chaps.reduce((acc, c) => acc + c.total, 0);
+  const sub = document.getElementById('map-progress-sub');
+  if (sub) {
+    sub.textContent = `${doneCount}/${chaps.length} paradas exploradas · ${totalSolid}/${totalCards} escenas · Toca cualquier punto del mapa`;
+  }
+
+  // Pick first unfinished chapter if user hasn't picked one yet
+  const selIdx = Math.max(0, Math.min(chaps.length - 1, selectedMapChapterIdx));
+  const sel = chaps[selIdx];
+
+  // Build illustrated SVG storybook map (Nordsee/Juist -> Oldenburg -> Heide -> Grünau im Almtal)
+  const pts = chaps.map(c => ({ x: Math.round(c.mapX * 6), y: Math.round(c.mapY * 4.2), c }));
+  const landPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+  const wrap = document.getElementById('story-map-wrap');
+  if (wrap) {
+    wrap.innerHTML = `
+      <svg class="story-map-svg" viewBox="0 0 600 420" role="img" aria-label="Mapa interactivo de Juist, Oldenburg, la Heide y Grünau im Almtal">
+        <defs>
+          <linearGradient id="mParchment" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e9e1cb"/>
+            <stop offset="55%" stop-color="#dfd5b8"/>
+            <stop offset="100%" stop-color="#d7e0e6"/>
+          </linearGradient>
+          <linearGradient id="mSea" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7db4c7"/>
+            <stop offset="100%" stop-color="#a8cfd9"/>
+          </linearGradient>
+          <clipPath id="honigClip"><circle cx="${pts[selIdx].x}" cy="${pts[selIdx].y - 26}" r="15"/></clipPath>
+        </defs>
+        <rect width="600" height="420" fill="url(#mParchment)"/>
+
+        <!-- North Sea (Top-Left) + Juist Island -->
+        <path d="M0,0 L285,0 Q255,68 205,105 Q150,145 78,148 L0,160 Z" fill="url(#mSea)"/>
+        <path d="M24,42 Q42,36 60,42 M138,24 Q158,18 178,24 M110,98 Q128,92 146,98" fill="none" stroke="#eef7fa" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <!-- Car-free Island Juist sandbar -->
+        <ellipse cx="96" cy="72" rx="46" ry="13" fill="#f2dfc0" stroke="#c8ad82" stroke-width="1.5" transform="rotate(-8 96 72)"/>
+        <text x="96" y="48" text-anchor="middle" font-size="11" font-weight="750" fill="#17384d">Insel Juist</text>
+
+        <!-- Winding Hunte / Schlossgarten river through Oldenburg -->
+        <path d="M205,105 Q255,152 292,188 Q326,220 278,258" fill="none" stroke="#85b9cb" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+        <!-- Schlossgarten green park trees & Lappan hint -->
+        <circle cx="322" cy="176" r="18" fill="#89ad7e" opacity="0.65"/>
+        <circle cx="305" cy="192" r="14" fill="#6f9766" opacity="0.65"/>
+        <text x="256" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#3a2f22">Oldenburg (Oldb)</text>
+
+        <!-- Blooming Purple Heide Hills (Right-Center) -->
+        <ellipse cx="430" cy="186" rx="68" ry="30" fill="#b48bc7" opacity="0.34"/>
+        <ellipse cx="458" cy="198" rx="46" ry="20" fill="#9d6db8" opacity="0.30"/>
+        <text x="436" y="162" text-anchor="middle" font-size="11" font-weight="750" fill="#513463">Die Heide 🌸</text>
+
+        <!-- Alpine Snowy Region: Grünau im Almtal (South-East) -->
+        <polygon points="355,395 415,282 475,395" fill="#c7d5de"/>
+        <polygon points="415,282 396,318 415,310 434,318" fill="#ffffff"/>
+        <polygon points="428,395 492,268 564,395" fill="#b8c9d4"/>
+        <polygon points="492,268 470,312 492,302 515,312" fill="#ffffff"/>
+        <!-- Emerald Almsee -->
+        <ellipse cx="438" cy="366" rx="42" ry="12" fill="#5aa8a3" opacity="0.85"/>
+        <!-- Tiny Cozy Cabin + Glowing Christmas Tree at Stop 8 -->
+        <g transform="translate(310, 344)">
+          <rect x="-12" y="0" width="24" height="16" rx="2" fill="#7d5133"/>
+          <polygon points="-15,1 0,-11 15,1" fill="#eef4f9"/>
+          <rect x="-4" y="5" width="8" height="7" fill="#ffd166"/>
+          <polygon points="22,-4 15,14 29,14" fill="#2d5c38"/>
+          <circle cx="22" cy="-5" r="2.6" fill="#ffd166"/>
+        </g>
+        <text x="468" y="398" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e364a">Grünau im Almtal 🎄</text>
+
+        <!-- Storybook Route Path across all 8 chapters -->
+        <path d="${landPath}" fill="none" stroke="#8a6c4b" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+
+        <!-- Animated Lutzhansa flight path from Oldenburg to Juist -->
+        <path id="lutzhansa-arc" d="M258,151 Q180,82 96,72" fill="none" stroke="#2f5f8f" stroke-width="2" stroke-dasharray="3 5" opacity="0.75"/>
+        <g font-size="14">
+          <text text-anchor="middle" dominant-baseline="central">✈️</text>
+          <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#lutzhansa-arc"/>
+          </animateMotion>
+        </g>
+
+        <!-- Clickable Stop Pins (1..8) -->
+        ${pts.map((p, i) => {
+          const isSel = i === selIdx;
+          const fill = p.c.done ? '#3d7d34' : isSel ? '#0f3a73' : '#c4643a';
+          return `
+            <g class="map-pin" onclick="selectMapStop(${i})">
+              ${isSel ? `<circle class="map-pin-ring" cx="${p.x}" cy="${p.y}" r="16" fill="none" stroke="#0f3a73" stroke-width="3"/>` : ''}
+              <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 13 : 11}" fill="${fill}" stroke="#f6f2e7" stroke-width="2.5"/>
+              <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">${p.c.done ? '✓' : p.c.num}</text>
+            </g>`;
+        }).join('')}
+
+        <!-- Floating Honig Traveler Pin above Selected Stop -->
+        <g>
+          <circle cx="${pts[selIdx].x}" cy="${pts[selIdx].y - 26}" r="16.5" fill="#f6f2e7" stroke="#e0af68" stroke-width="2.5"/>
+          <image href="img/char_honig.webp" x="${pts[selIdx].x - 15}" y="${pts[selIdx].y - 41}" width="30" height="30" clip-path="url(#honigClip)"/>
+        </g>
+      </svg>
+    `;
+  }
+
+  const strip = document.getElementById('stop-strip');
+  if (strip) {
+    strip.innerHTML = chaps.map((ch, i) => `
+      <button type="button" class="stop-pill ${i === selIdx ? 'active' : ''} ${ch.done ? 'done' : ''}" onclick="selectMapStop(${i})">
+        ${ch.num}. ${esc(ch.shortTitle)}
+      </button>
+    `).join('');
+  }
+
+  const prev = document.getElementById('map-stop-preview');
+  if (prev && sel) {
+    const ambObj = AMBIENT_MODES.find(m => m.id === sel.ambient) || AMBIENT_MODES[3];
+    prev.innerHTML = `
+      <div class="stop-preview-grid">
+        <img class="stop-preview-img" src="${esc(sel.image)}" alt="${esc(sel.title)}">
+        <div>
+          <div class="stop-kicker">${esc(sel.region)} · ${esc(sel.cefr)} · con ${esc(sel.companion.name)} ${sel.companion.sparkle || ''}</div>
+          <div class="stop-title">${esc(sel.title)}</div>
+          <div class="stop-desc">${esc(sel.summary)}</div>
+          <div class="progress-bar" style="margin-bottom:8px"><div class="progress-fill" style="width:${sel.progressPct}%"></div></div>
+          <div class="actions">
+            <button class="primary" onclick="enterMapChapter(${selIdx})">Entrar en la historia → (${sel.solid}/${sel.total})</button>
+            <button class="pill" onclick="setAmbientMode('${esc(sel.ambient)}')">${ambObj.icon} ${esc(ambObj.label)}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
 
 window.practiceWithCompanion = (compId) => {
   const tid = COMP_TOPIC[compId] || 'alltag';
@@ -1735,52 +2198,9 @@ function applyVisualPrefs() {
   }
 }
 
-// Synthesized playful Web Audio chimes (zero external audio files, 100% offline!)
-let audioCtx = null;
-function ensureAudioCtx() {
-  if (!prefs.soundFx || typeof window === 'undefined') return null;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return null;
-  if (!audioCtx) audioCtx = new Ctx();
-  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-  return audioCtx;
-}
-
-function playTone(freq, startOffset, duration, gainPeak = 0.08, type = 'triangle') {
-  const ctx = ensureAudioCtx();
-  if (!ctx) return;
-  try {
-    const t0 = ctx.currentTime + startOffset;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t0);
-    g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(gainPeak, t0 + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
-    osc.connect(g);
-    g.connect(ctx.destination);
-    osc.start(t0);
-    osc.stop(t0 + duration + 0.02);
-  } catch {}
-}
-
+// Soft warm celesta/kalimba chimes powered by ambient.js
 function playSound(kind, combo = 1) {
-  if (!prefs.soundFx) return;
-  const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]; // C5 D5 E5 G5 A5 C6
-  if (kind === 'ok') {
-    const base = pentatonic[Math.min(pentatonic.length - 2, Math.max(0, (combo - 1) % 5))];
-    playTone(base, 0, 0.14, 0.075, 'triangle');
-    playTone(base * 1.25, 0.07, 0.22, 0.085, 'sine');
-  } else if (kind === 'celebrate') {
-    playTone(523.25, 0, 0.15, 0.08, 'triangle');
-    playTone(659.25, 0.08, 0.15, 0.08, 'triangle');
-    playTone(783.99, 0.16, 0.18, 0.085, 'triangle');
-    playTone(1046.5, 0.24, 0.34, 0.095, 'sine');
-  } else if (kind === 'wrong') {
-    playTone(230, 0, 0.14, 0.055, 'sine');
-    playTone(196, 0.08, 0.18, 0.05, 'sine');
-  }
+  ambient.playChime(kind, combo, Boolean(prefs.soundFx));
 }
 
 // Lightweight Canvas Confetti burst (zero dependencies!)
@@ -2017,6 +2437,9 @@ function updateTopChrome() {
   document.getElementById('btn-streak-pill').textContent = `🔥 ${st} · ${txp} XP`;
   document.getElementById('btn-level-pill').textContent = activeLevelLabel();
   document.getElementById('badge-quota').textContent = `${nt}/${cap}`;
+  const chapsDone = computeStoryProgress(allCards, state, isCardSolid).filter(c => c.done).length;
+  const bj = document.getElementById('badge-journey');
+  if (bj) bj.textContent = `${chapsDone}/${STORY_CHAPTERS.length}`;
   document.getElementById('badge-topics').textContent = String(topicsMeta.length || 12);
   document.getElementById('badge-level').textContent = activeCefr === 'ALL' ? '∞' : activeCefr;
   document.getElementById('footer-today').textContent = `Hoy: ${nt}/${cap} nuevas · ${rt} repasos · ${txp} XP`;
@@ -2082,10 +2505,11 @@ function switchTab(tab) {
   clearAutoNext();
   flushPending();
   activeTab = tab;
-  for (const name of ['practice', 'topics', 'level']) {
-    document.getElementById(`view-${name}`).classList.toggle('active', name === tab);
-    document.getElementById(`tab-${name}`).classList.toggle('active', name === tab);
+  for (const name of ['practice', 'journey', 'topics', 'level']) {
+    document.getElementById(`view-${name}`)?.classList.toggle('active', name === tab);
+    document.getElementById(`tab-${name}`)?.classList.toggle('active', name === tab);
   }
+  if (tab === 'journey') renderJourneyView();
   if (tab === 'topics') renderTopics();
   if (tab === 'level') renderLevelView();
   if (tab === 'practice' && !placement && !current && !showingDone && allCards.length) {
@@ -2324,7 +2748,10 @@ function renderCard(card) {
     isTranslation: Boolean(tmode),
     isVisualOnly: Boolean(prefs.hardMode),
   });
-  setCompanion(comp, teachLine, 'idle', isStoryCard(card) ? 'Historia en Oldenburg' : null);
+  setCompanion(comp, teachLine, comp.id === 'gemeinonig' ? 'squish' : 'idle', isStoryCard(card) ? 'Historia · Viaje' : null);
+  if (comp.id === 'gemeinonig' && prefs.soundFx) {
+    playSound('trick');
+  }
 
   const heroEl = document.getElementById('card-hero');
   const metaBar = document.getElementById('c-meta-bar');
@@ -2562,7 +2989,7 @@ function showOutcome(out, updated, fbText, funRes = null) {
     autoNextTimer = setTimeout(() => {
       autoNextTimer = null;
       window.loadNext();
-    }, exactOk ? 520 : 950);
+    }, exactOk ? 720 : 1150);
   } else {
     document.getElementById('btn-submit').style.display = 'none';
     document.getElementById('btn-next').style.display = 'inline-block';
@@ -2893,7 +3320,7 @@ function updateModalStats() {
   if (!el) return;
   const learned = Object.values(state.cards || {}).filter(c => Number(c?.reps || 0) > 0).length;
   const revCount = (state.reviews || []).length;
-  el.textContent = `Versión v${APP_VERSION} · ${allCards.length} tarjetas · 94 ilustraciones · ${learned} aprendidas · ${revCount} repasos · ${state.fun?.xp || 0} XP`;
+  el.textContent = `Versión v${APP_VERSION} · ${allCards.length} tarjetas · 99 ilustraciones · ${learned} aprendidas · ${revCount} repasos · ${state.fun?.xp || 0} XP`;
 }
 
 window.openSettingsModal = () => {
@@ -3035,7 +3462,10 @@ if ('serviceWorker' in navigator) {
 }
 
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
+  if (document.hidden) {
+    ambient.pauseIfHidden();
+  } else {
+    ambient.resumeIfVisible();
     swReg?.update().catch(() => {});
     updateTopChrome();
     if (showingDone && allCards.length) {
@@ -3048,6 +3478,7 @@ document.addEventListener('visibilitychange', () => {
 // Boot
 applyTheme();
 applyVisualPrefs();
+renderAmbientControls();
 await fetchDeck();
 bootstrapLegacyLevelIfNeeded();
 updateTopChrome();

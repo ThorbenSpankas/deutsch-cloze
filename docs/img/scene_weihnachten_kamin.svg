@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c2a21"/>
+      <stop offset="100%" stop-color="#281a14"/>
+    </linearGradient>
+    <radialGradient id="fireGlow" cx="50%" cy="62%" r="52%">
+      <stop offset="0%" stop-color="#ffaa44" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#e06a2b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#281a14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17243b"/>
+      <stop offset="100%" stop-color="#2a4468"/>
+    </linearGradient>
+    <linearGradient id="woodFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b4730"/>
+      <stop offset="100%" stop-color="#482f1e"/>
+    </linearGradient>
+    <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d6b47"/>
+      <stop offset="100%" stop-color="#22422a"/>
+    </linearGradient>
+    <style>
+      .flame1 { transform-origin: 320px 235px; animation: flicker 1.6s ease-in-out infinite; }
+      .flame2 { transform-origin: 320px 236px; animation: flicker2 1.2s ease-in-out infinite; }
+      .tw1 { animation: twinkle 2.4s ease-in-out infinite; }
+      .tw2 { animation: twinkle 3.1s ease-in-out infinite 0.7s; }
+      .tw3 { animation: twinkle 2.7s ease-in-out infinite 1.3s; }
+      .snow { animation: snowFall 5.5s linear infinite; }
+      .snow2 { animation: snowFall 7s linear infinite 2s; }
+      .glowPulse { animation: glow 2.8s ease-in-out infinite; }
+      @keyframes flicker { 0%,100% { transform: scaleY(1) scaleX(1); } 50% { transform: scaleY(1.12) scaleX(0.94); } }
+      @keyframes flicker2 { 0%,100% { transform: scaleY(0.95) rotate(-2deg); } 50% { transform: scaleY(1.1) rotate(3deg); } }
+      @keyframes twinkle { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes glow { 0%,100% { opacity: 0.85; } 50% { opacity: 1; } }
+      @keyframes snowFall { 0% { transform: translateY(-12px); opacity: 0; } 20% { opacity: 0.9; } 85% { opacity: 0.85; } 100% { transform: translateY(88px); opacity: 0; } }
+    </style>
+  </defs>
+
+  <!-- Cozy alpine wooden cabin wall -->
+  <rect width="640" height="272" fill="url(#wall)"/>
+  <g stroke="#221610" stroke-opacity="0.35" stroke-width="2">
+    <line x1="0" y1="45" x2="640" y2="45"/>
+    <line x1="0" y1="90" x2="640" y2="90"/>
+    <line x1="0" y1="135" x2="640" y2="135"/>
+    <line x1="0" y1="180" x2="640" y2="180"/>
+    <line x1="0" y1="225" x2="640" y2="225"/>
+  </g>
+  <rect y="272" width="640" height="88" fill="url(#woodFloor)"/>
+  <rect width="640" height="360" fill="url(#fireGlow)" class="glowPulse"/>
+
+  <!-- Snowy Alpine Window (Left) -->
+  <g transform="translate(34, 48)">
+    <rect x="-5" y="-5" width="122" height="114" rx="8" fill="#5e3d28" stroke="#2c1b11" stroke-width="2"/>
+    <rect width="112" height="104" rx="4" fill="url(#nightSky)"/>
+    <!-- Distant snowy Almtal peaks -->
+    <polygon points="0,84 26,48 54,76 82,40 112,84 112,104 0,104" fill="#d9e5f0" opacity="0.88"/>
+    <polygon points="0,92 38,68 72,88 112,72 112,104 0,104" fill="#eef4f9"/>
+    <circle cx="88" cy="22" r="9" fill="#f7e3a1"/>
+    <!-- Falling snow -->
+    <g fill="#ffffff" class="snow">
+      <circle cx="18" cy="14" r="2"/>
+      <circle cx="48" cy="6" r="1.8"/>
+      <circle cx="76" cy="16" r="2.2"/>
+      <circle cx="96" cy="10" r="1.6"/>
+    </g>
+    <g fill="#ffffff" class="snow2">
+      <circle cx="32" cy="12" r="1.7"/>
+      <circle cx="64" cy="4" r="2"/>
+      <circle cx="102" cy="18" r="1.8"/>
+    </g>
+    <!-- Window mullions -->
+    <line x1="56" y1="0" x2="56" y2="104" stroke="#5e3d28" stroke-width="5"/>
+    <line x1="0" y1="52" x2="112" y2="52" stroke="#5e3d28" stroke-width="5"/>
+    <rect x="-8" y="104" width="128" height="10" rx="3" fill="#704a30"/>
+  </g>
+
+  <!-- Stone Fireplace (Center) -->
+  <g>
+    <!-- Chimney stone body -->
+    <rect x="228" y="20" width="184" height="254" rx="6" fill="#6f655c" stroke="#3a332d" stroke-width="2"/>
+    <!-- Subtle stone blocks -->
+    <g fill="#81766b" opacity="0.5">
+      <rect x="236" y="30" width="44" height="18" rx="3"/>
+      <rect x="288" y="30" width="54" height="18" rx="3"/>
+      <rect x="350" y="30" width="52" height="18" rx="3"/>
+      <rect x="252" y="56" width="58" height="18" rx="3"/>
+      <rect x="318" y="56" width="50" height="18" rx="3"/>
+      <rect x="236" y="82" width="46" height="18" rx="3"/>
+      <rect x="292" y="82" width="60" height="18" rx="3"/>
+      <rect x="360" y="82" width="42" height="18" rx="3"/>
+    </g>
+    <!-- Wooden mantel shelf with pine garland & candles -->
+    <rect x="210" y="128" width="220" height="18" rx="5" fill="#7c5033" stroke="#3c2416" stroke-width="2"/>
+    <path d="M222 146 Q256 164 290 146 Q320 165 352 146 Q386 164 418 146" fill="none" stroke="#2f5a38" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="256" cy="154" r="3.5" fill="#e65345" class="tw1"/>
+    <circle cx="320" cy="155" r="3.5" fill="#f7c85c" class="tw2"/>
+    <circle cx="386" cy="154" r="3.5" fill="#e65345" class="tw3"/>
+    <!-- Mantel candles -->
+    <rect x="242" y="106" width="10" height="22" rx="2" fill="#f5ead4"/>
+    <ellipse cx="247" cy="101" rx="3" ry="5" fill="#ffd166" class="tw1"/>
+    <rect x="386" y="102" width="12" height="26" rx="2" fill="#f5ead4"/>
+    <ellipse cx="392" cy="96" rx="3.5" ry="5.5" fill="#ffd166" class="tw2"/>
+
+    <!-- Hearth arch -->
+    <path d="M262 272 L262 198 Q320 166 378 198 L378 272 Z" fill="#1a1210"/>
+    <!-- Wooden logs -->
+    <rect x="282" y="246" width="76" height="14" rx="6" fill="#4f311d" transform="rotate(-7 320 253)"/>
+    <rect x="286" y="248" width="72" height="13" rx="6" fill="#3e2414" transform="rotate(9 322 254)"/>
+    <!-- Animated flames -->
+    <path class="flame1" d="M292 252 C288 220 306 200 320 184 C334 202 350 220 346 252 Z" fill="#e86327"/>
+    <path class="flame2" d="M302 252 C300 228 312 212 320 200 C329 214 339 228 336 252 Z" fill="#ffbe44"/>
+    <ellipse cx="320" cy="248" rx="14" ry="8" fill="#fff2b2" opacity="0.85"/>
+    <!-- Hearth stone base -->
+    <rect x="218" y="266" width="204" height="14" rx="4" fill="#8b7f74"/>
+  </g>
+
+  <!-- Glowing Christmas Tree (Right) -->
+  <g transform="translate(534, 42)">
+    <rect x="-10" y="218" width="20" height="30" rx="3" fill="#5e3a22"/>
+    <polygon points="0,12 -36,78 36,78" fill="url(#treeGrad)"/>
+    <polygon points="0,50 -52,134 52,134" fill="url(#treeGrad)"/>
+    <polygon points="0,98 -68,194 68,194" fill="url(#treeGrad)"/>
+    <polygon points="0,148 -78,228 78,228" fill="url(#treeGrad)"/>
+    <!-- Golden Star topper -->
+    <polygon class="tw1" points="0,-6 4,6 17,6 7,14 11,26 0,18 -11,26 -7,14 -17,6 -4,6" fill="#ffd166"/>
+    <!-- Garlands -->
+    <path d="M-24 68 Q0 82 24 68 M-40 122 Q0 140 40 122 M-54 176 Q0 198 54 176" fill="none" stroke="#f0c869" stroke-width="2.5" opacity="0.8"/>
+    <!-- Twinkling ornaments & lights -->
+    <circle cx="-12" cy="56" r="4" fill="#e85d50" class="tw2"/>
+    <circle cx="14" cy="64" r="3.5" fill="#ffd166" class="tw1"/>
+    <circle cx="-22" cy="108" r="4.5" fill="#ffd166" class="tw3"/>
+    <circle cx="4" cy="116" r="4.5" fill="#d94e4e" class="tw1"/>
+    <circle cx="28" cy="112" r="4" fill="#7aa2f7" class="tw2"/>
+    <circle cx="-34" cy="162" r="5" fill="#e85d50" class="tw1"/>
+    <circle cx="-6" cy="168" r="4.5" fill="#ffd166" class="tw2"/>
+    <circle cx="26" cy="164" r="5" fill="#f4f0e4" class="tw3"/>
+    <circle cx="-46" cy="208" r="5" fill="#ffd166" class="tw2"/>
+    <circle cx="-10" cy="212" r="5" fill="#e85d50" class="tw3"/>
+    <circle cx="34" cy="208" r="5" fill="#ffd166" class="tw1"/>
+    <!-- Gift boxes under tree -->
+    <rect x="-56" y="230" width="28" height="22" rx="3" fill="#c94c4c"/>
+    <line x1="-42" y1="230" x2="-42" y2="252" stroke="#f7d070" stroke-width="3"/>
+    <rect x="22" y="226" width="32" height="26" rx="3" fill="#3a638f"/>
+    <line x1="38" y1="226" x2="38" y2="252" stroke="#f4f0e4" stroke-width="3"/>
+  </g>
+
+  <!-- Woven Cozy Rug + Sleeping Fidelio silhouette by Fireplace -->
+  <ellipse cx="320" cy="306" rx="112" ry="22" fill="#9e4736" opacity="0.88"/>
+  <ellipse cx="320" cy="306" rx="92" ry="15" fill="#d99a4e" opacity="0.5"/>
+  <!-- Curled sleeping golden dog (Fidelio) -->
+  <g transform="translate(274, 290)">
+    <ellipse cx="18" cy="12" rx="22" ry="12" fill="#d4954b"/>
+    <circle cx="36" cy="8" r="10" fill="#e0a65c"/>
+    <ellipse cx="31" cy="11" rx="4" ry="6" fill="#b37632" transform="rotate(15 31 11)"/>
+    <path d="M35 8 Q38 10 41 8" fill="none" stroke="#3a2313" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="44" cy="10" r="2.2" fill="#2c1a0e"/>
+  </g>
+
+  <!-- Foreground Wooden Table with Homemade Tacos & Red Spicy Chilies (Left) -->
+  <g transform="translate(16, 250)">
+    <rect x="0" y="34" width="196" height="78" rx="10" fill="#7d5133" stroke="#3e2414" stroke-width="2"/>
+    <!-- Cream ceramic platter -->
+    <ellipse cx="96" cy="48" rx="68" ry="20" fill="#f3ebd8" stroke="#cbbd9e" stroke-width="2"/>
+    <!-- 3 Colorful Golden Tacos with Salsa, Cilantro & Red Chili -->
+    <g transform="translate(46, 24)">
+      <path d="M0 24 Q18 -6 36 24 Z" fill="#e6b04d" stroke="#b57c24" stroke-width="1.5"/>
+      <circle cx="14" cy="15" r="4" fill="#5e9c49"/>
+      <circle cx="22" cy="14" r="3.5" fill="#d94538"/>
+      <path d="M12 10 Q20 4 28 11" fill="none" stroke="#d93226" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(76, 28)">
+      <path d="M0 24 Q18 -6 36 24 Z" fill="#eab959" stroke="#b57c24" stroke-width="1.5"/>
+      <circle cx="15" cy="15" r="4" fill="#5e9c49"/>
+      <circle cx="23" cy="16" r="3.5" fill="#e6503a"/>
+      <path d="M11 12 Q19 6 27 12" fill="none" stroke="#d93226" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(106, 24)">
+      <path d="M0 24 Q18 -6 36 24 Z" fill="#e6b04d" stroke="#b57c24" stroke-width="1.5"/>
+      <circle cx="14" cy="15" r="4" fill="#5e9c49"/>
+      <circle cx="21" cy="14" r="3.5" fill="#d94538"/>
+      <path d="M12 10 Q19 4 27 10" fill="none" stroke="#d93226" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Little glass jar of bright red chilies & lime wedge -->
+    <rect x="164" y="18" width="22" height="28" rx="6" fill="#d8e3e6" opacity="0.88" stroke="#8a9aa0" stroke-width="1.5"/>
+    <path d="M170 36 Q176 24 182 32" fill="none" stroke="#d92b21" stroke-width="4" stroke-linecap="round"/>
+    <rect x="166" y="13" width="18" height="6" rx="2" fill="#b87c4b"/>
+    <path d="M22 52 A10 10 0 0 0 40 52 Z" fill="#82b846"/>
+  </g>
+</svg>

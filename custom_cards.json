@@ -1,47 +1,47 @@
 [
   {
     "id": "story_01_01",
-    "category": "Historia · Cap. 1 · Llegada a Oldenburg",
+    "category": "Historia · Cap. 1 · Oldenburg: Mett, Grünkohl y sin chile",
     "topic": "reisen",
     "img": "img/scene_zug.webp",
     "cefr": "A1",
     "target": "kommt",
     "hint": "llegar (3.ª sg., presente: ankommen)",
-    "sentence": "Honig ____ heute Morgen mit dem Zug am Hauptbahnhof in Oldenburg an.",
-    "translation": "Honig llega esta mañana en tren a la estación central de Oldenburg."
+    "sentence": "Honig ____ heute Morgen mit großem Appetit auf scharfe Tacos in Oldenburg an.",
+    "translation": "Honig llega esta mañana a Oldenburg con un gran apetito de tacos picantes."
   },
   {
     "id": "story_01_02",
-    "category": "Historia · Cap. 1 · Llegada a Oldenburg",
+    "category": "Historia · Cap. 1 · Oldenburg: Mett, Grünkohl y sin chile",
     "topic": "essen",
-    "img": "img/scene_kaffee.webp",
+    "img": "img/scene_oldenburg_essen.webp",
     "cefr": "A1",
-    "target": "bringt",
-    "hint": "traer (3.ª sg., presente)",
-    "sentence": "Bombonig wartet am Bahnhof in Oldenburg und ____ zwei warme Kaffees mit.",
-    "translation": "Bombonig espera en la estación de Oldenburg y trae consigo dos cafés calientes."
+    "target": "gibt",
+    "hint": "haber / existir (es ... = hay)",
+    "sentence": "In ganz Oldenburg ____ es Mettbrötchen, Grünkohl und Krabbensalat, aber nirgendwo scharfe Tacos!",
+    "translation": "En todo Oldenburg hay panecillos de Mett, col rizada (Grünkohl) y ensalada de gambas, ¡pero en ninguna parte tacos picantes!"
   },
   {
     "id": "story_01_03",
-    "category": "Historia · Cap. 1 · Llegada a Oldenburg",
-    "topic": "alltag",
-    "img": "img/scene_wohnung.webp",
+    "category": "Historia · Cap. 1 · Oldenburg: Mett, Grünkohl y sin chile",
+    "topic": "essen",
+    "img": "img/scene_oldenburg_essen.webp",
     "cefr": "A1",
-    "target": "Wohnung",
-    "hint": "piso / apartamento (fem.)",
-    "sentence": "Corazonig zeigt der ganzen Gruppe stolz die neue ____ nahe dem Schlossgarten.",
-    "translation": "Corazonig le muestra con orgullo a todo el grupo el nuevo piso cerca del Schlossgarten."
+    "target": "möchte",
+    "hint": "quisiera / le gustaría (3.ª sg., cortés)",
+    "sentence": "Bombonig schaut auf den Krabbensalat auf dem Brötchen und ____ lieber Tacos mit Chili.",
+    "translation": "Bombonig mira la ensalada de gambas en el panecillo y prefiere tacos con chile."
   },
   {
     "id": "story_01_04",
-    "category": "Historia · Cap. 1 · Llegada a Oldenburg",
-    "topic": "alltag",
-    "img": "img/scene_schluessel.webp",
+    "category": "Historia · Cap. 1 · Oldenburg: Mett, Grünkohl y sin chile",
+    "topic": "ausdruecke",
+    "img": "img/scene_oldenburg_essen.webp",
     "cefr": "A1",
-    "target": "Schlüssel",
-    "hint": "llave (masc.)",
-    "sentence": "Oh nein, Coconig sucht seinen ____ in jeder Tasche vor der Tür!",
-    "translation": "¡Oh no, Coconig busca su llave en cada bolsillo delante de la puerta!"
+    "target": "versteckt",
+    "hint": "esconder (3.ª sg., presente: verstecken)",
+    "sentence": "Hinter der Ecke kichert der freche Gemeinonig und ____ heimlich das letzte Glas Chili.",
+    "translation": "Detrás de la esquina el travieso Gemeinonig se ríe y esconde en secreto el último tarro de chile."
   },
   {
     "id": "story_02_01",
@@ -51,8 +51,8 @@
     "cefr": "A1",
     "target": "Wiese",
     "hint": "pradera / césped verde (fem.)",
-    "sentence": "In Oldenburg rennt unser freundlicher Hund Fidelio fröhlich über die grüne ____.",
-    "translation": "En Oldenburg nuestro simpático perro Fidelio corre feliz por la pradera verde."
+    "sentence": "Zum Durchatmen rennt unser freundlicher Hund Fidelio in Oldenburg über die grüne ____.",
+    "translation": "Para respirar tranquilos, nuestro simpático perro Fidelio corre por la pradera verde en Oldenburg."
   },
   {
     "id": "story_02_02",
@@ -62,8 +62,8 @@
     "cefr": "A1",
     "target": "Äpfel",
     "hint": "manzanas (plural)",
-    "sentence": "Auf der Weide bei Oldenburg fressen die beiden Pferde Famiro und Rosi gern süße ____.",
-    "translation": "En el prado cerca de Oldenburg, los dos caballos Famiro y Rosi comen con gusto manzanas dulces."
+    "sentence": "Auf der ruhigen Weide fressen die beiden Pferde Famiro und Rosi gern süße ____.",
+    "translation": "En el prado tranquilo los dos caballos Famiro y Rosi comen con gusto manzanas dulces."
   },
   {
     "id": "story_02_03",
@@ -72,9 +72,9 @@
     "img": "img/scene_tretboot.webp",
     "cefr": "A2",
     "target": "Tretboot",
-    "hint": "barca a pedales / hidropedal (neutro)",
-    "sentence": "Am kleinen Fluss neben dem Schlossgarten mieten Honig und Bombonig ein ____ für alle.",
-    "translation": "En el pequeño río junto al Schlossgarten, Honig y Bombonig alquilan una barca a pedales para todos."
+    "hint": "barca a pedales (neutro)",
+    "sentence": "Am kleinen Fluss neben dem Schlossgarten mieten Honig und Bombonig ein gemütliches ____.",
+    "translation": "En el pequeño río junto al Schlossgarten, Honig y Bombonig alquilan una cómoda barca a pedales."
   },
   {
     "id": "story_02_04",
@@ -83,228 +83,272 @@
     "img": "img/scene_tretboot.webp",
     "cefr": "A2",
     "target": "fahren",
-    "hint": "ir en vehículo/barca (3.ª pl., presente)",
-    "sentence": "Gemütlich ____ die vier Freunde mit dem Tretboot unter den Bäumen am Schlossgarten entlang.",
-    "translation": "Agradablemente los cuatro amigos navegan en barca a pedales bajo los árboles junto al Schlossgarten."
+    "hint": "navegar / ir (3.ª pl., presente)",
+    "sentence": "Ganz entspannt ____ alle vier mit dem Tretboot unter den Weiden am Schlossgarten entlang.",
+    "translation": "Muy relajados los cuatro navegan en la barca a pedales bajo los sauces junto al Schlossgarten."
   },
   {
     "id": "story_03_01",
-    "category": "Historia · Cap. 3 · En bici y panadería por Oldenburg",
-    "topic": "essen",
-    "img": "img/scene_brot.webp",
-    "cefr": "A1",
-    "target": "frisches",
-    "hint": "adjetivo «fresco» (neutro con Brot)",
-    "sentence": "In der Bäckerei beim Lappan in Oldenburg kauft Honig ____ Brot und Brötchen.",
-    "translation": "En la panadería junto al Lappan en Oldenburg, Honig compra pan fresco y panecillos."
-  },
-  {
-    "id": "story_03_02",
-    "category": "Historia · Cap. 3 · En bici y panadería por Oldenburg",
-    "topic": "essen",
-    "img": "img/scene_kuchen.webp",
-    "cefr": "A1",
-    "target": "möchte",
-    "hint": "quisiera / le gustaría (1.ª sg., cortés)",
-    "sentence": "Bombonig strahlt und sagt: «Ich ____ bitte ein großes Stück Apfelkuchen!»",
-    "translation": "Bombonig sonríe radiante y dice: «¡Quisiera por favor un trozo grande de tarta de manzana!»"
-  },
-  {
-    "id": "story_03_03",
-    "category": "Historia · Cap. 3 · En bici y panadería por Oldenburg",
-    "topic": "reisen",
-    "img": "img/scene_fahrrad.webp",
-    "cefr": "A2",
-    "target": "Richtung",
-    "hint": "dirección / sentido (fem.)",
-    "sentence": "Coconig radelt durch die Fahrradstadt Oldenburg, fährt aber in die falsche ____.",
-    "translation": "Coconig pedalea por la ciudad ciclista de Oldenburg, pero va en la dirección equivocada."
-  },
-  {
-    "id": "story_03_04",
-    "category": "Historia · Cap. 3 · En bici y panadería por Oldenburg",
-    "topic": "ausdruecke",
-    "img": "img/scene_warten_bank.webp",
-    "cefr": "A2",
-    "target": "pünktlich",
-    "hint": "adjetivo («puntual»)",
-    "sentence": "Corazonig wartet mit Fidelio ruhig am Schlossgarten und ist wie immer ____.",
-    "translation": "Corazonig espera tranquilo con Fidelio junto al Schlossgarten y es puntual como siempre."
-  },
-  {
-    "id": "story_04_01",
-    "category": "Historia · Cap. 4 · Paseo por la Heide en flor",
+    "category": "Historia · Cap. 3 · La Heide y las trampas de Gemeinonig",
     "topic": "natur",
     "img": "img/scene_heide.webp",
     "cefr": "A2",
     "target": "blüht",
     "hint": "florecer (3.ª sg. de blühen)",
-    "sentence": "Im Spätsommer ____ die weite Heide in wunderschönem Lila und Rosa.",
-    "translation": "A finales del verano la amplia landa (Heide) florece en preciosos tonos lila y rosa."
+    "sentence": "Auf der Suche nach einer Taco-Spur ____ die weite Heide in ruhigem Lila und Rosa.",
+    "translation": "En busca de una pista de tacos, la amplia Heide florece en tranquilos tonos lila y rosa."
   },
   {
-    "id": "story_04_02",
-    "category": "Historia · Cap. 4 · Paseo por la Heide en flor",
+    "id": "story_03_02",
+    "category": "Historia · Cap. 3 · La Heide y las trampas de Gemeinonig",
     "topic": "essen",
     "img": "img/scene_heide.webp",
     "cefr": "A2",
     "target": "lecker",
     "hint": "adjetivo («rico / delicioso»)",
-    "sentence": "Honig probiert echten Heidehonig auf warmem Brot und findet ihn unglaublich ____.",
-    "translation": "Honig prueba auténtica miel de brezo sobre pan caliente y la encuentra increíblemente deliciosa."
+    "sentence": "Honig probiert frischen Heidehonig auf warmem Brot und findet ihn wunderbar ____.",
+    "translation": "Honig prueba miel fresca de brezo sobre pan caliente y la encuentra maravillosamente rica."
+  },
+  {
+    "id": "story_03_03",
+    "category": "Historia · Cap. 3 · La Heide y las trampas de Gemeinonig",
+    "topic": "grammatik",
+    "img": "img/scene_heide.webp",
+    "cefr": "A2",
+    "target": "fährt",
+    "hint": "ir en vehículo (irregular 3.ª sg. de fahren: a→ä)",
+    "sentence": "Gemeinonig grinst und stellt eine unregelmäßige Falle: «Wohin ____ Coconig mit dem Fahrrad?»",
+    "translation": "Gemeinonig sonríe pícaro y pone una trampa irregular: «¿Adónde va Coconig en bicicleta?»"
+  },
+  {
+    "id": "story_03_04",
+    "category": "Historia · Cap. 3 · La Heide y las trampas de Gemeinonig",
+    "topic": "grammatik",
+    "img": "img/scene_heide.webp",
+    "cefr": "A2",
+    "target": "nimmt",
+    "hint": "tomar / coger (irregular 3.ª sg. de nehmen)",
+    "sentence": "Corazonig löst Gemeinonigs Rätsel sofort: «Honig ____ immer noch ein Stück Brot mit!»",
+    "translation": "Corazonig resuelve el acertijo de Gemeinonig al instante: «¡Honig siempre lleva todavía un trozo de pan!»"
+  },
+  {
+    "id": "story_04_01",
+    "category": "Historia · Cap. 4 · En la Lutzhansa con papá Lutz y Fidelio",
+    "topic": "reisen",
+    "img": "img/scene_lutzhansa.webp",
+    "cefr": "A2",
+    "target": "Flugzeug",
+    "hint": "avión / avioneta (neutro)",
+    "sentence": "Papa Lutz startet sein kleines Propeller-____ «Lutzhansa» für den ruhigen Flug nach Juist.",
+    "translation": "Papá Lutz arranca su pequeña avioneta de hélice «Lutzhansa» para el tranquilo vuelo hacia Juist."
+  },
+  {
+    "id": "story_04_02",
+    "category": "Historia · Cap. 4 · En la Lutzhansa con papá Lutz y Fidelio",
+    "topic": "reisen",
+    "img": "img/scene_lutzhansa.webp",
+    "cefr": "A2",
+    "target": "Ohren",
+    "hint": "orejas / oídos (plural)",
+    "sentence": "In der «Lutzhansa» trägt sogar Fidelio ein gemütliches Headset für seine ____!",
+    "translation": "¡En la «Lutzhansa» incluso Fidelio lleva unos cómodos auriculares para sus orejas!"
   },
   {
     "id": "story_04_03",
-    "category": "Historia · Cap. 4 · Paseo por la Heide en flor",
+    "category": "Historia · Cap. 4 · En la Lutzhansa con papá Lutz y Fidelio",
     "topic": "natur",
-    "img": "img/scene_tiere.webp",
+    "img": "img/scene_lutzhansa.webp",
     "cefr": "A2",
-    "target": "Schafe",
-    "hint": "ovejas (plural: Heidschnucken)",
-    "sentence": "Zwischen den Birken in der Heide grasen viele freundliche graue ____ ganz friedlich.",
-    "translation": "Entre los abedules en la Heide pastan muchas simpáticas ovejas grises muy tranquilamente."
+    "target": "Wolken",
+    "hint": "nubes (plural)",
+    "sentence": "Über den goldenen ____ sehen Honig und Coconig tief unten die glitzernde Nordsee.",
+    "translation": "Sobre las nubes doradas, Honig y Coconig ven muy abajo el mar del Norte resplandeciente."
   },
   {
     "id": "story_04_04",
-    "category": "Historia · Cap. 4 · Paseo por la Heide en flor",
-    "topic": "freizeit",
-    "img": "img/scene_spaziergang.webp",
+    "category": "Historia · Cap. 4 · En la Lutzhansa con papá Lutz y Fidelio",
+    "topic": "reisen",
+    "img": "img/scene_lutzhansa.webp",
     "cefr": "A2",
-    "target": "Sandweg",
-    "hint": "camino de arena (masc.)",
-    "sentence": "Fidelio schnüffelt vergnügt, während alle den sonnigen ____ durch die Heide entlanglaufen.",
-    "translation": "Fidelio olfatea contento mientras todos caminan por el soleado sendero de arena a través de la Heide."
+    "target": "landet",
+    "hint": "aterrizar (3.ª sg., presente: landen)",
+    "sentence": "Ganz sanft ____ die «Lutzhansa» auf dem kleinen Flugplatz der Insel Juist.",
+    "translation": "Muy suavemente la «Lutzhansa» aterriza en el pequeño aeródromo de la isla de Juist."
   },
   {
     "id": "story_05_01",
-    "category": "Historia · Cap. 5 · En ferry a la isla de Juist",
+    "category": "Historia · Cap. 5 · Isla de Juist: Krabbenbrötchen y olas",
     "topic": "reisen",
     "img": "img/scene_juist.webp",
     "cefr": "A2",
-    "target": "Fähre",
-    "hint": "ferry / transbordador (fem.)",
-    "sentence": "Von der Küste nimmt die ganze Gruppe die weiße ____ zur autofreien Insel Juist.",
-    "translation": "Desde la costa todo el grupo coge el ferry blanco hacia la isla sin coches de Juist."
+    "target": "Kutsche",
+    "hint": "coche de caballos (fem.)",
+    "sentence": "Auf der autofreien Insel Juist bringt eine gemütliche ____ das Gepäck ins Dorf.",
+    "translation": "En la isla sin coches de Juist un cómodo coche de caballos lleva el equipaje al pueblo."
   },
   {
     "id": "story_05_02",
-    "category": "Historia · Cap. 5 · En ferry a la isla de Juist",
-    "topic": "reisen",
+    "category": "Historia · Cap. 5 · Isla de Juist: Krabbenbrötchen y olas",
+    "topic": "essen",
     "img": "img/scene_juist.webp",
     "cefr": "B1",
-    "target": "Kutsche",
-    "hint": "coche de caballos / carruaje (fem.)",
-    "sentence": "Auf Juist fahren keine Autos, deshalb bringt eine ____ das Gepäck ins Dorf.",
-    "translation": "En Juist no circulan coches, por eso un coche de caballos lleva el equipaje al pueblo."
+    "target": "Brötchen",
+    "hint": "panecillo (neutro)",
+    "sentence": "Am Strand schmeckt der frische Krabbensalat auf dem knusprigen ____ einfach himmlisch.",
+    "translation": "En la playa la ensalada fresca de gambas en el panecillo crujiente sabe simplemente celestial."
   },
   {
     "id": "story_05_03",
-    "category": "Historia · Cap. 5 · En ferry a la isla de Juist",
+    "category": "Historia · Cap. 5 · Isla de Juist: Krabbenbrötchen y olas",
     "topic": "natur",
     "img": "img/scene_strand.webp",
     "cefr": "B1",
     "target": "weil",
     "hint": "conector causal («porque» + verbo al final)",
-    "sentence": "Honig setzt sich auf Juist in einen Strandkorb, ____ der Nordseewind kräftig weht.",
-    "translation": "Honig se sienta en una silla de playa en Juist porque el viento del mar del Norte sopla fuerte."
+    "sentence": "Alle hören im Strandkorb den Wellen zu, ____ das Meer auf Juist so beruhigend rauscht.",
+    "translation": "Todos escuchan las olas en la silla de playa porque el mar en Juist suena tan relajante."
   },
   {
     "id": "story_05_04",
-    "category": "Historia · Cap. 5 · En ferry a la isla de Juist",
-    "topic": "freizeit",
-    "img": "img/scene_regen.webp",
+    "category": "Historia · Cap. 5 · Isla de Juist: Krabbenbrötchen y olas",
+    "topic": "ausdruecke",
+    "img": "img/scene_juist.webp",
     "cefr": "B1",
-    "target": "schlägt",
-    "hint": "proponer (3.ª sg. de vorschlagen, a→ä)",
-    "sentence": "Als es abends auf Juist regnet, ____ Bombonig einen gemütlichen Tee- und Spieleabend vor.",
-    "translation": "Cuando llueve por la tarde en Juist, Bombonig propone una acogedora noche de té y juegos."
+    "target": "nirgendwo",
+    "hint": "adverbio («en ninguna parte»)",
+    "sentence": "Bombonig seufzt lächelnd: «Auch auf Juist finden wir leider ____ scharfe Tacos!»",
+    "translation": "Bombonig suspira sonriendo: «¡Tampoco en Juist encontramos lamentablemente tacos picantes en ninguna parte!»"
   },
   {
     "id": "story_06_01",
-    "category": "Historia · Cap. 6 · Trámites y fiesta en Oldenburg",
+    "category": "Historia · Cap. 6 · Noche de Grünkohl junto al Hunte",
     "topic": "deutschland",
     "img": "img/scene_buergeramt.webp",
     "cefr": "B1",
     "target": "Anmeldung",
-    "hint": "empadronamiento en Alemania (fem.)",
-    "sentence": "Zurück in Oldenburg begleitet Corazonig Coconig zum Bürgerbüro, damit die ____ klappt.",
-    "translation": "De vuelta en Oldenburg, Corazonig acompaña a Coconig al registro municipal para que el empadronamiento salga bien."
+    "hint": "empadronamiento (fem.)",
+    "sentence": "Zurück in Oldenburg hilft Corazonig beim Bürgerbüro, damit die ____ ohne Stress klappt.",
+    "translation": "De vuelta en Oldenburg, Corazonig ayuda en el registro municipal para que el empadronamiento salga sin estrés."
   },
   {
     "id": "story_06_02",
-    "category": "Historia · Cap. 6 · Trámites y fiesta en Oldenburg",
+    "category": "Historia · Cap. 6 · Noche de Grünkohl junto al Hunte",
     "topic": "essen",
     "img": "img/scene_kochen.webp",
     "cefr": "B1",
     "target": "kocht",
     "hint": "cocinar (3.ª sg., presente)",
-    "sentence": "Abends ____ Honig eine riesige Kürbissuppe, während Fidelio neugierig in der Küche schaut.",
-    "translation": "Por la noche Honig cocina una sopa enorme de calabaza mientras Fidelio mira curioso en la cocina."
+    "sentence": "Wenn es draußen regnet, ____ Honig warmen Grünkohl für alle Nachbarn in Oldenburg.",
+    "translation": "Cuando llueve fuera, Honig cocina Grünkohl calentito para todos los vecinos en Oldenburg."
   },
   {
     "id": "story_06_03",
-    "category": "Historia · Cap. 6 · Trámites y fiesta en Oldenburg",
+    "category": "Historia · Cap. 6 · Noche de Grünkohl junto al Hunte",
     "topic": "freizeit",
     "img": "img/scene_musik.webp",
     "cefr": "B1",
     "target": "spielt",
     "hint": "tocar un instrumento (3.ª sg., presente)",
-    "sentence": "Bombonig ____ fröhliche Melodien auf der Gitarre und bringt alle Nachbarn zum Lachen.",
-    "translation": "Bombonig toca melodías alegres con la guitarra y hace reír a todos los vecinos."
+    "sentence": "Bombonig ____ sanfte Melodien auf der Gitarre, während Fidelio friedlich am Ofen döst.",
+    "translation": "Bombonig toca melodías suaves en la guitarra mientras Fidelio dormita en paz junto a la estufa."
   },
   {
     "id": "story_06_04",
-    "category": "Historia · Cap. 6 · Trámites y fiesta en Oldenburg",
+    "category": "Historia · Cap. 6 · Noche de Grünkohl junto al Hunte",
     "topic": "menschen",
     "img": "img/scene_party.webp",
     "cefr": "B1",
-    "target": "feiern",
-    "hint": "celebrar (infinitivo)",
-    "sentence": "Unter warmen Lichtern nahe der Hunte ____ alle Freunde ihren Start in Oldenburg.",
-    "translation": "Bajo luces cálidas cerca del río Hunte todos los amigos celebran su comienzo en Oldenburg."
+    "target": "Hinweis",
+    "hint": "pista / indicio (masc.)",
+    "sentence": "Auf einer alten Postkarte entdeckt Corazonig endlich einen heißen ____ aus Österreich!",
+    "translation": "¡En una vieja postal Corazonig descubre por fin una pista caliente desde Austria!"
   },
   {
     "id": "story_07_01",
-    "category": "Historia · Cap. 7 · Grünau im Almtal (Austria)",
-    "topic": "grammatik",
-    "img": "img/scene_almtal.webp",
+    "category": "Historia · Cap. 7 · Esquí y nieve en Grünau im Almtal",
+    "topic": "freizeit",
+    "img": "img/scene_almtal_ski.webp",
     "cefr": "B1",
-    "target": "Obwohl",
-    "hint": "conector concesivo («Aunque» + verbo al final)",
-    "sentence": "____ der Wanderweg in Grünau im Almtal steil ist, wandert Coconig gut gelaunt voraus.",
-    "translation": "Aunque el sendero de montaña en Grünau im Almtal es empinado, Coconig camina de buen humor al frente."
+    "target": "Ski",
+    "hint": "esquí («esquiar» = ... fahren)",
+    "sentence": "Im verschneiten Grünau im Almtal fahren Coconig und Bombonig den ganzen Vormittag ____.",
+    "translation": "En el nevado Grünau im Almtal, Coconig y Bombonig esquían toda la mañana."
   },
   {
     "id": "story_07_02",
-    "category": "Historia · Cap. 7 · Grünau im Almtal (Austria)",
+    "category": "Historia · Cap. 7 · Esquí y nieve en Grünau im Almtal",
+    "topic": "grammatik",
+    "img": "img/scene_almtal_ski.webp",
+    "cefr": "B1",
+    "target": "Obwohl",
+    "hint": "conector concesivo («Aunque» + verbo al final)",
+    "sentence": "____ der Schnee im Almtal eisig kalt ist, strahlt die Wintersonne wunderbar warm.",
+    "translation": "Aunque la nieve en el Almtal está helada, el sol de invierno brilla maravillosamente cálido."
+  },
+  {
+    "id": "story_07_03",
+    "category": "Historia · Cap. 7 · Esquí y nieve en Grünau im Almtal",
     "topic": "natur",
     "img": "img/scene_almtal.webp",
     "cefr": "B2",
     "target": "genießt",
     "hint": "disfrutar (3.ª sg. de genießen)",
-    "sentence": "Honig bleibt am smaragdgrünen Almsee in Österreich stehen und ____ die klare Bergluft.",
-    "translation": "Honig se detiene junto al lago Almsee verde esmeralda en Austria y disfruta del aire puro de montaña."
-  },
-  {
-    "id": "story_07_03",
-    "category": "Historia · Cap. 7 · Grünau im Almtal (Austria)",
-    "topic": "freizeit",
-    "img": "img/scene_kunst_foto.webp",
-    "cefr": "B2",
-    "target": "Erinnerung",
-    "hint": "recuerdo (fem.)",
-    "sentence": "Corazonig macht vor den Bergen im Almtal ein Gruppenfoto als bleibende ____ an die Reise.",
-    "translation": "Corazonig hace una foto de grupo frente a las montañas del Almtal como recuerdo duradero del viaje."
+    "sentence": "Honig blickt auf den stillen Almsee in Österreich und ____ die tiefe Ruhe der Berge.",
+    "translation": "Honig contempla el tranquilo lago Almsee en Austria y disfruta de la profunda paz de las montañas."
   },
   {
     "id": "story_07_04",
-    "category": "Historia · Cap. 7 · Grünau im Almtal (Austria)",
+    "category": "Historia · Cap. 7 · Esquí y nieve en Grünau im Almtal",
+    "topic": "grammatik",
+    "img": "img/scene_almtal_ski.webp",
+    "cefr": "B2",
+    "target": "sprachen",
+    "hint": "hablaron (Präteritum irregular 3.ª pl. de sprechen)",
+    "sentence": "Gemeinonig grinste beim Skifahren: «Auf der Hütte ____ wir gestern noch über ein Geheimnis!»",
+    "translation": "Gemeinonig sonrió al esquiar: «¡En la cabaña ayer hablamos todavía de un secreto!»"
+  },
+  {
+    "id": "story_08_01",
+    "category": "Historia · Cap. 8 · Árbol de Navidad, chimenea y tacos picantes",
+    "topic": "alltag",
+    "img": "img/scene_weihnachten_kamin.svg",
+    "cefr": "B1",
+    "target": "Weihnachtsbaum",
+    "hint": "árbol de Navidad (masc.)",
+    "sentence": "In der warmen Holzhütte glänzt der ____ mit goldenen Lichtern neben dem knisternden Kamin.",
+    "translation": "En la cálida cabaña de madera brilla el árbol de Navidad con luces doradas junto a la chimenea crepitante."
+  },
+  {
+    "id": "story_08_02",
+    "category": "Historia · Cap. 8 · Árbol de Navidad, chimenea y tacos picantes",
+    "topic": "alltag",
+    "img": "img/scene_weihnachten_kamin.svg",
+    "cefr": "B1",
+    "target": "Kamin",
+    "hint": "chimenea (masc.)",
+    "sentence": "Fidelio rollt sich satt und zufrieden auf dem weichen Teppich direkt vor dem ____ zusammen.",
+    "translation": "Fidelio se acurruca satisfecho y feliz sobre la suave alfombra justo delante de la chimenea."
+  },
+  {
+    "id": "story_08_03",
+    "category": "Historia · Cap. 8 · Árbol de Navidad, chimenea y tacos picantes",
+    "topic": "essen",
+    "img": "img/scene_weihnachten_kamin.svg",
+    "cefr": "B2",
+    "target": "scharfen",
+    "hint": "picante (adjetivo declinado: mit ... Chili)",
+    "sentence": "Da lacht sogar Gemeinonig, holt sein Glas heraus und kocht mit allen Tacos mit ____ Chili!",
+    "translation": "¡Entonces hasta Gemeinonig ríe, saca su tarro y cocina con todos tacos con chile picante!"
+  },
+  {
+    "id": "story_08_04",
+    "category": "Historia · Cap. 8 · Árbol de Navidad, chimenea y tacos picantes",
     "topic": "ausdruecke",
-    "img": "img/scene_erfolg_ziel.webp",
+    "img": "img/scene_weihnachten_kamin.svg",
     "cefr": "B2",
     "target": "lohnt sich",
     "hint": "expresión («merece la pena»)",
-    "sentence": "Bombonig ruft lachend: «Von Oldenburg bis Grünau im Almtal — jeder Schritt ____ wirklich!»",
-    "translation": "Bombonig exclama riendo: «De Oldenburg a Grünau im Almtal: ¡cada paso merece de verdad la pena!»"
+    "sentence": "Beim Klang des Feuers sagt Honig leise: «Jeder ruhige Schritt auf dieser Reise ____ wirklich.»",
+    "translation": "Al sonido del fuego Honig dice suavemente: «Cada paso tranquilo en este viaje merece de verdad la pena.»"
   }
 ]
