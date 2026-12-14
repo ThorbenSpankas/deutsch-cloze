@@ -407,13 +407,34 @@ export function pickNextCard({
   const curCat = curCard?.category;
 
   let pool = cards;
-  if (topicFilter && topicFilter !== 'ALL') {
+  const isStoryMode = topicFilter === 'STORY' || String(subtopicFilter || '').startsWith('Historia · ');
+  if (topicFilter === 'STORY') {
+    pool = pool.filter(c => String(c.id || '').startsWith('story_'));
+  } else if (topicFilter && topicFilter !== 'ALL') {
     pool = pool.filter(c => c.topic === topicFilter);
   }
   if (subtopicFilter && subtopicFilter !== 'ALL') {
     pool = pool.filter(c => c.category === subtopicFilter);
   }
   if (!pool.length) pool = cards;
+
+  // Story mode plays episodes in exact narrative order without CEFR pinning hiding the next scene
+  if (isStoryMode) {
+    const dueStory = pool
+      .filter(c => Number(cardState[c.id]?.reps || 0) > 0 && Number(cardState[c.id]?.due || 0) <= nowMs && c.id !== curId)
+      .sort((a, b) => Number(cardState[a.id].due) - Number(cardState[b.id].due));
+    if (dueStory.length) return dueStory[0];
+
+    const unseenStory = pool
+      .filter(c => !Number(cardState[c.id]?.reps || 0) && c.id !== curId)
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    if (unseenStory.length) {
+      if (quotaLeft <= 0) return { done: true };
+      return unseenStory[0];
+    }
+    const sortedStory = [...pool].sort((a, b) => (Number(cardState[a.id]?.due || 0)) - (Number(cardState[b.id]?.due || 0)));
+    return sortedStory.find(c => c.id !== curId) || sortedStory[0];
+  }
 
   // When pinned to a specific CEFR level (e.g. "B1"), filter pool for new cards and due prioritization
   const pinnedIdx = profile.mode in CEFR_INDEX ? CEFR_INDEX[profile.mode] : null;

@@ -113,6 +113,57 @@
     20% { opacity: 1; transform: translate(-50%, -6px) scale(1.05); }
     100% { opacity: 0; transform: translate(-50%, -44px) scale(0.96); }
   }
+  @keyframes charHonig {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-3px) scaleY(1.035) rotate(-1.5deg); }
+  }
+  @keyframes charBombonig {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-4px) rotate(-4deg); }
+    65% { transform: translateY(-2px) rotate(3.5deg); }
+  }
+  @keyframes charCorazonig {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.07); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.045); }
+    58% { transform: scale(1); }
+  }
+  @keyframes charCoconig {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    40% { transform: translateY(-3px) rotate(3deg); }
+    80% { transform: translateY(-1px) rotate(-2.5deg); }
+  }
+  @keyframes charCelebrate {
+    0% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-12px) scale(1.14, 0.92) rotate(-7deg); }
+    55% { transform: translateY(-7px) scale(0.95, 1.1) rotate(7deg); }
+    80% { transform: translateY(-2px) scale(1.04); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes charComfort {
+    0%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(-9deg) translateY(2px); }
+    65% { transform: rotate(6deg) translateY(1px); }
+  }
+  @keyframes charSquish {
+    0% { transform: scale(1, 1); }
+    30% { transform: scale(1.18, 0.84); }
+    65% { transform: scale(0.92, 1.12) translateY(-5px); }
+    100% { transform: scale(1, 1); }
+  }
+  @keyframes sparklePop {
+    0% { opacity: 0; transform: translate(-50%, 4px) scale(0.5); }
+    30% { opacity: 1; transform: translate(-50%, -14px) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -34px) scale(0.85); }
+  }
+  @keyframes squadPan {
+    0%, 100% { transform: scale(1.02) translateY(0); }
+    50% { transform: scale(1.06) translateY(-3px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .companion-avatar, .squad-avatar, .story-hero img, .onboard-hero { animation: none !important; }
+  }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -259,13 +310,170 @@
     background: var(--bg2);
     border: 2px solid var(--blue);
     border-radius: 18px;
-    padding: 18px 20px;
+    padding: 0 0 18px;
+    overflow: hidden;
     margin-bottom: 14px;
     box-shadow: var(--shadow);
     animation: cardEnter 0.25s ease;
   }
+  .onboard-hero-wrap { width: 100%; height: 150px; overflow: hidden; background: var(--bg3); margin-bottom: 14px; }
+  .onboard-hero { width: 100%; height: 100%; object-fit: cover; display: block; animation: squadPan 12s ease-in-out infinite; }
+  .onboard-inner { padding: 0 20px; }
   .onboard-card h2 { font-size: 1.06rem; color: var(--sentence-fg); margin-bottom: 4px; }
   .onboard-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+
+  /* Animated Teaching Companion Bar */
+  .companion-bar {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 13px;
+    padding: 8px 11px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s;
+  }
+  .companion-bar:hover { border-color: var(--blue); }
+  .companion-avatar-wrap {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  .companion-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 2.5px solid var(--yellow);
+    background: var(--bg2);
+    display: block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+    transform-origin: center bottom;
+  }
+  .companion-avatar.anim-honig { animation: charHonig 3.2s ease-in-out infinite; border-color: var(--yellow); }
+  .companion-avatar.anim-bombonig { animation: charBombonig 2.4s ease-in-out infinite; border-color: var(--red); }
+  .companion-avatar.anim-corazonig { animation: charCorazonig 2.2s ease-in-out infinite; border-color: var(--purple); }
+  .companion-avatar.anim-coconig { animation: charCoconig 2.8s ease-in-out infinite; border-color: var(--green); }
+  .companion-avatar.mood-happy { animation: charCelebrate 0.58s ease !important; }
+  .companion-avatar.mood-comfort { animation: charComfort 0.52s ease !important; }
+  .companion-avatar.mood-squish { animation: charSquish 0.42s ease !important; }
+
+  .companion-sparkle {
+    position: absolute;
+    left: 50%;
+    top: -4px;
+    font-size: 1rem;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .companion-sparkle.pop { animation: sparklePop 0.78s ease forwards; }
+
+  .companion-bubble { flex: 1; min-width: 0; }
+  .companion-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .companion-name { font-size: 0.78rem; font-weight: 850; color: var(--sentence-fg); }
+  .companion-role { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+  .companion-text { font-size: 0.81rem; color: var(--fg); line-height: 1.35; margin-top: 1px; }
+
+  /* Featured Story Banner & Chapters inside Temas */
+  .story-section {
+    background: var(--bg2);
+    border: 1.5px solid var(--yellow);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .story-hero {
+    position: relative;
+    height: 156px;
+    overflow: hidden;
+    background: var(--bg3);
+    cursor: pointer;
+  }
+  .story-hero img { width: 100%; height: 100%; object-fit: cover; display: block; animation: squadPan 14s ease-in-out infinite; }
+  .story-hero::after { content: ''; position: absolute; inset: 0; background: var(--scrim); }
+  .story-hero-text {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 10px;
+    z-index: 2;
+    color: #fff;
+  }
+  .story-hero-text h3 { font-size: 1.02rem; font-weight: 800; text-shadow: 0 1px 6px rgba(0,0,0,0.65); }
+  .story-hero-text p { font-size: 0.78rem; color: rgba(255,255,255,0.9); text-shadow: 0 1px 4px rgba(0,0,0,0.55); }
+  .story-body { padding: 12px 14px 14px; }
+  .story-chapters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 540px) { .story-chapters { grid-template-columns: 1fr; } }
+  .story-chap-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.14s, transform 0.12s;
+  }
+  .story-chap-card:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .story-chap-card.done { border-color: var(--green); }
+  .story-chap-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+  }
+  .story-chap-info { flex: 1; min-width: 0; }
+  .story-chap-title { font-size: 0.8rem; font-weight: 750; color: var(--sentence-fg); line-height: 1.25; }
+  .story-chap-meta { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+
+  /* Meet the Squad Grid inside Nivel */
+  .squad-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (max-width: 520px) { .squad-grid { grid-template-columns: 1fr; } }
+  .squad-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+  }
+  .squad-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2.5px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  }
+  .squad-avatar.anim-honig { animation: charHonig 3.2s ease-in-out infinite; border-color: var(--yellow); }
+  .squad-avatar.anim-bombonig { animation: charBombonig 2.4s ease-in-out infinite; border-color: var(--red); }
+  .squad-avatar.anim-corazonig { animation: charCorazonig 2.2s ease-in-out infinite; border-color: var(--purple); }
+  .squad-avatar.anim-coconig { animation: charCoconig 2.8s ease-in-out infinite; border-color: var(--green); }
+  .squad-info { flex: 1; min-width: 0; }
+  .squad-name { font-size: 0.9rem; font-weight: 800; color: var(--sentence-fg); }
+  .squad-origin { font-size: 0.72rem; color: var(--blue); font-weight: 650; }
+  .squad-bio { font-size: 0.75rem; color: var(--muted); line-height: 1.35; margin: 4px 0 8px; }
   .level-quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .lvl-btn {
     padding: 7px 14px;
@@ -978,18 +1186,24 @@
   <!-- VIEW 1: PRACTICAR -->
   <section id="view-practice" class="view active">
     <div class="onboard-card" id="onboard-card" style="display:none">
-      <h2>¡Hallo! ¿Cuál es tu nivel actual de alemán?</h2>
-      <p>Elige tu punto de partida o haz un test divertido de 1 minuto. Luego la app se adapta sola a tu ritmo.</p>
-      <div class="level-quick-row">
-        <button class="lvl-btn" onclick="pickInitialLevel('A1')">A1</button>
-        <button class="lvl-btn" onclick="pickInitialLevel('A2')">A2</button>
-        <button class="lvl-btn" onclick="pickInitialLevel('B1')">B1</button>
-        <button class="lvl-btn" onclick="pickInitialLevel('B2')">B2</button>
-        <button class="lvl-btn" onclick="pickInitialLevel('C1')">C1</button>
+      <div class="onboard-hero-wrap">
+        <img class="onboard-hero" src="img/char_squad.webp" alt="Honig, Bombonig, Corazonig y Coconig">
       </div>
-      <div class="actions">
-        <button class="primary" onclick="startPlacement()">Test rápido de nivel (1 min)</button>
-        <button onclick="dismissOnboard()">Empezar ya</button>
+      <div class="onboard-inner">
+        <h2>¡Hallo! Honig, Bombonig, Corazonig y Coconig te dan la bienvenida</h2>
+        <p>Elige tu nivel, haz el test rápido con Coconig o empieza nuestra historia en Berlín. La app se adapta sola a tu ritmo.</p>
+        <div class="level-quick-row">
+          <button class="lvl-btn" onclick="pickInitialLevel('A1')">A1</button>
+          <button class="lvl-btn" onclick="pickInitialLevel('A2')">A2</button>
+          <button class="lvl-btn" onclick="pickInitialLevel('B1')">B1</button>
+          <button class="lvl-btn" onclick="pickInitialLevel('B2')">B2</button>
+          <button class="lvl-btn" onclick="pickInitialLevel('C1')">C1</button>
+        </div>
+        <div class="actions">
+          <button class="primary" onclick="startPlacement()">Test rápido con Coconig (1 min)</button>
+          <button onclick="startStory()">Empezar historia</button>
+          <button onclick="dismissOnboard()">Practicar ya</button>
+        </div>
       </div>
     </div>
 
@@ -998,6 +1212,18 @@
     <!-- Placement test card -->
     <main class="card" id="placement-card" style="display:none">
       <div class="card-body">
+        <div class="companion-bar" style="cursor:default">
+          <div class="companion-avatar-wrap">
+            <img class="companion-avatar anim-coconig" src="img/char_coconig.webp" alt="Coconig">
+          </div>
+          <div class="companion-bubble">
+            <div class="companion-head">
+              <span class="companion-name">Coconig</span>
+              <span class="companion-role">Explorador de nivel</span>
+            </div>
+            <div class="companion-text" id="pl-companion-text">¡Vamos de expedición por tu alemán! 8 paradas rápidas y calibramos tu nivel.</div>
+          </div>
+        </div>
         <div class="meta-line">
           <span id="pl-progress">Test de nivel · Pregunta 1 / 8</span>
           <span id="pl-cefr" class="pill accent" style="cursor:default">A2</span>
@@ -1053,6 +1279,20 @@
           <button class="audio-btn-inline" id="btn-audio-inline" onclick="speakCurrent()" title="Escuchar pronunciación">🔊 DE</button>
         </div>
 
+        <div class="companion-bar" id="companion-bar" onclick="tapCompanion()" title="Toca para un nuevo truco de tu profe">
+          <div class="companion-avatar-wrap">
+            <img id="companion-avatar" class="companion-avatar anim-honig" src="img/char_honig.webp" alt="Honig">
+            <span class="companion-sparkle" id="companion-sparkle">🍯</span>
+          </div>
+          <div class="companion-bubble">
+            <div class="companion-head">
+              <span class="companion-name" id="companion-name">Honig</span>
+              <span class="companion-role" id="companion-role">Guía cálido</span>
+            </div>
+            <div class="companion-text" id="companion-text">¡Hallo! Vamos paso a paso con el alemán.</div>
+          </div>
+        </div>
+
         <div class="sentence-box" id="sentence-box">Cargando tarjetas…</div>
         <div class="cue-box" id="cue-box" style="display:none"></div>
         <div class="hint-box" id="hint-box"></div>
@@ -1089,6 +1329,23 @@
 
   <!-- VIEW 2: TEMAS -->
   <section id="view-topics" class="view">
+    <div class="story-section" id="story-section">
+      <div class="story-hero" onclick="startStory()">
+        <img src="img/char_squad.webp" alt="Historia de Honig, Bombonig, Corazonig y Coconig" loading="lazy">
+        <div class="story-hero-text">
+          <h3>Historia · Honig, Bombonig, Corazonig y Coconig</h3>
+          <p id="story-hero-sub">6 capítulos en Alemania (A1 → B2) · Aprende alemán viviendo su aventura</p>
+        </div>
+      </div>
+      <div class="story-body">
+        <div class="actions" style="justify-content:space-between;align-items:center">
+          <button class="primary" onclick="startStory()">Jugar toda la historia (24)</button>
+          <button class="pill" id="btn-story-toggle" onclick="toggleStoryChapters()">Ver 6 capítulos ▾</button>
+        </div>
+        <div class="story-chapters" id="story-chapters" style="display:none"></div>
+      </div>
+    </div>
+
     <div class="topics-toolbar">
       <div class="toolbar-row">
         <input id="topic-search" type="search" placeholder="Buscar tema o gramática (ej. comida, Perfekt, trenes)…" oninput="renderTopics()">
@@ -1166,6 +1423,12 @@
     </div>
 
     <div class="panel">
+      <h3>Tu pandilla de profes</h3>
+      <p>Honig, Bombonig, Corazonig y Coconig te guían con trucos de gramática, historias y ánimo en cada tarjeta.</p>
+      <div class="squad-grid" id="squad-grid"></div>
+    </div>
+
+    <div class="panel">
       <h3>Logros y medallas</h3>
       <p id="badges-summary">Desbloquea medallas mientras practicas alemán cada día.</p>
       <div class="badges-grid" id="badges-grid"></div>
@@ -1194,7 +1457,7 @@
 <!-- SETTINGS MODAL -->
 <div class="modal-backdrop" id="sync-modal" onclick="if(event.target===this)closeSettingsModal()">
   <div class="modal">
-    <h3>Ajustes · Deutsch Cloze v2.1</h3>
+    <h3>Ajustes · Deutsch Cloze v2.2</h3>
     <p id="cfg-stats">Cargando progreso…</p>
 
     <label class="field-label" for="cfg-daily-limit">Meta diaria de tarjetas nuevas</label>
@@ -1263,8 +1526,12 @@ import {
 import {
   BADGES, defaultFunState, normalizeFunState, currentStreak, todayXpValue, recordFunOutcome,
 } from './fun.js';
+import {
+  COMPANIONS, COMPANION_LIST, isStoryCard, pickCompanionForCard,
+  teachingLineForCard, reactionLine, computeStoryProgress,
+} from './companions.js';
 
-const APP_VERSION = '2.1';
+const APP_VERSION = '2.2';
 const STATE_KEY = 'deutsch_fsrs_state_v1';
 const PREFS_KEY = 'deutsch_prefs_v2';
 const BONUS_KEY = 'deutsch_bonus_new_v1';
@@ -1292,6 +1559,95 @@ let topicFilter = 'ALL';
 let subtopicFilter = 'ALL';
 let topicCefrChip = 'ALL';
 let expandedTopics = new Set();
+let storyChaptersOpen = false;
+let activeCompanion = COMPANIONS.honig;
+let companionTipCursor = 0;
+
+const COMP_SPARKLE = { honig: '🍯', bombonig: '🍬', corazonig: '❤️', coconig: '🥥' };
+const COMP_TOPIC = { honig: 'alltag', bombonig: 'ausdruecke', corazonig: 'grammatik', coconig: 'reisen' };
+
+function setCompanion(comp, text, mood = 'idle', roleOverride = null) {
+  activeCompanion = comp || COMPANIONS.honig;
+  const bar = document.getElementById('companion-bar');
+  if (!bar) return;
+  bar.style.display = 'flex';
+  const img = document.getElementById('companion-avatar');
+  if (img) {
+    if (img.getAttribute('src') !== activeCompanion.avatar) img.setAttribute('src', activeCompanion.avatar);
+    img.alt = activeCompanion.name;
+    img.className = `companion-avatar anim-${activeCompanion.id}`;
+    if (mood !== 'idle') {
+      void img.offsetWidth;
+      img.classList.add(`mood-${mood}`);
+    }
+  }
+  const sp = document.getElementById('companion-sparkle');
+  if (sp && (mood === 'happy' || mood === 'squish')) {
+    sp.textContent = COMP_SPARKLE[activeCompanion.id] || '✨';
+    sp.classList.remove('pop');
+    void sp.offsetWidth;
+    sp.classList.add('pop');
+  }
+  document.getElementById('companion-name').textContent = activeCompanion.name;
+  document.getElementById('companion-role').textContent = roleOverride || activeCompanion.role;
+  document.getElementById('companion-text').textContent = text;
+}
+
+window.tapCompanion = () => {
+  if (!activeCompanion) return;
+  const tips = activeCompanion.tips || [];
+  const tip = tips[companionTipCursor % tips.length] || '';
+  companionTipCursor += 1;
+  playSound('ok', 3);
+  setCompanion(activeCompanion, tip, 'squish', 'Consejo rápido');
+};
+
+window.startStory = (chapterCategory = 'ALL') => {
+  topicFilter = 'STORY';
+  subtopicFilter = chapterCategory;
+  state.level = { ...state.level, calibrated: true };
+  saveState();
+  switchTab('practice');
+  updateTopChrome();
+  renderCard(pickNext());
+};
+
+window.toggleStoryChapters = () => {
+  storyChaptersOpen = !storyChaptersOpen;
+  const box = document.getElementById('story-chapters');
+  const btn = document.getElementById('btn-story-toggle');
+  if (box) box.style.display = storyChaptersOpen ? 'grid' : 'none';
+  if (btn) btn.textContent = storyChaptersOpen ? 'Ocultar capítulos ▴' : 'Ver 6 capítulos ▾';
+  if (storyChaptersOpen) renderStorySection();
+};
+
+window.practiceWithCompanion = (compId) => {
+  const tid = COMP_TOPIC[compId] || 'alltag';
+  const comp = COMPANIONS[compId] || COMPANIONS.honig;
+  showToast(`${COMP_SPARKLE[comp.id] || '✨'} ¡Practicando con ${comp.name}!`);
+  selectTopic(tid);
+};
+
+function renderStorySection() {
+  const chaps = computeStoryProgress(allCards, state, isCardSolid);
+  const totalSolid = chaps.reduce((acc, c) => acc + c.solid, 0);
+  const totalCards = chaps.reduce((acc, c) => acc + c.total, 0);
+  const sub = document.getElementById('story-hero-sub');
+  if (sub) {
+    sub.textContent = `6 capítulos en Alemania (A1 → B2) · ${totalSolid}/${totalCards} escenas dominadas`;
+  }
+  const box = document.getElementById('story-chapters');
+  if (!box) return;
+  box.innerHTML = chaps.map((ch) => `
+    <button type="button" class="story-chap-card ${ch.done ? 'done' : ''}" data-cat="${esc(ch.category)}" onclick="startStory(this.dataset.cat)">
+      <img class="story-chap-avatar" src="${esc(ch.companion.avatar)}" alt="${esc(ch.companion.name)}" loading="lazy">
+      <div class="story-chap-info">
+        <div class="story-chap-title">${esc(ch.title)}</div>
+        <div class="story-chap-meta">${esc(ch.cefr)} · con ${esc(ch.companion.name)} · ${ch.solid}/${ch.total}</div>
+      </div>
+    </button>
+  `).join('');
+}
 
 // Placement test state
 let placement = null;
@@ -1690,7 +2046,9 @@ function updateTopChrome() {
 function renderActiveFilters() {
   const bar = document.getElementById('active-filters');
   const chips = [];
-  if (topicFilter !== 'ALL') {
+  if (topicFilter === 'STORY') {
+    chips.push(`<span class="chip" onclick="clearTopicFilter()">Historia · Honig &amp; amigos <span class="chip-clear">×</span></span>`);
+  } else if (topicFilter !== 'ALL') {
     const t = topicsById.get(topicFilter);
     chips.push(`<span class="chip" onclick="clearTopicFilter()">Tema: ${esc(t?.title || topicFilter)} <span class="chip-clear">×</span></span>`);
   }
@@ -1785,6 +2143,11 @@ function renderPlacementStep() {
   document.getElementById('pl-progress').textContent = `Test de nivel · Pregunta ${qNum} / 8`;
   document.getElementById('pl-cefr').textContent = item.cefr;
   document.getElementById('pl-bar').style.width = `${Math.round((qNum / 8) * 100)}%`;
+  const plSay = qNum === 1
+    ? '¡Vamos de expedición por tu alemán! 8 paradas rápidas y calibramos tu nivel.'
+    : `Parada ${qNum} (${item.cefr}): ¡sigue así, ya casi tengo tu nivel exacto!`;
+  const plComp = document.getElementById('pl-companion-text');
+  if (plComp) plComp.textContent = plSay;
 
   const box = document.getElementById('pl-sentence');
   box.innerHTML = '';
@@ -1925,6 +2288,7 @@ function renderCard(card) {
     document.getElementById('card-hero').style.display = 'none';
     document.getElementById('c-meta-bar').style.display = 'flex';
     document.getElementById('c-meta').textContent = '🎉 Meta diaria cumplida';
+    setCompanion(COMPANIONS.honig, '¡Wunderbar! Toda la pandilla está súper orgullosa de tu constancia hoy.', 'happy', 'Celebración diaria');
     document.getElementById('btn-audio-inline').style.display = 'none';
     document.getElementById('sentence-box').textContent =
       `¡Wunderbar! Aprendiste ${dailyCap()} tarjetas nuevas hoy (${todayXpValue(state.fun)} XP) y completaste todos los repasos.`;
@@ -1952,6 +2316,15 @@ function renderCard(card) {
   if (prefs.translateMode && Number(state.cards?.[card.id]?.reps || 0) >= TRANSLATE_MIN_REPS && Math.random() < TRANSLATE_P) {
     tmode = translationTask(card);
   }
+
+  const isStretch = state.level.mode === 'auto' && cefrToIndex(card.cefr) > state.level.levelIdx;
+  const comp = pickCompanionForCard(card, { isStretch });
+  const teachLine = teachingLineForCard(card, comp, {
+    isStretch,
+    isTranslation: Boolean(tmode),
+    isVisualOnly: Boolean(prefs.hardMode),
+  });
+  setCompanion(comp, teachLine, 'idle', isStoryCard(card) ? 'Historia en Alemania' : null);
 
   const heroEl = document.getElementById('card-hero');
   const metaBar = document.getElementById('c-meta-bar');
@@ -2060,6 +2433,7 @@ window.showHint = () => {
     ? (hintStep === 1 ? progressiveHint(current.target, 1) : current.target)
     : progressiveHint(current.target, hintStep);
   el.appendChild(sp);
+  setCompanion(COMPANIONS.bombonig, `¡Psst! Aquí tienes una pista dulce: empieza por «${(current.target || '').slice(0, 1)}…»`, 'squish', 'Pista dulce');
   document.getElementById('cloze-input')?.focus();
 };
 
@@ -2071,6 +2445,7 @@ window.showTrans = () => {
   const sp = document.createElement('span');
   sp.textContent = current.translation || current.hint;
   el.appendChild(sp);
+  setCompanion(COMPANIONS.bombonig, `¡Psst! Aquí tienes una pista dulce: empieza por «${(current.target || '').slice(0, 1)}…»`, 'squish', 'Pista dulce');
   document.getElementById('cloze-input')?.focus();
 };
 
@@ -2165,6 +2540,15 @@ function showOutcome(out, updated, fbText, funRes = null) {
       playSound('ok', state.fun?.combo || 1);
     }
     showXpPop(funRes?.xpEarned || 0);
+    const reactComp = (state.fun?.combo || 0) >= 5 ? COMPANIONS.bombonig : activeCompanion;
+    setCompanion(reactComp, reactionLine(reactComp, {
+      ok: true,
+      exact: out.errType === 'none',
+      errType: out.errType,
+      combo: state.fun?.combo || 0,
+      target: tmode ? tmode.de : current.target,
+      isStory: isStoryCard(current),
+    }), 'happy');
   }
 
   if (prefs.autoAudio && current) {
@@ -2222,6 +2606,7 @@ window.submitAnswer = () => {
       document.getElementById('btn-submit').style.display = 'none';
       document.getElementById('btn-next').style.display = 'inline-block';
       document.getElementById('btn-override').style.display = 'inline-block';
+      setCompanion(activeCompanion, reactionLine(activeCompanion, { ok: false, target: tmode.de }), 'comfort');
       if (prefs.autoAudio) speakGerman(tmode.de);
       return;
     }
@@ -2255,6 +2640,7 @@ window.submitAnswer = () => {
     document.getElementById('btn-submit').style.display = 'none';
     document.getElementById('btn-next').style.display = 'inline-block';
     document.getElementById('btn-override').style.display = 'inline-block';
+    setCompanion(activeCompanion, reactionLine(activeCompanion, { ok: false, target: current.target }), 'comfort');
     if (prefs.autoAudio) speakGerman(current.sentence.replace('____', current.target));
     return;
   }
@@ -2302,6 +2688,7 @@ function toggleSubtopics(tid) {
 window.toggleSubtopics = toggleSubtopics;
 
 function renderTopics() {
+  renderStorySection();
   const grid = document.getElementById('topics-grid');
   if (!grid || !topicsMeta.length) return;
   const query = (document.getElementById('topic-search')?.value || '').trim().toLowerCase();
@@ -2441,6 +2828,22 @@ function renderLevelView() {
     btn.classList.toggle('active', btn.dataset.mode === lp.mode);
   });
 
+  // Meet the Squad gallery
+  const squadGrid = document.getElementById('squad-grid');
+  if (squadGrid) {
+    squadGrid.innerHTML = COMPANION_LIST.map((c) => `
+      <div class="squad-card">
+        <img class="squad-avatar anim-${esc(c.id)}" src="${esc(c.avatar)}" alt="${esc(c.name)}" loading="lazy">
+        <div class="squad-info">
+          <div class="squad-name">${esc(c.name)} ${COMP_SPARKLE[c.id] || ''}</div>
+          <div class="squad-origin">${esc(c.origin)} · ${esc(c.role.split(' · ')[0])}</div>
+          <div class="squad-bio">${esc(c.bio)}</div>
+          <button class="pill" onclick="practiceWithCompanion('${esc(c.id)}')">Practicar con ${esc(c.name)}</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
   // Badges gallery
   const unlockedSet = new Set(state.fun?.badges || []);
   document.getElementById('badges-summary').textContent =
@@ -2490,7 +2893,7 @@ function updateModalStats() {
   if (!el) return;
   const learned = Object.values(state.cards || {}).filter(c => Number(c?.reps || 0) > 0).length;
   const revCount = (state.reviews || []).length;
-  el.textContent = `Versión v${APP_VERSION} · ${allCards.length} tarjetas · 84 ilustraciones · ${learned} aprendidas · ${revCount} repasos · ${state.fun?.xp || 0} XP`;
+  el.textContent = `Versión v${APP_VERSION} · ${allCards.length} tarjetas · 89 ilustraciones · ${learned} aprendidas · ${revCount} repasos · ${state.fun?.xp || 0} XP`;
 }
 
 window.openSettingsModal = () => {

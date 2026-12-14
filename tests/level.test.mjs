@@ -73,7 +73,7 @@ test('adaptive placement staircase separates A1, B1, and C1 learners accurately'
 
 test('all 4,467 real cards classify into valid topics and support every sort mode', () => {
   const validTopicIds = new Set(topics.map(t => t.id));
-  assert.equal(cards.length, 4467);
+  assert.equal(cards.length, 4491);
   assert.equal(topics.length, 12);
   for (const c of cards) {
     assert.ok(validTopicIds.has(c.topic), `Card ${c.id} has invalid topic ${c.topic}`);

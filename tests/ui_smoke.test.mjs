@@ -162,16 +162,28 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     assert.equal(elements.get('study-card').style.display, 'block');
     assert.ok(elements.get('btn-level-pill').textContent.includes('A1'));
 
-    // 8. Level view renders all 5 CEFR rows and badges gallery cleanly
+    // 8. Level view renders squad gallery, 5 CEFR rows and badges cleanly
     window.switchTab('level');
+    assert.ok(elements.get('squad-grid').innerHTML.includes('Honig'));
+    assert.ok(elements.get('squad-grid').innerHTML.includes('Bombonig'));
+    assert.ok(elements.get('squad-grid').innerHTML.includes('Corazonig'));
+    assert.ok(elements.get('squad-grid').innerHTML.includes('Coconig'));
     assert.ok(elements.get('lvl-breakdown').innerHTML.includes('A1'));
     assert.ok(elements.get('lvl-breakdown').innerHTML.includes('C1'));
     assert.ok(elements.get('badges-grid').innerHTML.includes('Primera chispa'));
 
+    // 8b. Story mode & interactive animated companion tap work cleanly
+    window.toggleStoryChapters();
+    assert.ok(elements.get('story-chapters').innerHTML.includes('Llegada a Berlín'));
+    window.startStory();
+    assert.ok(elements.get('active-filters').innerHTML.includes('Historia'));
+    window.tapCompanion();
+    assert.ok(elements.get('companion-text').textContent.length > 10);
+
     // 9. Settings modal & updateApp work cleanly
     window.openSettingsModal();
     await window.updateApp();
-    assert.ok(elements.get('cfg-status').textContent.includes('4467 tarjetas'));
+    assert.ok(elements.get('cfg-status').textContent.includes('4491 tarjetas'));
     window.closeSettingsModal();
   } finally {
     fs.rmSync(tmpFile, { force: true });

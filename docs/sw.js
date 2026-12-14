@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deutsch-cloze-v5';
+const CACHE_NAME = 'deutsch-cloze-v6';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const APP_ASSETS = [
   './level.js',
   './translate.js',
   './fun.js',
+  './companions.js',
   './topics.json',
   './manifest.webmanifest',
   './icon.svg',
@@ -14,6 +15,11 @@ const APP_ASSETS = [
   './icon-512.png',
 ];
 const IMAGE_ASSETS = [
+  './img/char_honig.webp',
+  './img/char_bombonig.webp',
+  './img/char_corazonig.webp',
+  './img/char_coconig.webp',
+  './img/char_squad.webp',
   './img/topic_grammatik.webp',
   './img/topic_alltag.webp',
   './img/topic_essen.webp',
