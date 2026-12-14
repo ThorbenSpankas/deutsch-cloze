@@ -124,23 +124,28 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     assert.ok(elements.get('active-filters').innerHTML.includes('Comida y bebida'));
     assert.equal(elements.get('hero-topic-title').textContent, 'Comida y bebida');
 
-    // 5. Submit a wrong answer -> shows override button, then click override -> converts to correct + awards XP & streak
+    // 5. Submit a wrong answer -> shows override button (no jarring shake), then click override -> calm self-paced next button + XP & streak
     elements.get('cloze-input').value = 'totallywronganswerxyz';
     window.submitAnswer();
     assert.equal(elements.get('btn-override').style.display, 'inline-block');
+    assert.equal(elements.get('study-card').classList.contains('shake'), false);
+    assert.ok(elements.get('fb-text').textContent.includes('Casi'));
     window.overrideCorrect();
     assert.equal(elements.get('btn-override').style.display, 'none');
+    assert.equal(elements.get('btn-next').style.display, 'inline-block');
     assert.ok(elements.get('fb-text').textContent.startsWith('✓'));
-    assert.ok(elements.get('btn-streak-pill').textContent.includes('🔥 1'));
-    assert.ok(!elements.get('btn-streak-pill').textContent.includes('0 XP'));
+    assert.ok(elements.get('footer-today').textContent.includes('🔥 1'));
+    assert.ok(!elements.get('footer-today').textContent.includes('· 0 XP'));
 
-    // 5b. Lightbox & Solo imagen toggle work cleanly
+    // 5b. Lightbox, Solo imagen toggle, and Corazonig showTrans fix work cleanly
     window.openLightbox();
     assert.equal(elements.get('lightbox').classList.contains('open'), true);
     window.closeLightbox();
     window.toggleVisualChallenge();
     assert.equal(elements.get('btn-visual-mode').textContent, 'Solo imagen ✓');
     window.toggleVisualChallenge();
+    window.showTrans();
+    assert.equal(elements.get('companion-name').textContent, 'Corazonig');
 
     // 6. Test progressive hint & German special character insertion
     window.loadNext();
@@ -173,7 +178,7 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     assert.ok(elements.get('lvl-breakdown').innerHTML.includes('C1'));
     assert.ok(elements.get('badges-grid').innerHTML.includes('Primera chispa'));
 
-    // 8b. Interactive Journey Map, Ambient soundscapes, Story & Companion tap work cleanly
+    // 8b. Interactive Journey Map, Ambient soundscapes + dreamy melody, and full Storybook Chapter Intro -> 4 Scenes -> Epilogue flow
     window.switchTab('journey');
     assert.ok(elements.get('story-map-wrap').innerHTML.includes('Insel Juist'));
     assert.ok(elements.get('story-map-wrap').innerHTML.includes('Oldenburg (Oldb)'));
@@ -183,7 +188,27 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     window.toggleAmbientDrawer();
     window.setAmbientMode('kamin');
     assert.ok(elements.get('btn-ambient-pill').innerHTML.includes('K-Means'));
+    window.toggleAmbientMusic();
+    assert.equal(elements.get('btn-ambient-music').classList.contains('active'), false);
+    window.toggleAmbientMusic();
+    assert.equal(elements.get('btn-ambient-music').classList.contains('active'), true);
     window.setAmbientMode('off');
+
+    // Open Chapter 1 storybook intro -> launch 4 scenes -> complete chapter -> warm epilogue to Chapter 2!
+    window.enterMapChapter(0);
+    assert.equal(elements.get('story-stage-card').style.display, 'block');
+    assert.equal(elements.get('study-card').style.display, 'none');
+    assert.ok(elements.get('stage-prose').textContent.includes('Oldenburg'));
+    window.launchChapterScenes(0);
+    assert.equal(elements.get('story-stage-card').style.display, 'none');
+    assert.equal(elements.get('study-card').style.display, 'block');
+    assert.ok(elements.get('story-trail-bar').classList.contains('show'));
+    assert.ok(elements.get('story-trail-label').textContent.includes('Escena 1 de 4'));
+    for (let s = 0; s < 4; s++) window.loadNext();
+    assert.equal(elements.get('story-stage-card').style.display, 'block');
+    assert.ok(elements.get('stage-kicker').textContent.includes('Capítulo 1 completado'));
+    assert.ok(elements.get('stage-actions').innerHTML.includes('Schlossgarten'));
+
     window.toggleStoryChapters();
     assert.ok(elements.get('story-chapters').innerHTML.includes('Oldenburg'));
     window.startStory();
@@ -195,6 +220,7 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     window.openSettingsModal();
     await window.updateApp();
     assert.ok(elements.get('cfg-status').textContent.includes('4499 tarjetas'));
+    assert.ok(elements.get('cfg-status').textContent.includes('99 ilustraciones'));
     window.closeSettingsModal();
   } finally {
     fs.rmSync(tmpFile, { force: true });

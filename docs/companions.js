@@ -108,6 +108,9 @@ export const STORY_CHAPTERS = [
     mapY: 36,
     image: 'img/scene_oldenburg_essen.webp',
     summary: 'En Oldenburg hay Mettbrötchen, Grünkohl y Krabbensalat... pero ¡ningún taco picante! Y Gemeinonig se ríe escondiendo el chile.',
+    introDe: 'Ein gemütlicher Morgen in Oldenburg…',
+    introEs: 'Cae una lluvia suave sobre los tejados de Oldenburg. En la mesa hay Mettbrötchen, Grünkohl y Krabbensalat — deliciosos, sí… pero toda la pandilla sueña con tacos bien picantes con chile. ¡Y el travieso Gemeinonig sabe exactamente dónde se esconden!',
+    epilogueEs: '¡Primer capítulo saboreado con calma! Aunque en Oldenburg no aparecieron los tacos todavía, Honig propone dar un paseo relajante junto al agua con Fidelio, Famiro y Rosi.',
   },
   {
     id: 'story_02',
@@ -123,6 +126,9 @@ export const STORY_CHAPTERS = [
     mapY: 43,
     image: 'img/scene_tretboot.webp',
     summary: 'Calma en Oldenburg: paseo con Fidelio, manzanas para Famiro y Rosi, y barca a pedales (Tretboot) en el pequeño río del Schlossgarten.',
+    introDe: 'Langsam über das Wasser am Schlossgarten…',
+    introEs: 'El sol se cuela entre los árboles centenarios del Schlossgarten. Fidelio corre feliz por el sendero, Famiro y Rosi esperan sus manzanas dulces y una barca a pedales (Tretboot) se mece despacio en el pequeño río.',
+    epilogueEs: 'Qué paz sobre el agua del Schlossgarten… Al bajar del Tretboot, el viento trae aroma a miel y flores moradas: la siguiente parada es la Heide.',
   },
   {
     id: 'story_03',
@@ -138,6 +144,9 @@ export const STORY_CHAPTERS = [
     mapY: 44,
     image: 'img/scene_heide.webp',
     summary: 'Brezo lila, ovejas y Heidehonig para Honig... hasta que Gemeinonig intenta liar a todos con verbos irregulares.',
+    introDe: 'Lila Blumen, warme Luft und ein kleiner Trick…',
+    introEs: 'Hasta donde alcanza la vista, la Heide brilla en tonos lila y dorado. Honig huele el Heidehonig recién hecho… pero entre las ovejas asoma Gemeinonig con una sonrisa pícara y un par de verbos irregulares.',
+    epilogueEs: '¡Ni las travesuras de Gemeinonig pudieron con tu calma! En la distancia se escucha un pequeño motor de hélice: papá Lutz ya calienta la «Lutzhansa».',
   },
   {
     id: 'story_04',
@@ -153,6 +162,9 @@ export const STORY_CHAPTERS = [
     mapY: 25,
     image: 'img/scene_lutzhansa.webp',
     summary: 'Papá Lutz pilota su avioneta «Lutzhansa» hacia la costa — ¡hasta Fidelio lleva su propio headset en las orejas!',
+    introDe: 'Über den Wolken Richtung Nordsee…',
+    introEs: 'Papá Lutz sonríe desde la cabina de su pequeña avioneta de hélice, nuestra querida «Lutzhansa». En el asiento de al lado, Fidelio lleva puesto su propio headset para las orejas mientras despegamos hacia el mar del Norte.',
+    epilogueEs: '¡Vuelo perfecto por encima del Wattenmeer! Abajo ya brilla la playa interminable y blanca de la isla de Juist.',
   },
   {
     id: 'story_05',
@@ -168,6 +180,9 @@ export const STORY_CHAPTERS = [
     mapY: 17,
     image: 'img/scene_juist.webp',
     summary: 'Aterrizaje en la isla sin coches, coche de caballos, panecillo de Krabbensalat en el Strandkorb y la brisa del mar del Norte.',
+    introDe: 'Meeresluft, Dünen und kein einziges Auto…',
+    introEs: 'En Töwerland —la isla mágica de Juist— solo se oyen las olas, las gaviotas y el trote suave de los coches de caballos. Con un Krabbenbrötchen en el Strandkorb el tiempo parece detenerse.',
+    epilogueEs: 'Con sal marina en el aire y la mente despejada, volvemos a casa en Oldenburg… donde Mr. y Mr. Pflanze nos esperan en la ventana.',
   },
   {
     id: 'story_06',
@@ -183,6 +198,9 @@ export const STORY_CHAPTERS = [
     mapY: 54,
     image: 'img/scene_party.webp',
     summary: 'De vuelta en Oldenburg junto a Mr. y Mr. Pflanze: Bürgerbüro, Grünkohl calentito, guitarra y una postal misteriosa desde Austria.',
+    introDe: 'Warme Lichter am Abend in Oldenburg…',
+    introEs: 'Al anochecer llueve mansamente junto al Hunte. En casa, Mr. y Mr. Pflanze disfrutan de su agüita fresca mientras suena una guitarra, huele a Grünkohl casero y llega una postal nevada desde Austria con una pista sobre el chile picante.',
+    epilogueEs: '¡Esa postal lo cambia todo! Las maletas y los esquís están listos: ponemos rumbo a las montañas de Grünau im Almtal.',
   },
   {
     id: 'story_07',
@@ -198,6 +216,9 @@ export const STORY_CHAPTERS = [
     mapY: 75,
     image: 'img/scene_almtal_ski.webp',
     summary: 'Pistas nevadas entre abetos en Grünau im Almtal, bajadas en esquí y el lago Almsee brillando bajo las montañas.',
+    introDe: 'Frischer Pulverschnee im Almtal…',
+    introEs: 'El aire alpino de Grünau im Almtal es puro y cristalino. Entre abetos nevados, bajadas suaves en esquí y el lago Almsee reflejando las cumbres, ya casi podemos ver el humo acogedor de nuestra cabaña.',
+    epilogueEs: 'Con las mejillas rosadas por la nieve y una sonrisa enorme, abrimos la puerta de la cabaña… ¡nos espera el gran final junto al kamin «K-Means»!',
   },
   {
     id: 'story_08',
@@ -213,8 +234,22 @@ export const STORY_CHAPTERS = [
     mapY: 85,
     image: 'img/scene_weihnachten_kamin.svg',
     summary: 'Junto al árbol de Navidad, Mr. y Mr. Pflanze y el calor del kamin «K-Means», Gemeinonig saca su tarro de chile picante: ¡tacos caseros para todos!',
+    introDe: 'Am Kamin «K-Means» unter dem Weihnachtsbaum…',
+    introEs: 'Afuera nieva en silencio sobre el Almtal. Adentro crepita el kamin «K-Means», brilla el árbol de Navidad, Mr. y Mr. Pflanze reposan en la ventana, Fidelio duerme en la alfombra… y Gemeinonig saca por fin su secreto mejor guardado.',
+    epilogueEs: '¡Misión cumplida! Entre tacos picantes caseros, el calor del kamin «K-Means» y toda la pandilla reunida, has recorrido el viaje entero de Oldenburg al Almtal. ¡Wunderbar! 🌶️🎄🔥',
   },
 ];
+
+export function findChapterByCategory(cat) {
+  if (!cat || cat === 'ALL') return null;
+  return STORY_CHAPTERS.find(c => c.category === cat) || null;
+}
+
+export function getChapterForCard(card) {
+  const cid = String(card?.id || '');
+  if (!cid.startsWith('story_')) return null;
+  return STORY_CHAPTERS.find(c => cid.startsWith(c.id + '_')) || null;
+}
 
 const GRAMMAR_TEACHING = {
   g_sein: 'Verbos base «sein/haben» y preguntas W-: fíjate bien en el sujeto (ich/du/er/wir/ihr).',

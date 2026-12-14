@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {
   COMPANIONS, COMPANION_LIST, STORY_CHAPTERS, isStoryCard, isGemeinonigCard,
   pickCompanionForCard, teachingLineForCard, reactionLine, computeStoryProgress,
+  findChapterByCategory, getChapterForCard,
 } from '../docs/companions.js';
 import { pickNextCard, defaultLevelProfile, isCardSolid } from '../docs/level.js';
 
@@ -24,7 +25,12 @@ test('5 companions and 8 story chapters cover all 32 taco-quest story cards', ()
   for (const ch of progress) {
     assert.equal(ch.total, 4, `Chapter ${ch.id} should have 4 story cards`);
     assert.ok(Number.isFinite(ch.mapX) && Number.isFinite(ch.mapY));
+    assert.ok(ch.introDe && ch.introDe.length > 8, `Chapter ${ch.id} missing introDe`);
+    assert.ok(ch.introEs && ch.introEs.length > 25, `Chapter ${ch.id} missing introEs`);
+    assert.ok(ch.epilogueEs && ch.epilogueEs.length > 25, `Chapter ${ch.id} missing epilogueEs`);
+    assert.equal(findChapterByCategory(ch.category)?.id, ch.id);
   }
+  assert.equal(getChapterForCard(storyCards[0])?.id, 'story_01');
 });
 
 test('pickCompanionForCard assigns Gemeinonig to irregulars/traps and story companions accurately', () => {

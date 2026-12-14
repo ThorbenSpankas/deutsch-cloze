@@ -16,102 +16,105 @@
 <title>Deutsch Cloze</title>
 <style>
   :root {
-    --bg: #1a1b26;
-    --bg2: #24283b;
-    --bg3: #292e42;
-    --fg: #c0caf5;
-    --sentence-fg: #e6ecff;
-    --muted: #8b95bf;
-    --blue: #7aa2f7;
-    --btn-primary-fg: #13141c;
-    --green: #9ece6a;
-    --yellow: #e0af68;
-    --orange: #ff9e64;
-    --red: #f7768e;
-    --purple: #bb9af7;
-    --cyan: #7dcfff;
-    --border: #3b4261;
-    --shadow: 0 14px 36px rgba(0,0,0,0.34);
-    --ok-bg: rgba(158,206,106,0.14);
-    --mid-bg: rgba(224,175,104,0.15);
-    --err-bg: rgba(247,118,142,0.15);
-    --warm-bg: rgba(255,158,100,0.15);
-    --focus-ring: rgba(187,154,247,0.28);
-    --btn-hover-filter: brightness(1.12);
-    --scrim: linear-gradient(180deg, rgba(16,18,28,0.12) 0%, rgba(16,18,28,0.06) 45%, rgba(16,18,28,0.80) 100%);
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    /* Cozy Candlelit Evening Cabin (Dark Theme) */
+    --bg: #17161e;
+    --bg-glow: radial-gradient(ellipse at 50% -10%, rgba(229,184,105,0.12), transparent 62%);
+    --bg2: #21202b;
+    --bg3: #2a2937;
+    --fg: #e4ded1;
+    --sentence-fg: #f7f1e5;
+    --muted: #9f9789;
+    --blue: #8cb4d6;
+    --btn-primary-fg: #15141b;
+    --green: #9bc491;
+    --yellow: #e5b869;
+    --orange: #e69567;
+    --red: #d98276;
+    --purple: #c5a3cf;
+    --cyan: #8fc4c8;
+    --border: #373445;
+    --shadow: 0 16px 40px rgba(0,0,0,0.36);
+    --ok-bg: rgba(155,196,145,0.14);
+    --mid-bg: rgba(229,184,105,0.15);
+    --err-bg: rgba(230,149,103,0.14);
+    --warm-bg: rgba(230,149,103,0.15);
+    --focus-ring: rgba(229,184,105,0.26);
+    --btn-hover-filter: brightness(1.09);
+    --scrim: linear-gradient(180deg, rgba(16,14,20,0.10) 0%, rgba(16,14,20,0.04) 48%, rgba(16,14,20,0.78) 100%);
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
-      --bg: #eae5d7;
-      --bg2: #f6f2e7;
-      --bg3: #e3decb;
-      --fg: #1a1917;
-      --sentence-fg: #11100e;
-      --muted: #545049;
-      --blue: #0f3a73;
-      --btn-primary-fg: #f4f0e4;
-      --green: #265208;
-      --yellow: #8a5a00;
-      --orange: #b84a14;
-      --red: #8c1810;
-      --purple: #7d1a52;
-      --cyan: #08524c;
-      --border: #cbc5b4;
-      --shadow: 0 8px 24px rgba(26,25,23,0.09);
-      --ok-bg: rgba(38,82,8,0.10);
-      --mid-bg: rgba(138,90,0,0.11);
-      --err-bg: rgba(140,24,16,0.09);
-      --warm-bg: rgba(184,74,20,0.11);
-      --focus-ring: rgba(15,58,115,0.18);
-      --btn-hover-filter: brightness(0.95);
-      --scrim: linear-gradient(180deg, rgba(20,18,14,0.08) 0%, rgba(20,18,14,0.04) 45%, rgba(20,18,14,0.75) 100%);
+      --bg: #efe9dc;
+      --bg-glow: radial-gradient(ellipse at 50% -8%, rgba(226,184,114,0.24), transparent 60%);
+      --bg2: #fbf8f1;
+      --bg3: #e7e0cf;
+      --fg: #2b251f;
+      --sentence-fg: #1d1814;
+      --muted: #6c6358;
+      --blue: #23506c;
+      --btn-primary-fg: #faf6ed;
+      --green: #386641;
+      --yellow: #a36d19;
+      --orange: #b85c34;
+      --red: #a35243;
+      --purple: #7a4b6a;
+      --cyan: #246368;
+      --border: #ded5c4;
+      --shadow: 0 12px 32px rgba(48,37,24,0.08);
+      --ok-bg: rgba(56,102,65,0.10);
+      --mid-bg: rgba(163,109,25,0.11);
+      --err-bg: rgba(184,92,52,0.10);
+      --warm-bg: rgba(184,92,52,0.10);
+      --focus-ring: rgba(35,80,108,0.18);
+      --btn-hover-filter: brightness(0.96);
+      --scrim: linear-gradient(180deg, rgba(24,18,12,0.06) 0%, rgba(24,18,12,0.03) 48%, rgba(24,18,12,0.74) 100%);
     }
   }
   :root[data-theme="light"] {
-    --bg: #eae5d7;
-    --bg2: #f6f2e7;
-    --bg3: #e3decb;
-    --fg: #1a1917;
-    --sentence-fg: #11100e;
-    --muted: #545049;
-    --blue: #0f3a73;
-    --btn-primary-fg: #f4f0e4;
-    --green: #265208;
-    --yellow: #8a5a00;
-    --orange: #b84a14;
-    --red: #8c1810;
-    --purple: #7d1a52;
-    --cyan: #08524c;
-    --border: #cbc5b4;
-    --shadow: 0 8px 24px rgba(26,25,23,0.09);
-    --ok-bg: rgba(38,82,8,0.10);
-    --mid-bg: rgba(138,90,0,0.11);
-    --err-bg: rgba(140,24,16,0.09);
-    --warm-bg: rgba(184,74,20,0.11);
-    --focus-ring: rgba(15,58,115,0.18);
-    --btn-hover-filter: brightness(0.95);
-    --scrim: linear-gradient(180deg, rgba(20,18,14,0.08) 0%, rgba(20,18,14,0.04) 45%, rgba(20,18,14,0.75) 100%);
+    --bg: #efe9dc;
+    --bg-glow: radial-gradient(ellipse at 50% -8%, rgba(226,184,114,0.24), transparent 60%);
+    --bg2: #fbf8f1;
+    --bg3: #e7e0cf;
+    --fg: #2b251f;
+    --sentence-fg: #1d1814;
+    --muted: #6c6358;
+    --blue: #23506c;
+    --btn-primary-fg: #faf6ed;
+    --green: #386641;
+    --yellow: #a36d19;
+    --orange: #b85c34;
+    --red: #a35243;
+    --purple: #7a4b6a;
+    --cyan: #246368;
+    --border: #ded5c4;
+    --shadow: 0 12px 32px rgba(48,37,24,0.08);
+    --ok-bg: rgba(56,102,65,0.10);
+    --mid-bg: rgba(163,109,25,0.11);
+    --err-bg: rgba(184,92,52,0.10);
+    --warm-bg: rgba(184,92,52,0.10);
+    --focus-ring: rgba(35,80,108,0.18);
+    --btn-hover-filter: brightness(0.96);
+    --scrim: linear-gradient(180deg, rgba(24,18,12,0.06) 0%, rgba(24,18,12,0.03) 48%, rgba(24,18,12,0.74) 100%);
   }
 
   @keyframes cardEnter {
-    from { opacity: 0; transform: translateY(8px) scale(0.992); }
+    from { opacity: 0; transform: translateY(10px) scale(0.992); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes popIn {
-    0% { transform: scale(0.84); opacity: 0; }
-    65% { transform: scale(1.06); opacity: 1; }
+    0% { transform: scale(0.92); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
   }
-  @keyframes gentleShake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-5px); }
-    45% { transform: translateX(5px); }
-    70% { transform: translateX(-3px); }
+  @keyframes softBreath {
+    0%, 100% { transform: scale(1.01) translateY(0); }
+    50% { transform: scale(1.055) translateY(-3px); }
   }
   @keyframes floatUp {
-    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
-    20% { opacity: 1; transform: translate(-50%, -6px) scale(1.05); }
-    100% { opacity: 0; transform: translate(-50%, -44px) scale(0.96); }
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.88); }
+    22% { opacity: 1; transform: translate(-50%, -6px) scale(1.03); }
+    100% { opacity: 0; transform: translate(-50%, -40px) scale(0.96); }
   }
   @keyframes charHonig {
     0%, 100% { transform: translateY(0) scaleY(1); }
@@ -119,73 +122,92 @@
   }
   @keyframes charBombonig {
     0%, 100% { transform: translateY(0) rotate(0deg); }
-    25% { transform: translateY(-4px) rotate(-4deg); }
-    65% { transform: translateY(-2px) rotate(3.5deg); }
+    25% { transform: translateY(-4px) rotate(-3.5deg); }
+    65% { transform: translateY(-2px) rotate(3deg); }
   }
   @keyframes charCorazonig {
     0%, 100% { transform: scale(1); }
-    14% { transform: scale(1.07); }
-    28% { transform: scale(1); }
-    42% { transform: scale(1.045); }
-    58% { transform: scale(1); }
+    16% { transform: scale(1.065); }
+    32% { transform: scale(1); }
+    48% { transform: scale(1.04); }
+    64% { transform: scale(1); }
   }
   @keyframes charCoconig {
     0%, 100% { transform: translateY(0) rotate(0deg); }
-    40% { transform: translateY(-3px) rotate(3deg); }
-    80% { transform: translateY(-1px) rotate(-2.5deg); }
+    40% { transform: translateY(-3px) rotate(2.8deg); }
+    80% { transform: translateY(-1px) rotate(-2.2deg); }
   }
   @keyframes charGemeinonig {
     0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-    30% { transform: translateY(-3px) rotate(-5deg) scale(1.03); }
-    65% { transform: translateY(-1px) rotate(5deg) scale(1.02); }
+    30% { transform: translateY(-3px) rotate(-4.5deg) scale(1.03); }
+    65% { transform: translateY(-1px) rotate(4.5deg) scale(1.02); }
   }
   @keyframes mapPulse {
-    0%, 100% { transform: scale(1); opacity: 0.72; }
-    50% { transform: scale(1.45); opacity: 0.15; }
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.42); opacity: 0.14; }
+  }
+  @keyframes mapFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3.5px); }
+  }
+  @keyframes mapWave {
+    0%, 100% { transform: translateX(0px); opacity: 0.65; }
+    50% { transform: translateX(6px); opacity: 0.9; }
+  }
+  @keyframes mapCloud {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(14px); }
+  }
+  @keyframes mapSmoke {
+    0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+    25% { opacity: 0.65; }
+    100% { transform: translate(6px, -18px) scale(1.35); opacity: 0; }
   }
   @keyframes ambientDot {
     0%, 100% { opacity: 0.55; transform: scale(0.92); }
-    50% { opacity: 1; transform: scale(1.15); }
+    50% { opacity: 1; transform: scale(1.14); }
   }
   @keyframes charCelebrate {
     0% { transform: translateY(0) scale(1); }
-    25% { transform: translateY(-12px) scale(1.14, 0.92) rotate(-7deg); }
-    55% { transform: translateY(-7px) scale(0.95, 1.1) rotate(7deg); }
-    80% { transform: translateY(-2px) scale(1.04); }
+    28% { transform: translateY(-10px) scale(1.11, 0.94) rotate(-5deg); }
+    58% { transform: translateY(-6px) scale(0.96, 1.07) rotate(5deg); }
+    82% { transform: translateY(-2px) scale(1.03); }
     100% { transform: translateY(0) scale(1); }
   }
   @keyframes charComfort {
     0%, 100% { transform: rotate(0deg); }
-    30% { transform: rotate(-9deg) translateY(2px); }
-    65% { transform: rotate(6deg) translateY(1px); }
+    35% { transform: rotate(-7deg) translateY(1px); }
+    70% { transform: rotate(5deg) translateY(1px); }
   }
   @keyframes charSquish {
     0% { transform: scale(1, 1); }
-    30% { transform: scale(1.18, 0.84); }
-    65% { transform: scale(0.92, 1.12) translateY(-5px); }
+    30% { transform: scale(1.14, 0.88); }
+    65% { transform: scale(0.94, 1.09) translateY(-4px); }
     100% { transform: scale(1, 1); }
   }
   @keyframes sparklePop {
-    0% { opacity: 0; transform: translate(-50%, 4px) scale(0.5); }
-    30% { opacity: 1; transform: translate(-50%, -14px) scale(1.15); }
-    100% { opacity: 0; transform: translate(-50%, -34px) scale(0.85); }
+    0% { opacity: 0; transform: translate(-50%, 4px) scale(0.55); }
+    32% { opacity: 1; transform: translate(-50%, -14px) scale(1.12); }
+    100% { opacity: 0; transform: translate(-50%, -32px) scale(0.85); }
   }
   @keyframes squadPan {
     0%, 100% { transform: scale(1.02) translateY(0); }
     50% { transform: scale(1.06) translateY(-3px); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .companion-avatar, .squad-avatar, .story-hero img, .onboard-hero { animation: none !important; }
+    .companion-avatar, .squad-avatar, .story-hero img, .onboard-hero, .card-hero img, .story-stage-hero img, .map-traveler, .map-wave, .map-cloud, .map-smoke { animation: none !important; }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg);
+    background-image: var(--bg-glow);
+    background-attachment: fixed;
     color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+    font-family: var(--font-sans);
     min-height: 100dvh;
-    padding: calc(12px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
-    line-height: 1.5;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+    line-height: 1.54;
     -webkit-tap-highlight-color: transparent;
   }
   .shell { max-width: 720px; width: 100%; margin: 0 auto; position: relative; }
@@ -365,8 +387,8 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .map-header h2 { font-size: 1.02rem; font-weight: 800; color: var(--sentence-fg); }
-  .map-header p { font-size: 0.78rem; color: var(--muted); }
+  .map-header h2 { font-family: var(--font-serif); font-size: 1.14rem; font-weight: 700; color: var(--sentence-fg); letter-spacing: -0.01em; }
+  .map-header p { font-size: 0.79rem; color: var(--muted); }
   .map-canvas-wrap {
     position: relative;
     width: 100%;
@@ -377,9 +399,14 @@
   }
   .story-map-svg { width: 100%; height: auto; display: block; }
   .map-pin { cursor: pointer; }
-  .map-pin-ring { transform-box: fill-box; transform-origin: center; animation: mapPulse 2.4s ease-in-out infinite; }
+  .map-pin-ring { transform-box: fill-box; transform-origin: center; animation: mapPulse 2.8s ease-in-out infinite; }
+  .map-traveler { animation: mapFloat 3.4s ease-in-out infinite; }
+  .map-wave { animation: mapWave 6.5s ease-in-out infinite; }
+  .map-cloud { animation: mapCloud 18s ease-in-out infinite; }
+  .map-smoke { animation: mapSmoke 4.4s ease-out infinite; }
+  .map-smoke-2 { animation: mapSmoke 4.4s ease-out infinite 2.1s; }
   .map-stop-preview {
-    padding: 14px 16px 16px;
+    padding: 15px 17px 17px;
   }
   .stop-preview-grid {
     display: grid;
@@ -393,7 +420,7 @@
   .stop-preview-img {
     width: 100%;
     aspect-ratio: 16 / 9;
-    border-radius: 13px;
+    border-radius: 14px;
     object-fit: cover;
     display: block;
     border: 1px solid var(--border);
@@ -406,8 +433,106 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
-  .stop-title { font-size: 1rem; font-weight: 800; color: var(--sentence-fg); margin: 2px 0 4px; line-height: 1.25; }
-  .stop-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.42; margin-bottom: 10px; }
+  .stop-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; color: var(--sentence-fg); margin: 3px 0 5px; line-height: 1.25; }
+  .stop-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.48; margin-bottom: 10px; }
+
+  /* Storybook Chapter Intro & Epilogue Stage Card */
+  .story-stage-card {
+    animation: cardEnter 0.34s ease;
+  }
+  .story-stage-hero {
+    position: relative;
+    height: 224px;
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg3);
+  }
+  @media (max-width: 520px) { .story-stage-hero { height: 186px; } }
+  .story-stage-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: softBreath 20s ease-in-out infinite;
+  }
+  .story-stage-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20,16,12,0.08) 0%, rgba(20,16,12,0.12) 45%, rgba(20,16,12,0.82) 100%);
+  }
+  .story-stage-hero-caption {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 14px;
+    z-index: 2;
+    color: #fff;
+  }
+  .story-stage-kicker {
+    font-size: 0.74rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f6d88c;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+  }
+  .story-stage-title {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 700;
+    line-height: 1.24;
+    margin-top: 2px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+  }
+  .story-stage-body {
+    padding: 20px 22px 22px;
+  }
+  @media (max-width: 520px) { .story-stage-body { padding: 16px 16px 18px; } }
+  .story-stage-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .story-stage-prose {
+    font-size: 0.94rem;
+    color: var(--fg);
+    line-height: 1.62;
+    margin-bottom: 16px;
+  }
+  .story-trail-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .story-trail-bar.show { display: flex; }
+  .story-dots { display: inline-flex; gap: 5px; align-items: center; }
+  .story-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--border);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .story-dot.done { background: var(--green); }
+  .story-dot.now { background: var(--yellow); transform: scale(1.28); box-shadow: 0 0 8px rgba(229,184,105,0.55); }
+  .story-trail-link {
+    background: transparent;
+    border: none;
+    padding: 2px 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--blue);
+    cursor: pointer;
+  }
   .stop-strip {
     display: flex;
     gap: 6px;
@@ -476,19 +601,19 @@
   /* Onboarding Banner */
   .onboard-card {
     background: var(--bg2);
-    border: 2px solid var(--blue);
-    border-radius: 18px;
-    padding: 0 0 18px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 0 0 20px;
     overflow: hidden;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     box-shadow: var(--shadow);
-    animation: cardEnter 0.25s ease;
+    animation: cardEnter 0.35s ease;
   }
-  .onboard-hero-wrap { width: 100%; height: 150px; overflow: hidden; background: var(--bg3); margin-bottom: 14px; }
-  .onboard-hero { width: 100%; height: 100%; object-fit: cover; display: block; animation: squadPan 12s ease-in-out infinite; }
-  .onboard-inner { padding: 0 20px; }
-  .onboard-card h2 { font-size: 1.06rem; color: var(--sentence-fg); margin-bottom: 4px; }
-  .onboard-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+  .onboard-hero-wrap { width: 100%; height: 176px; overflow: hidden; background: var(--bg3); margin-bottom: 16px; }
+  .onboard-hero { width: 100%; height: 100%; object-fit: cover; display: block; animation: squadPan 16s ease-in-out infinite; }
+  .onboard-inner { padding: 0 22px; }
+  .onboard-card h2 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--sentence-fg); margin-bottom: 6px; line-height: 1.28; }
+  .onboard-card p { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
 
   /* Animated Teaching Companion Bar */
   .companion-bar {
@@ -661,17 +786,16 @@
   .card {
     background: var(--bg2);
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 22px;
     overflow: hidden;
     box-shadow: var(--shadow);
     position: relative;
   }
-  .card.anim-in { animation: cardEnter 0.22s ease; }
-  .card.shake { animation: gentleShake 0.32s ease; }
+  .card.anim-in { animation: cardEnter 0.28s ease; }
 
   /* Daily Goal Ribbon along top of card */
   .daily-ribbon {
-    height: 4px;
+    height: 3.5px;
     width: 100%;
     background: var(--bg3);
     overflow: hidden;
@@ -679,29 +803,29 @@
   .daily-ribbon-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--blue), var(--green), var(--yellow));
-    transition: width 0.35s ease;
+    background: linear-gradient(90deg, var(--green), var(--yellow));
+    transition: width 0.45s ease;
   }
 
   .card-hero {
     position: relative;
-    height: 188px;
+    height: 206px;
     width: 100%;
     background: var(--bg3);
     overflow: hidden;
     cursor: zoom-in;
   }
   @media (max-width: 520px) {
-    .card-hero { height: 158px; }
+    .card-hero { height: 174px; }
   }
   .card-hero img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.35s ease, opacity 0.22s ease;
+    animation: softBreath 24s ease-in-out infinite;
+    transition: opacity 0.28s ease;
   }
-  .card-hero:hover img { transform: scale(1.025); }
   .card-hero::after {
     content: '';
     position: absolute;
@@ -937,16 +1061,16 @@
 
   .feedback {
     margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 14px;
+    padding: 13px 15px;
+    border-radius: 15px;
     display: none;
-    font-size: 0.98rem;
-    font-weight: 750;
+    font-size: 0.96rem;
+    font-weight: 700;
     border: 1px solid var(--border);
   }
-  .feedback.ok { display: block; background: var(--ok-bg); border-color: var(--green); color: var(--green); animation: popIn 0.2s ease; }
-  .feedback.mid { display: block; background: var(--mid-bg); border-color: var(--yellow); color: var(--yellow); animation: popIn 0.2s ease; }
-  .feedback.err { display: block; background: var(--err-bg); border-color: var(--red); color: var(--red); }
+  .feedback.ok { display: block; background: var(--ok-bg); border-color: var(--green); color: var(--green); animation: popIn 0.24s ease; }
+  .feedback.mid { display: block; background: var(--mid-bg); border-color: var(--yellow); color: var(--yellow); animation: popIn 0.24s ease; }
+  .feedback.err { display: block; background: var(--err-bg); border-color: var(--orange); color: var(--orange); animation: popIn 0.24s ease; }
   .fb-praise {
     display: inline-block;
     font-size: 0.78rem;
@@ -1335,10 +1459,9 @@
     <span class="brand" onclick="switchTab('practice')"><span class="brand-dot"></span>Deutsch</span>
     <div class="top-actions">
       <button id="btn-install" class="pill ok" onclick="installApp()" style="display:none" title="Instalar app en el móvil">Instalar</button>
-      <button id="btn-ambient-pill" class="pill" onclick="toggleAmbientDrawer()" title="Sonido ambiente relajante (Nordsee, lluvia, Heide, chimenea)">🌿 Calma</button>
-      <button id="btn-streak-pill" class="pill warm" onclick="switchTab('level')" title="Tu racha diaria y XP">🔥 0 · 0 XP</button>
-      <button id="btn-level-pill" class="pill accent" onclick="switchTab('level')" title="Ver y ajustar tu nivel de alemán">A1 · Auto</button>
-      <button id="btn-theme-toggle" class="pill" onclick="toggleTheme()">Light</button>
+      <button id="btn-ambient-pill" class="pill" onclick="toggleAmbientDrawer()" title="Sonido ambiente relajante y melodía suave">🌿 Calma</button>
+      <button id="btn-level-pill" class="pill accent" onclick="switchTab('level')" title="Ver y ajustar tu nivel de alemán">A1</button>
+      <button id="btn-theme-toggle" class="pill" onclick="toggleTheme()" title="Cambiar modo día / noche">☀</button>
       <button id="btn-sync-cfg" class="pill" onclick="openSettingsModal()" title="Ajustes y actualizar app">⚙</button>
     </div>
   </header>
@@ -1346,8 +1469,8 @@
   <div class="ambient-drawer" id="ambient-drawer">
     <div class="ambient-row" id="ambient-buttons"></div>
     <div class="ambient-vol-row">
-      <span>Volumen suave</span>
-      <input id="ambient-volume" type="range" min="0.1" max="1" step="0.05" value="0.4" oninput="onAmbientVolume(this.value)">
+      <button type="button" class="ambient-btn active" id="btn-ambient-music" onclick="toggleAmbientMusic()" title="Añadir acordes suaves de arpa y piano">🎵 Melodía suave</button>
+      <input id="ambient-volume" type="range" min="0.1" max="1" step="0.05" value="0.42" oninput="onAmbientVolume(this.value)" aria-label="Volumen del ambiente">
       <span id="ambient-desc">Relájate mientras aprendes</span>
     </div>
   </div>
@@ -1371,27 +1494,55 @@
   <section id="view-practice" class="view active">
     <div class="onboard-card" id="onboard-card" style="display:none">
       <div class="onboard-hero-wrap">
-        <img class="onboard-hero" src="img/char_squad.webp" alt="Honig, Bombonig, Corazonig y Coconig">
+        <img class="onboard-hero" src="img/char_squad.webp" alt="Honig, Bombonig, Corazonig y Coconig en Oldenburg">
       </div>
       <div class="onboard-inner">
-        <h2>¡Hallo! Honig, Bombonig, Corazonig y Coconig te dan la bienvenida</h2>
-        <p>Elige tu nivel, haz el test rápido con Coconig o empieza nuestra historia por Oldenburg, la Heide, Juist y Grünau im Almtal.</p>
-        <div class="level-quick-row">
+        <h2>¡Bienvenida! Un viaje tranquilo por el alemán</h2>
+        <p>Acompaña a Honig, Bombonig, Corazonig, Coconig, Fidelio y al travieso Gemeinonig desde Oldenburg y la Heide hasta Juist y el kamin «K-Means» en Grünau im Almtal — aprendiendo despacio y sin prisas.</p>
+        <div class="actions" style="margin-bottom:12px">
+          <button class="primary" onclick="beginCozyJourney()">Empezar el viaje en el mapa 🗺</button>
+          <button onclick="startPlacement()">Test rápido (1 min)</button>
+        </div>
+        <div class="level-quick-row" style="margin-bottom:0">
+          <span style="font-size:0.78rem;color:var(--muted);align-self:center;margin-right:2px">O elige tu nivel:</span>
           <button class="lvl-btn" onclick="pickInitialLevel('A1')">A1</button>
           <button class="lvl-btn" onclick="pickInitialLevel('A2')">A2</button>
           <button class="lvl-btn" onclick="pickInitialLevel('B1')">B1</button>
           <button class="lvl-btn" onclick="pickInitialLevel('B2')">B2</button>
           <button class="lvl-btn" onclick="pickInitialLevel('C1')">C1</button>
         </div>
-        <div class="actions">
-          <button class="primary" onclick="switchTab('journey')">Abrir mapa del viaje 🗺</button>
-          <button onclick="startPlacement()">Test rápido (1 min)</button>
-          <button onclick="dismissOnboard()">Practicar ya</button>
-        </div>
       </div>
     </div>
 
     <div class="active-filters" id="active-filters"></div>
+
+    <!-- Storybook Chapter Intro & Epilogue Stage -->
+    <main class="card story-stage-card" id="story-stage-card" style="display:none">
+      <div class="story-stage-hero">
+        <img id="stage-img" src="img/scene_oldenburg_essen.webp" alt="">
+        <div class="story-stage-hero-caption">
+          <div class="story-stage-kicker" id="stage-kicker">Capítulo 1 · Oldenburg</div>
+          <div class="story-stage-title" id="stage-title"></div>
+        </div>
+      </div>
+      <div class="story-stage-body">
+        <div class="story-stage-quote" id="stage-quote"></div>
+        <p class="story-stage-prose" id="stage-prose"></p>
+        <div class="companion-bar" style="cursor:default;margin-bottom:16px">
+          <div class="companion-avatar-wrap">
+            <img id="stage-comp-avatar" class="companion-avatar anim-honig" src="img/char_honig.webp" alt="">
+          </div>
+          <div class="companion-bubble">
+            <div class="companion-head">
+              <span class="companion-name" id="stage-comp-name">Honig</span>
+              <span class="companion-role" id="stage-comp-role">Guía de esta parada</span>
+            </div>
+            <div class="companion-text" id="stage-comp-note"></div>
+          </div>
+        </div>
+        <div class="actions" id="stage-actions"></div>
+      </div>
+    </main>
 
     <!-- Placement test card -->
     <main class="card" id="placement-card" style="display:none">
@@ -1437,6 +1588,13 @@
     <!-- Regular Study Card -->
     <main class="card" id="study-card">
       <div class="daily-ribbon"><div class="daily-ribbon-fill" id="daily-ribbon-fill"></div></div>
+      <div class="story-trail-bar" id="story-trail-bar">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <span class="story-dots" id="story-dots"></span>
+          <span id="story-trail-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Escena 1 de 4</span>
+        </div>
+        <button type="button" class="story-trail-link" onclick="switchTab('journey')">🗺 Mapa</button>
+      </div>
       <div class="xp-float" id="xp-float">+10 XP</div>
 
       <div class="card-hero" id="card-hero" onclick="openLightbox()">
@@ -1657,7 +1815,7 @@
 <!-- SETTINGS MODAL -->
 <div class="modal-backdrop" id="sync-modal" onclick="if(event.target===this)closeSettingsModal()">
   <div class="modal">
-    <h3>Ajustes · Deutsch Cloze v3.1</h3>
+    <h3>Ajustes · Deutsch Cloze v3.2</h3>
     <p id="cfg-stats">Cargando progreso…</p>
 
     <label class="field-label" for="cfg-daily-limit">Meta diaria de tarjetas nuevas</label>
@@ -1673,8 +1831,16 @@
         <input type="checkbox" id="cfg-show-images" checked onchange="savePrefs()">
       </label>
       <label class="toggle-row">
-        <span>Sonidos divertidos y celebraciones</span>
+        <span>Sonidos suaves de arpa y celebraciones</span>
         <input type="checkbox" id="cfg-sound-fx" checked onchange="savePrefs()">
+      </label>
+      <label class="toggle-row">
+        <span>Melodía ambiental suave con sonidos de calma</span>
+        <input type="checkbox" id="cfg-ambient-music" checked onchange="savePrefs()">
+      </label>
+      <label class="toggle-row">
+        <span>Avance automático tranquilo (2,4 s al acertar)</span>
+        <input type="checkbox" id="cfg-auto-advance" onchange="savePrefs()">
       </label>
       <label class="toggle-row">
         <span>Audio alemán automático al responder</span>
@@ -1728,13 +1894,13 @@ import {
 } from './fun.js';
 import {
   COMPANIONS, COMPANION_LIST, STORY_CHAPTERS, isStoryCard, pickCompanionForCard,
-  teachingLineForCard, reactionLine, computeStoryProgress,
+  teachingLineForCard, reactionLine, computeStoryProgress, findChapterByCategory, getChapterForCard,
 } from './companions.js';
 import {
   AMBIENT_MODES, suggestAmbientForCard, createAmbientEngine,
 } from './ambient.js';
 
-const APP_VERSION = '3.1';
+const APP_VERSION = '3.2';
 const STATE_KEY = 'deutsch_fsrs_state_v1';
 const PREFS_KEY = 'deutsch_prefs_v2';
 const BONUS_KEY = 'deutsch_bonus_new_v1';
@@ -1756,7 +1922,7 @@ let tmode = null;
 let pendingWrong = null;
 let deferredInstallPrompt = null;
 
-// Active view & filters
+// Active view, storybook chapter session & filters
 let activeTab = 'practice';
 let topicFilter = 'ALL';
 let subtopicFilter = 'ALL';
@@ -1767,6 +1933,11 @@ let activeCompanion = COMPANIONS.honig;
 let companionTipCursor = 0;
 let selectedMapChapterIdx = 0;
 let ambientDrawerOpen = false;
+let activeStoryChapter = null;
+let chapterQueue = [];
+let chapterStepIdx = 0;
+let storyStageMode = null; // null | 'intro' | 'epilogue'
+let stageChapterIdx = 0;
 const ambient = createAmbientEngine();
 
 const COMP_SPARKLE = { honig: '🍯', bombonig: '🍬', corazonig: '❤️', coconig: '🥥', gemeinonig: '🌶️' };
@@ -1808,7 +1979,200 @@ window.tapCompanion = () => {
   setCompanion(activeCompanion, tip, 'squish', 'Consejo rápido');
 };
 
+function hideStoryStage() {
+  storyStageMode = null;
+  const stage = document.getElementById('story-stage-card');
+  const study = document.getElementById('study-card');
+  if (stage) stage.style.display = 'none';
+  if (study && !placement) study.style.display = 'block';
+}
+
+function exitChapterSession() {
+  activeStoryChapter = null;
+  chapterQueue = [];
+  chapterStepIdx = 0;
+  hideStoryStage();
+  renderStoryTrailBar();
+}
+
+function renderStoryTrailBar() {
+  const bar = document.getElementById('story-trail-bar');
+  if (!bar) return;
+  if (!activeStoryChapter || !chapterQueue.length) {
+    bar.classList.remove('show');
+    return;
+  }
+  const total = chapterQueue.length;
+  const idx = Math.min(total - 1, Math.max(0, chapterStepIdx));
+  const dotsEl = document.getElementById('story-dots');
+  if (dotsEl) {
+    dotsEl.innerHTML = Array.from({ length: total }, (_, i) => {
+      const cls = i < idx ? 'done' : i === idx ? 'now' : '';
+      return `<span class="story-dot ${cls}"></span>`;
+    }).join('');
+  }
+  const lbl = document.getElementById('story-trail-label');
+  if (lbl) {
+    lbl.textContent = `Cap. ${activeStoryChapter.num} · Escena ${idx + 1} de ${total} · ${activeStoryChapter.region}`;
+  }
+  bar.classList.add('show');
+}
+
+window.beginCozyJourney = () => {
+  state.level = { ...state.level, calibrated: true };
+  saveState();
+  const chaps = computeStoryProgress(allCards, state, isCardSolid);
+  const firstOpen = chaps.findIndex(c => !c.done);
+  selectedMapChapterIdx = firstOpen >= 0 ? firstOpen : 0;
+  playSound('page');
+  switchTab('journey');
+  updateTopChrome();
+  showToast('🗺 Toca una parada para entrar en la historia (y 🌿 Calma para música suave)');
+};
+
+function openChapterIntro(idx) {
+  const safeIdx = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, Number(idx) || 0));
+  const ch = STORY_CHAPTERS[safeIdx];
+  selectedMapChapterIdx = safeIdx;
+  stageChapterIdx = safeIdx;
+  storyStageMode = 'intro';
+  activeStoryChapter = ch;
+  state.level = { ...state.level, calibrated: true };
+  saveState();
+
+  if (ambient.getMode() !== 'off' && ch.ambient) {
+    window.setAmbientMode(ch.ambient);
+  }
+
+  switchTab('practice');
+  playSound('page');
+
+  const stage = document.getElementById('story-stage-card');
+  const study = document.getElementById('study-card');
+  if (study) study.style.display = 'none';
+  if (stage) stage.style.display = 'block';
+
+  const comp = COMPANIONS[ch.lead] || COMPANIONS.honig;
+  const ambObj = AMBIENT_MODES.find(m => m.id === ch.ambient) || AMBIENT_MODES[3];
+  document.getElementById('stage-img')?.setAttribute('src', ch.image);
+  document.getElementById('stage-kicker').textContent = `Capítulo ${ch.num} de ${STORY_CHAPTERS.length} · ${ch.region} · ${ch.cefr}`;
+  document.getElementById('stage-title').textContent = ch.title.replace(/^Cap\.\s*\d+\s*·\s*/, '');
+  document.getElementById('stage-quote').textContent = `«${ch.introDe || ch.region}»`;
+  document.getElementById('stage-prose').textContent = ch.introEs || ch.summary;
+
+  const av = document.getElementById('stage-comp-avatar');
+  if (av) {
+    av.setAttribute('src', comp.avatar);
+    av.alt = comp.name;
+    av.className = `companion-avatar anim-${comp.id}`;
+  }
+  document.getElementById('stage-comp-name').textContent = comp.name;
+  document.getElementById('stage-comp-role').textContent = comp.role;
+  document.getElementById('stage-comp-note').textContent =
+    `4 escenas tranquilas te esperan aquí. Lee despacio, disfruta las ilustraciones y escucha el alemán a tu ritmo ${comp.sparkle || ''}`;
+
+  const ambBtnHtml = ambient.getMode() === ch.ambient
+    ? `<button type="button" class="pill ambient-on" onclick="toggleAmbientDrawer()">${ambObj.icon} ${esc(ambObj.label)} activo</button>`
+    : `<button type="button" class="pill" onclick="activateChapterAmbient('${esc(ch.ambient)}')">${ambObj.icon} Activar ${esc(ambObj.label)}</button>`;
+
+  document.getElementById('stage-actions').innerHTML = `
+    <button type="button" class="primary" onclick="launchChapterScenes(${safeIdx})">Comenzar capítulo →</button>
+    ${ambBtnHtml}
+    <button type="button" onclick="switchTab('journey')">🗺 Volver al mapa</button>
+  `;
+  updateTopChrome();
+}
+window.openChapterIntro = openChapterIntro;
+
+window.activateChapterAmbient = (mode) => {
+  window.setAmbientMode(mode);
+  if (storyStageMode === 'intro') openChapterIntro(stageChapterIdx);
+  showToast('🌿 Ambiente y melodía suave activados');
+};
+
+window.launchChapterScenes = (idx) => {
+  const safeIdx = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, Number(idx) || 0));
+  const ch = STORY_CHAPTERS[safeIdx];
+  activeStoryChapter = ch;
+  selectedMapChapterIdx = safeIdx;
+  topicFilter = 'STORY';
+  subtopicFilter = ch.category;
+  chapterQueue = allCards
+    .filter(c => (c.id || '').startsWith(ch.id + '_'))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const firstUnseen = chapterQueue.findIndex(c => Number(state.cards?.[c.id]?.reps || 0) === 0);
+  chapterStepIdx = firstUnseen >= 0 ? firstUnseen : 0;
+
+  hideStoryStage();
+  playSound('page');
+  updateTopChrome();
+  renderCard(chapterQueue[chapterStepIdx] || pickNext());
+};
+
+function showChapterEpilogue(ch) {
+  const idx = STORY_CHAPTERS.findIndex(c => c.id === ch.id);
+  stageChapterIdx = idx >= 0 ? idx : 0;
+  storyStageMode = 'epilogue';
+  const nextIdx = stageChapterIdx + 1;
+  const nextCh = nextIdx < STORY_CHAPTERS.length ? STORY_CHAPTERS[nextIdx] : null;
+  if (nextCh) selectedMapChapterIdx = nextIdx;
+
+  playSound('chapter');
+  burstSoftSparkles(34);
+
+  const stage = document.getElementById('story-stage-card');
+  const study = document.getElementById('study-card');
+  if (study) study.style.display = 'none';
+  if (stage) stage.style.display = 'block';
+
+  const comp = COMPANIONS[ch.lead] || COMPANIONS.honig;
+  document.getElementById('stage-img')?.setAttribute('src', ch.image);
+  document.getElementById('stage-kicker').textContent = `✨ Capítulo ${ch.num} completado · ${ch.region}`;
+  document.getElementById('stage-title').textContent = nextCh
+    ? '¡Un paso más cerca de los tacos picantes!'
+    : '¡Viaje completado junto al Kamin «K-Means»!';
+  document.getElementById('stage-quote').textContent = nextCh
+    ? `Siguiente parada: ${nextCh.region}`
+    : '«Frohe Weihnachten, warme Tacos und viel Ruhe!»';
+  document.getElementById('stage-prose').textContent = ch.epilogueEs || ch.summary;
+
+  const av = document.getElementById('stage-comp-avatar');
+  if (av) {
+    av.setAttribute('src', comp.avatar);
+    av.alt = comp.name;
+    av.className = `companion-avatar anim-${comp.id} mood-happy`;
+  }
+  document.getElementById('stage-comp-name').textContent = comp.name;
+  document.getElementById('stage-comp-role').textContent = 'Capítulo completado ✨';
+  document.getElementById('stage-comp-note').textContent = nextCh
+    ? `¡Qué bien lo hiciste! Cuando quieras seguimos caminando hacia ${nextCh.shortTitle}.`
+    : '¡Toda la pandilla, Fidelio, Famiro, Rosi y Mr. y Mr. Pflanze celebran contigo!';
+
+  document.getElementById('stage-actions').innerHTML = nextCh
+    ? `
+      <button type="button" class="primary" onclick="openChapterIntro(${nextIdx})">Seguir hacia: ${esc(nextCh.shortTitle)} →</button>
+      <button type="button" onclick="switchTab('journey')">Ver en el mapa 🗺</button>
+      <button type="button" class="pill" onclick="launchChapterScenes(${stageChapterIdx})">Repetir capítulo</button>
+    `
+    : `
+      <button type="button" class="primary" onclick="switchTab('journey')">Ver el mapa completo 🗺</button>
+      <button type="button" onclick="clearTopicFilter()">Practicar libremente</button>
+    `;
+  updateTopChrome();
+}
+
 window.startStory = (chapterCategory = 'ALL') => {
+  if (chapterCategory && chapterCategory !== 'ALL') {
+    const ch = findChapterByCategory(chapterCategory);
+    if (ch) {
+      const idx = STORY_CHAPTERS.findIndex(c => c.id === ch.id);
+      if (idx >= 0) {
+        openChapterIntro(idx);
+        return;
+      }
+    }
+  }
+  exitChapterSession();
   topicFilter = 'STORY';
   subtopicFilter = chapterCategory;
   state.level = { ...state.level, calibrated: true };
@@ -1827,7 +2191,7 @@ window.toggleStoryChapters = () => {
   if (storyChaptersOpen) renderStorySection();
 };
 
-// Ambient soundscape drawer & calm particle atmosphere
+// Ambient soundscape drawer, dreamy harp melody toggle & soft living bokeh atmosphere
 function renderAmbientControls() {
   const row = document.getElementById('ambient-buttons');
   if (!row) return;
@@ -1842,6 +2206,12 @@ function renderAmbientControls() {
     pill.innerHTML = cur === 'off'
       ? '🌿 Calma'
       : `<span class="ambient-live-dot"></span>${activeObj.icon} ${esc(activeObj.label.split(' · ')[0])}`;
+  }
+  const mBtn = document.getElementById('btn-ambient-music');
+  if (mBtn) {
+    const on = ambient.getMusic();
+    mBtn.classList.toggle('active', on);
+    mBtn.textContent = on ? '🎵 Melodía suave ✓' : '🎵 Melodía suave';
   }
   const desc = document.getElementById('ambient-desc');
   if (desc) desc.textContent = activeObj.desc;
@@ -1859,11 +2229,21 @@ window.setAmbientMode = (mode) => {
   startAmbientParticles(mode);
 };
 
+window.toggleAmbientMusic = () => {
+  const next = !ambient.getMusic();
+  ambient.setMusic(next);
+  prefs.ambientMusic = next;
+  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  applyVisualPrefs();
+  renderAmbientControls();
+  showToast(next ? '🎵 Melodía suave de arpa activada' : 'Solo sonido de naturaleza');
+};
+
 window.onAmbientVolume = (val) => {
   ambient.setVolume(Number(val));
 };
 
-// Gentle low-opacity floating ambient atmosphere particles (snow, rain, petals, sunlit sparkles)
+// Gentle luminous ambient particles (fireflies/petals, soft snow + embers, sunlit mist, calm rain)
 let ambAnimId = null;
 let ambParticleMode = 'off';
 function startAmbientParticles(mode) {
@@ -1881,53 +2261,73 @@ function startAmbientParticles(mode) {
   ctx.clearRect(0, 0, w, h);
   if (mode === 'off') return;
 
-  const count = mode === 'rain' ? 38 : 26;
-  const parts = Array.from({ length: count }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    r: mode === 'rain' ? 1.2 : (1.8 + Math.random() * 2.8),
-    vx: mode === 'rain' ? -0.9 : (Math.random() - 0.5) * 0.45,
-    vy: mode === 'rain' ? (4.2 + Math.random() * 2.5) : mode === 'kamin' ? (-0.35 - Math.random() * 0.55) : (0.28 + Math.random() * 0.45),
-    alpha: 0.16 + Math.random() * 0.34,
-    phase: Math.random() * Math.PI * 2,
-  }));
+  const count = mode === 'rain' ? 40 : 28;
+  const parts = Array.from({ length: count }, (_, idx) => {
+    const isEmber = mode === 'kamin' && idx % 3 === 0;
+    return {
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: mode === 'rain' ? 1.1 : isEmber ? (2.2 + Math.random() * 2.4) : (2.6 + Math.random() * 4.2),
+      vx: mode === 'rain' ? -0.85 : (Math.random() - 0.5) * 0.35,
+      vy: mode === 'rain' ? (3.8 + Math.random() * 2.2)
+        : isEmber ? (-0.42 - Math.random() * 0.48)
+        : mode === 'kamin' ? (0.32 + Math.random() * 0.42)
+        : (0.18 + Math.random() * 0.32),
+      alpha: 0.16 + Math.random() * 0.34,
+      phase: Math.random() * Math.PI * 2,
+      kind: isEmber ? 'ember' : (idx % 2 === 0 ? 'a' : 'b'),
+    };
+  });
+
+  function drawGlowOrb(x, y, r, color) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4);
+    g.addColorStop(0, color);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 2.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   function step() {
     if (ambParticleMode !== mode) return;
     ctx.clearRect(0, 0, w, h);
     for (const p of parts) {
-      p.phase += 0.015;
-      p.x += p.vx + (mode === 'rain' ? 0 : Math.sin(p.phase) * 0.25);
+      p.phase += 0.014;
+      p.x += p.vx + (mode === 'rain' ? 0 : Math.sin(p.phase) * 0.28);
       p.y += p.vy;
-      if (p.y > h + 14) { p.y = -10; p.x = Math.random() * w; }
-      if (p.y < -14) { p.y = h + 10; p.x = Math.random() * w; }
-      if (p.x < -14) p.x = w + 10;
-      if (p.x > w + 14) p.x = -10;
+      if (p.y > h + 20) { p.y = -14; p.x = Math.random() * w; }
+      if (p.y < -20) { p.y = h + 14; p.x = Math.random() * w; }
+      if (p.x < -20) p.x = w + 14;
+      if (p.x > w + 20) p.x = -14;
 
+      const shimmer = 0.65 + 0.35 * Math.sin(p.phase * 1.4);
       ctx.save();
-      ctx.globalAlpha = p.alpha;
+      ctx.globalAlpha = p.alpha * shimmer;
       if (mode === 'rain') {
-        ctx.strokeStyle = '#7aa2f7';
+        ctx.strokeStyle = '#8cb4d6';
         ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
-        ctx.lineTo(p.x - 2.5, p.y + 11);
+        ctx.lineTo(p.x - 2.6, p.y + 12);
         ctx.stroke();
       } else if (mode === 'heide') {
-        ctx.fillStyle = p.phase % 2 > 1 ? '#bb9af7' : '#e0af68';
-        ctx.beginPath();
-        ctx.ellipse(p.x, p.y, p.r * 1.4, p.r * 0.75, p.phase, 0, Math.PI * 2);
-        ctx.fill();
+        if (p.kind === 'a') {
+          drawGlowOrb(p.x, p.y, p.r, 'rgba(235, 195, 110, 0.85)'); // warm honey firefly
+        } else {
+          ctx.fillStyle = '#b98ec4'; // gentle lilac heather petal
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, p.r * 1.25, p.r * 0.65, p.phase, 0, Math.PI * 2);
+          ctx.fill();
+        }
       } else if (mode === 'kamin') {
-        ctx.fillStyle = p.phase % 2 > 1.2 ? '#ff9e64' : '#f4f0e4';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
+        if (p.kind === 'ember') {
+          drawGlowOrb(p.x, p.y, p.r, 'rgba(246, 160, 92, 0.9)'); // rising K-Means ember
+        } else {
+          drawGlowOrb(p.x, p.y, p.r, 'rgba(248, 245, 238, 0.85)'); // feathered alpine snow
+        }
       } else {
-        ctx.fillStyle = '#7dcfff';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
+        drawGlowOrb(p.x, p.y, p.r, p.kind === 'a' ? 'rgba(143, 196, 200, 0.85)' : 'rgba(245, 224, 168, 0.75)');
       }
       ctx.restore();
     }
@@ -1939,15 +2339,12 @@ function startAmbientParticles(mode) {
 // Interactive Storybook Map (Viaje Tab)
 window.selectMapStop = (idx) => {
   selectedMapChapterIdx = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, Number(idx) || 0));
+  playSound('page');
   renderJourneyView();
 };
 
 window.enterMapChapter = (idx) => {
-  const ch = STORY_CHAPTERS[idx] || STORY_CHAPTERS[0];
-  if (ambient.getMode() !== 'off' && ch.ambient) {
-    window.setAmbientMode(ch.ambient);
-  }
-  window.startStory(ch.category);
+  openChapterIntro(idx);
 };
 
 function renderJourneyView() {
@@ -1960,41 +2357,56 @@ function renderJourneyView() {
     sub.textContent = `${doneCount}/${chaps.length} paradas exploradas · ${totalSolid}/${totalCards} escenas · Toca cualquier punto del mapa`;
   }
 
-  // Pick first unfinished chapter if user hasn't picked one yet
   const selIdx = Math.max(0, Math.min(chaps.length - 1, selectedMapChapterIdx));
   const sel = chaps[selIdx];
 
-  // Build illustrated SVG storybook map (Nordsee/Juist -> Oldenburg -> Heide -> Grünau im Almtal)
+  // Build illustrated living SVG storybook map (Nordsee/Juist -> Oldenburg -> Heide -> Grünau im Almtal)
   const pts = chaps.map(c => ({ x: Math.round(c.mapX * 6), y: Math.round(c.mapY * 4.2), c }));
   const landPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+  const donePts = pts.slice(0, Math.max(1, doneCount));
+  const donePath = donePts.length > 1 ? donePts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ') : '';
   const wrap = document.getElementById('story-map-wrap');
   if (wrap) {
     wrap.innerHTML = `
       <svg class="story-map-svg" viewBox="0 0 600 420" role="img" aria-label="Mapa interactivo de Juist, Oldenburg, la Heide y Grünau im Almtal">
         <defs>
           <linearGradient id="mParchment" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e9e1cb"/>
-            <stop offset="55%" stop-color="#dfd5b8"/>
-            <stop offset="100%" stop-color="#d7e0e6"/>
+            <stop offset="0%" stop-color="#ede4cf"/>
+            <stop offset="56%" stop-color="#e3d8bc"/>
+            <stop offset="100%" stop-color="#dbe2e6"/>
           </linearGradient>
           <linearGradient id="mSea" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#7db4c7"/>
-            <stop offset="100%" stop-color="#a8cfd9"/>
+            <stop offset="0%" stop-color="#7eb3c5"/>
+            <stop offset="100%" stop-color="#add1db"/>
           </linearGradient>
+          <radialGradient id="honigHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f7d582" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#f7d582" stop-opacity="0"/>
+          </radialGradient>
           <clipPath id="honigClip"><circle cx="${pts[selIdx].x}" cy="${pts[selIdx].y - 26}" r="15"/></clipPath>
         </defs>
         <rect width="600" height="420" fill="url(#mParchment)"/>
 
         <!-- North Sea (Top-Left) + Juist Island -->
         <path d="M0,0 L285,0 Q255,68 205,105 Q150,145 78,148 L0,160 Z" fill="url(#mSea)"/>
-        <path d="M24,42 Q42,36 60,42 M138,24 Q158,18 178,24 M110,98 Q128,92 146,98" fill="none" stroke="#eef7fa" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <g class="map-wave" fill="none" stroke="#eef7fa" stroke-width="2" stroke-linecap="round">
+          <path d="M22,42 Q40,36 58,42 M138,24 Q158,18 178,24 M108,98 Q126,92 144,98"/>
+          <path d="M28,116 Q46,110 64,116 M184,60 Q200,54 216,60" opacity="0.6"/>
+        </g>
+        <!-- Soft drifting storybook clouds -->
+        <g class="map-cloud" fill="#fffaf0" opacity="0.52">
+          <ellipse cx="368" cy="48" rx="28" ry="10"/>
+          <ellipse cx="384" cy="44" rx="18" ry="9"/>
+          <ellipse cx="520" cy="112" rx="24" ry="8"/>
+          <ellipse cx="534" cy="109" rx="14" ry="7"/>
+        </g>
         <!-- Car-free Island Juist sandbar -->
-        <ellipse cx="96" cy="72" rx="46" ry="13" fill="#f2dfc0" stroke="#c8ad82" stroke-width="1.5" transform="rotate(-8 96 72)"/>
+        <ellipse cx="96" cy="72" rx="46" ry="13" fill="#f3e2c4" stroke="#c8ad82" stroke-width="1.5" transform="rotate(-8 96 72)"/>
         <text x="96" y="48" text-anchor="middle" font-size="11" font-weight="750" fill="#17384d">Insel Juist</text>
 
         <!-- Winding Hunte / Schlossgarten river through Oldenburg -->
         <path d="M205,105 Q255,152 292,188 Q326,220 278,258" fill="none" stroke="#85b9cb" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
-        <!-- Schlossgarten green park trees & Lappan hint -->
+        <!-- Schlossgarten green park trees -->
         <circle cx="322" cy="176" r="18" fill="#89ad7e" opacity="0.65"/>
         <circle cx="305" cy="192" r="14" fill="#6f9766" opacity="0.65"/>
         <text x="256" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#3a2f22">Oldenburg (Oldb)</text>
@@ -2011,24 +2423,28 @@ function renderJourneyView() {
         <polygon points="492,268 470,312 492,302 515,312" fill="#ffffff"/>
         <!-- Emerald Almsee -->
         <ellipse cx="438" cy="366" rx="42" ry="12" fill="#5aa8a3" opacity="0.85"/>
-        <!-- Tiny Cozy Cabin + Glowing Christmas Tree at Stop 8 -->
+        <!-- Cozy Cabin with Kamin K-Means Chimney Smoke + Glowing Christmas Tree -->
         <g transform="translate(310, 344)">
+          <rect x="4" y="-12" width="5" height="9" rx="1" fill="#6b5c50"/>
+          <circle class="map-smoke" cx="7" cy="-16" r="3.4" fill="#f7f2e8"/>
+          <circle class="map-smoke-2" cx="9" cy="-18" r="2.8" fill="#f7f2e8"/>
           <rect x="-12" y="0" width="24" height="16" rx="2" fill="#7d5133"/>
           <polygon points="-15,1 0,-11 15,1" fill="#eef4f9"/>
           <rect x="-4" y="5" width="8" height="7" fill="#ffd166"/>
           <polygon points="22,-4 15,14 29,14" fill="#2d5c38"/>
-          <circle cx="22" cy="-5" r="2.6" fill="#ffd166"/>
+          <circle cx="22" cy="-5" r="3.2" fill="#ffd166"/>
         </g>
         <text x="468" y="398" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e364a">Grünau im Almtal 🎄</text>
 
         <!-- Storybook Route Path across all 8 chapters -->
-        <path d="${landPath}" fill="none" stroke="#8a6c4b" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+        <path d="${landPath}" fill="none" stroke="#8a6c4b" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+        ${donePath ? `<path d="${donePath}" fill="none" stroke="#c99032" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>` : ''}
 
         <!-- Animated Lutzhansa flight path from Oldenburg to Juist -->
-        <path id="lutzhansa-arc" d="M258,151 Q180,82 96,72" fill="none" stroke="#2f5f8f" stroke-width="2" stroke-dasharray="3 5" opacity="0.75"/>
+        <path id="lutzhansa-arc" d="M258,151 Q180,82 96,72" fill="none" stroke="#2f5f8f" stroke-width="2" stroke-dasharray="3 5" opacity="0.72"/>
         <g font-size="14">
           <text text-anchor="middle" dominant-baseline="central">✈️</text>
-          <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+          <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
             <mpath href="#lutzhansa-arc"/>
           </animateMotion>
         </g>
@@ -2036,18 +2452,19 @@ function renderJourneyView() {
         <!-- Clickable Stop Pins (1..8) -->
         ${pts.map((p, i) => {
           const isSel = i === selIdx;
-          const fill = p.c.done ? '#3d7d34' : isSel ? '#0f3a73' : '#c4643a';
+          const fill = p.c.done ? '#386641' : isSel ? '#23506c' : '#b85c34';
           return `
             <g class="map-pin" onclick="selectMapStop(${i})">
-              ${isSel ? `<circle class="map-pin-ring" cx="${p.x}" cy="${p.y}" r="16" fill="none" stroke="#0f3a73" stroke-width="3"/>` : ''}
-              <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 13 : 11}" fill="${fill}" stroke="#f6f2e7" stroke-width="2.5"/>
+              ${isSel ? `<circle class="map-pin-ring" cx="${p.x}" cy="${p.y}" r="16" fill="none" stroke="#23506c" stroke-width="3"/>` : ''}
+              <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 13 : 11}" fill="${fill}" stroke="#fbf8f1" stroke-width="2.5"/>
               <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">${p.c.done ? '✓' : p.c.num}</text>
             </g>`;
         }).join('')}
 
-        <!-- Floating Honig Traveler Pin above Selected Stop -->
-        <g>
-          <circle cx="${pts[selIdx].x}" cy="${pts[selIdx].y - 26}" r="16.5" fill="#f6f2e7" stroke="#e0af68" stroke-width="2.5"/>
+        <!-- Softly bobbing Honig Traveler Pin above Selected Stop -->
+        <g class="map-traveler">
+          <circle cx="${pts[selIdx].x}" cy="${pts[selIdx].y - 26}" r="22" fill="url(#honigHalo)"/>
+          <circle cx="${pts[selIdx].x}" cy="${pts[selIdx].y - 26}" r="16.5" fill="#fbf8f1" stroke="#d9a145" stroke-width="2.5"/>
           <image href="img/char_honig.webp" x="${pts[selIdx].x - 15}" y="${pts[selIdx].y - 41}" width="30" height="30" clip-path="url(#honigClip)"/>
         </g>
       </svg>
@@ -2073,9 +2490,9 @@ function renderJourneyView() {
           <div class="stop-kicker">${esc(sel.region)} · ${esc(sel.cefr)} · con ${esc(sel.companion.name)} ${sel.companion.sparkle || ''}</div>
           <div class="stop-title">${esc(sel.title)}</div>
           <div class="stop-desc">${esc(sel.summary)}</div>
-          <div class="progress-bar" style="margin-bottom:8px"><div class="progress-fill" style="width:${sel.progressPct}%"></div></div>
+          <div class="progress-bar" style="margin-bottom:10px"><div class="progress-fill" style="width:${sel.progressPct}%"></div></div>
           <div class="actions">
-            <button class="primary" onclick="enterMapChapter(${selIdx})">Entrar en la historia → (${sel.solid}/${sel.total})</button>
+            <button class="primary" onclick="enterMapChapter(${selIdx})">Abrir capítulo → (${sel.solid}/${sel.total})</button>
             <button class="pill" onclick="setAmbientMode('${esc(sel.ambient)}')">${ambObj.icon} ${esc(ambObj.label)}</button>
           </div>
         </div>
@@ -2149,6 +2566,8 @@ function loadPrefs() {
     dailyLimit: DAILY_NEW_LIMIT,
     showImages: true,
     soundFx: true,
+    ambientMusic: true,
+    autoAdvance: false,
     autoAudio: false,
     translateMode: true,
     hardMode: false,
@@ -2166,21 +2585,25 @@ window.savePrefs = () => {
     dailyLimit: Number(document.getElementById('cfg-daily-limit').value) || DAILY_NEW_LIMIT,
     showImages: document.getElementById('cfg-show-images').checked,
     soundFx: document.getElementById('cfg-sound-fx').checked,
+    ambientMusic: document.getElementById('cfg-ambient-music') ? document.getElementById('cfg-ambient-music').checked : true,
+    autoAdvance: document.getElementById('cfg-auto-advance') ? document.getElementById('cfg-auto-advance').checked : false,
     autoAudio: document.getElementById('cfg-auto-audio').checked,
     translateMode: document.getElementById('cfg-translate-mode').checked,
     hardMode: document.getElementById('cfg-hard-mode').checked,
   };
   localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  ambient.setMusic(prefs.ambientMusic);
   applyVisualPrefs();
+  renderAmbientControls();
   updateTopChrome();
-  if (current && !showingDone && !answered) renderCard(current);
+  if (current && !showingDone && !answered && !storyStageMode) renderCard(current);
 };
 
 window.toggleVisualChallenge = () => {
   prefs.hardMode = !prefs.hardMode;
   localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   applyVisualPrefs();
-  if (current && !showingDone && !answered) renderCard(current);
+  if (current && !showingDone && !answered && !storyStageMode) renderCard(current);
   showToast(prefs.hardMode ? 'Reto «Solo imagen» activo 🖼' : 'Pista inicial activada');
 };
 
@@ -2188,6 +2611,10 @@ function applyVisualPrefs() {
   document.getElementById('cfg-daily-limit').value = String(prefs.dailyLimit);
   document.getElementById('cfg-show-images').checked = Boolean(prefs.showImages);
   document.getElementById('cfg-sound-fx').checked = Boolean(prefs.soundFx);
+  const amEl = document.getElementById('cfg-ambient-music');
+  if (amEl) amEl.checked = Boolean(prefs.ambientMusic);
+  const aaEl = document.getElementById('cfg-auto-advance');
+  if (aaEl) aaEl.checked = Boolean(prefs.autoAdvance);
   document.getElementById('cfg-auto-audio').checked = Boolean(prefs.autoAudio);
   document.getElementById('cfg-translate-mode').checked = Boolean(prefs.translateMode);
   document.getElementById('cfg-hard-mode').checked = Boolean(prefs.hardMode);
@@ -2198,29 +2625,29 @@ function applyVisualPrefs() {
   }
 }
 
-// Soft warm celesta/kalimba chimes powered by ambient.js
+// Soft warm celesta/harp chimes powered by ambient.js
 function playSound(kind, combo = 1) {
   ambient.playChime(kind, combo, Boolean(prefs.soundFx));
 }
 
-// Lightweight Canvas Confetti burst (zero dependencies!)
-function burstConfetti(count = 42) {
+// Soft floating golden fireflies/petals shimmer for chapter completions & gentle milestones
+function burstSoftSparkles(count = 32) {
   const canvas = document.getElementById('confetti-canvas');
   if (!canvas || typeof canvas.getContext !== 'function' || typeof requestAnimationFrame !== 'function') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ctx = canvas.getContext('2d');
   const w = (canvas.width = window.innerWidth || 400);
   const h = (canvas.height = window.innerHeight || 700);
-  const colors = ['#7aa2f7', '#9ece6a', '#e0af68', '#ff9e64', '#f7768e', '#bb9af7'];
+  const colors = ['rgba(246, 209, 118, 0.92)', 'rgba(232, 162, 110, 0.85)', 'rgba(155, 196, 145, 0.85)', 'rgba(197, 163, 207, 0.82)'];
   const pieces = Array.from({ length: count }, () => ({
-    x: w * (0.25 + Math.random() * 0.5),
-    y: h * 0.36,
-    vx: (Math.random() - 0.5) * 9,
-    vy: -5 - Math.random() * 7,
-    size: 5 + Math.random() * 5,
-    rot: Math.random() * Math.PI * 2,
-    vr: (Math.random() - 0.5) * 0.25,
+    x: w * (0.18 + Math.random() * 0.64),
+    y: h * (0.36 + Math.random() * 0.25),
+    vx: (Math.random() - 0.5) * 1.9,
+    vy: -1.1 - Math.random() * 1.8,
+    r: 3 + Math.random() * 4.5,
+    phase: Math.random() * Math.PI * 2,
     color: colors[Math.floor(Math.random() * colors.length)],
-    alpha: 1,
+    alpha: 0.95,
   }));
   let frame = 0;
   function tick() {
@@ -2228,24 +2655,32 @@ function burstConfetti(count = 42) {
     ctx.clearRect(0, 0, w, h);
     let alive = false;
     for (const p of pieces) {
-      p.x += p.vx;
+      p.phase += 0.06;
+      p.x += p.vx + Math.sin(p.phase) * 0.65;
       p.y += p.vy;
-      p.vy += 0.28;
-      p.rot += p.vr;
-      p.alpha = Math.max(0, 1 - frame / 62);
-      if (p.alpha > 0.02 && p.y < h + 20) alive = true;
+      p.vy *= 0.992;
+      p.alpha = Math.max(0, 1 - frame / 92);
+      if (p.alpha > 0.02) alive = true;
       ctx.save();
       ctx.globalAlpha = p.alpha;
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
+      g.addColorStop(0, p.color);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
-    if (alive && frame < 65) requestAnimationFrame(tick);
+    if (alive && frame < 95) requestAnimationFrame(tick);
     else ctx.clearRect(0, 0, w, h);
   }
   requestAnimationFrame(tick);
+}
+
+// Gentle warm burst alias for milestones
+function burstConfetti(count = 36) {
+  burstSoftSparkles(count);
 }
 
 function showXpPop(xp) {
@@ -2319,9 +2754,10 @@ function applyTheme() {
   if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
   else root.removeAttribute('data-theme');
   const light = isLightActive();
-  document.getElementById('btn-theme-toggle').textContent = light ? 'Light' : 'Dark';
+  const btn = document.getElementById('btn-theme-toggle');
+  if (btn) btn.textContent = light ? '☀' : '🌙';
   const metaTheme = document.getElementById('meta-theme-color');
-  if (metaTheme) metaTheme.setAttribute('content', light ? '#eae5d7' : '#1a1b26');
+  if (metaTheme) metaTheme.setAttribute('content', light ? '#efe9dc' : '#17161e');
 }
 window.toggleTheme = () => {
   localStorage.setItem('theme', isLightActive() ? 'dark' : 'light');
@@ -2434,15 +2870,15 @@ function updateTopChrome() {
   const st = currentStreak(state.fun, now);
   const txp = todayXpValue(state.fun, now);
 
-  document.getElementById('btn-streak-pill').textContent = `🔥 ${st} · ${txp} XP`;
-  document.getElementById('btn-level-pill').textContent = activeLevelLabel();
+  const lvlPill = document.getElementById('btn-level-pill');
+  if (lvlPill) lvlPill.textContent = activeLevelLabel();
   document.getElementById('badge-quota').textContent = `${nt}/${cap}`;
   const chapsDone = computeStoryProgress(allCards, state, isCardSolid).filter(c => c.done).length;
   const bj = document.getElementById('badge-journey');
   if (bj) bj.textContent = `${chapsDone}/${STORY_CHAPTERS.length}`;
   document.getElementById('badge-topics').textContent = String(topicsMeta.length || 12);
   document.getElementById('badge-level').textContent = activeCefr === 'ALL' ? '∞' : activeCefr;
-  document.getElementById('footer-today').textContent = `Hoy: ${nt}/${cap} nuevas · ${rt} repasos · ${txp} XP`;
+  document.getElementById('footer-today').textContent = `Hoy: ${nt}/${cap} nuevas · 🔥 ${st} · ${txp} XP`;
   document.getElementById('footer-level').textContent = `Nivel ${activeLevelLabel()}`;
 
   const ribbonPct = Math.min(100, Math.round(((nt + Math.min(rt, 10) * 0.2) / Math.max(1, cap)) * 100));
@@ -2451,31 +2887,34 @@ function updateTopChrome() {
   const comboEl = document.getElementById('combo-badge');
   const combo = state.fun?.combo || 0;
   if (comboEl) {
-    if (combo >= 2) {
-      comboEl.textContent = combo >= 10 ? `🔥 ×${combo} ¡Imparable!` : combo >= 5 ? `⚡ ×${combo} ¡En racha!` : `⚡ ×${combo}`;
+    if (combo >= 3) {
+      comboEl.textContent = combo >= 10 ? `✨ ×${combo} ¡Fluidez total!` : combo >= 5 ? `✨ ×${combo} ¡En calma!` : `✨ ×${combo}`;
       comboEl.classList.add('show');
     } else {
       comboEl.classList.remove('show');
     }
   }
 
-  const showOnboard = !state.level.calibrated && state.level.samples === 0 && Object.keys(state.cards || {}).length === 0 && !placement;
+  const showOnboard = !state.level.calibrated && state.level.samples === 0 && Object.keys(state.cards || {}).length === 0 && !placement && !storyStageMode;
   document.getElementById('onboard-card').style.display = showOnboard ? 'block' : 'none';
 
   renderActiveFilters();
+  renderStoryTrailBar();
   updateModalStats();
 }
 
 function renderActiveFilters() {
   const bar = document.getElementById('active-filters');
   const chips = [];
-  if (topicFilter === 'STORY') {
+  if (activeStoryChapter && !storyStageMode) {
+    // Trail bar inside card handles chapter indicator cleanly; keep chip only in free STORY or topic modes
+  } else if (topicFilter === 'STORY') {
     chips.push(`<span class="chip" onclick="clearTopicFilter()">Historia · Honig &amp; amigos <span class="chip-clear">×</span></span>`);
   } else if (topicFilter !== 'ALL') {
     const t = topicsById.get(topicFilter);
     chips.push(`<span class="chip" onclick="clearTopicFilter()">Tema: ${esc(t?.title || topicFilter)} <span class="chip-clear">×</span></span>`);
   }
-  if (subtopicFilter !== 'ALL') {
+  if (subtopicFilter !== 'ALL' && !activeStoryChapter) {
     chips.push(`<span class="chip" onclick="clearSubtopicFilter()">Subtema: ${esc(subtopicFilter.replace(/^[^·]+·\s*/, ''))} <span class="chip-clear">×</span></span>`);
   }
   if (state.level.mode !== 'auto') {
@@ -2483,10 +2922,11 @@ function renderActiveFilters() {
     chips.push(`<span class="chip" onclick="setLevelMode('auto')">${esc(lbl)} <span class="chip-clear">×</span></span>`);
   }
   bar.innerHTML = chips.join('');
-  bar.classList.toggle('show', chips.length > 0 && !placement);
+  bar.classList.toggle('show', chips.length > 0 && !placement && !storyStageMode);
 }
 
 function clearTopicFilter() {
+  exitChapterSession();
   topicFilter = 'ALL';
   subtopicFilter = 'ALL';
   updateTopChrome();
@@ -2495,6 +2935,7 @@ function clearTopicFilter() {
 window.clearTopicFilter = clearTopicFilter;
 
 function clearSubtopicFilter() {
+  exitChapterSession();
   subtopicFilter = 'ALL';
   updateTopChrome();
   renderCard(pickNext());
@@ -2512,13 +2953,14 @@ function switchTab(tab) {
   if (tab === 'journey') renderJourneyView();
   if (tab === 'topics') renderTopics();
   if (tab === 'level') renderLevelView();
-  if (tab === 'practice' && !placement && !current && !showingDone && allCards.length) {
+  if (tab === 'practice' && !placement && !storyStageMode && !current && !showingDone && allCards.length) {
     renderCard(pickNext());
   }
 }
 window.switchTab = switchTab;
 
 window.pickInitialLevel = (cefr) => {
+  exitChapterSession();
   state.level = setStartingLevel(state.level, cefr, true);
   saveState();
   updateTopChrome();
@@ -2536,10 +2978,12 @@ window.dismissOnboard = () => {
 window.startPlacement = () => {
   clearAutoNext();
   flushPending();
+  exitChapterSession();
   placement = createPlacementSession();
   placementAnswered = false;
   switchTab('practice');
   document.getElementById('onboard-card').style.display = 'none';
+  document.getElementById('story-stage-card').style.display = 'none';
   document.getElementById('study-card').style.display = 'none';
   document.getElementById('placement-card').style.display = 'block';
   renderActiveFilters();
@@ -2691,18 +3135,19 @@ function flushPending() {
 function renderCard(card) {
   clearAutoNext();
   flushPending();
+  hideStoryStage();
   tmode = null;
   hintStep = 0;
   document.getElementById('btn-override').style.display = 'none';
   showingDone = Boolean(card?.done);
 
   const studyCard = document.getElementById('study-card');
-  studyCard.classList.remove('anim-in', 'shake');
+  studyCard.classList.remove('anim-in');
   void studyCard.offsetWidth;
   studyCard.classList.add('anim-in');
 
   const nextBtn = document.getElementById('btn-next');
-  nextBtn.textContent = 'Siguiente';
+  nextBtn.textContent = 'Siguiente →';
 
   if (showingDone) {
     current = null;
@@ -2845,7 +3290,20 @@ function renderCard(card) {
 window.loadNext = () => {
   clearAutoNext();
   flushPending();
-  if (showingDone) grantBonusNew();
+  if (showingDone) {
+    grantBonusNew();
+    renderCard(pickNext());
+    return;
+  }
+  if (activeStoryChapter && chapterQueue.length) {
+    chapterStepIdx += 1;
+    if (chapterStepIdx < chapterQueue.length) {
+      renderCard(chapterQueue[chapterStepIdx]);
+    } else {
+      showChapterEpilogue(activeStoryChapter);
+    }
+    return;
+  }
   renderCard(pickNext());
 };
 
@@ -2872,7 +3330,7 @@ window.showTrans = () => {
   const sp = document.createElement('span');
   sp.textContent = current.translation || current.hint;
   el.appendChild(sp);
-  setCompanion(COMPANIONS.bombonig, `¡Psst! Aquí tienes una pista dulce: empieza por «${(current.target || '').slice(0, 1)}…»`, 'squish', 'Pista dulce');
+  setCompanion(COMPANIONS.corazonig, 'Aquí tienes el sentido en español — léelo con calma y siente cómo suena en alemán ❤️', 'squish', 'Traducción amable');
   document.getElementById('cloze-input')?.focus();
 };
 
@@ -2937,6 +3395,16 @@ function recordOutcome(out, card = current) {
   return { updated, funRes };
 }
 
+function humanReviewHint(updated) {
+  if (!updated || !Number.isFinite(updated.stability)) return 'Guardado con calma en tu memoria';
+  if (updated.stability >= 2) {
+    const d = Math.round(updated.stability);
+    return `Próximo repaso suave en ${d} días · guardado`;
+  }
+  if (updated.stability >= 0.85) return 'Próximo repaso suave mañana · guardado';
+  return 'La volveremos a ver pronto para fijarla bien';
+}
+
 function showOutcome(out, updated, fbText, funRes = null) {
   answered = true;
   const inp = document.getElementById('cloze-input');
@@ -2957,9 +3425,7 @@ function showOutcome(out, updated, fbText, funRes = null) {
     fbTextEl.appendChild(sp);
   }
   document.getElementById('fb-trans').textContent = current.translation ? `ES: ${current.translation}` : '';
-  const rPct = Math.round((retrievability(updated) ?? 1) * 100);
-  const days = updated.stability >= 1 ? `${updated.stability.toFixed(1)}d` : `${Math.round(updated.stability * 24)}h`;
-  document.getElementById('fb-meta').textContent = `FSRS-6: ${out.ratingName} · estabilidad ${days} · R=${rPct}%`;
+  document.getElementById('fb-meta').textContent = humanReviewHint(updated);
   document.getElementById('btn-override').style.display = 'none';
 
   if (out.ok) {
@@ -2982,17 +3448,18 @@ function showOutcome(out, updated, fbText, funRes = null) {
     speakGerman(current.sentence.replace('____', current.target));
   }
 
+  const nextBtn = document.getElementById('btn-next');
+  const isLastChapterScene = activeStoryChapter && chapterQueue.length > 0 && chapterStepIdx >= chapterQueue.length - 1;
+  nextBtn.textContent = isLastChapterScene ? 'Terminar capítulo ✨' : 'Siguiente →';
+
   const exactOk = out.ok && out.errType === 'none';
-  if (out.ok) {
-    document.getElementById('btn-submit').style.display = 'none';
-    document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('btn-submit').style.display = 'none';
+  nextBtn.style.display = 'inline-block';
+  if (out.ok && prefs.autoAdvance && !isLastChapterScene) {
     autoNextTimer = setTimeout(() => {
       autoNextTimer = null;
       window.loadNext();
-    }, exactOk ? 720 : 1150);
-  } else {
-    document.getElementById('btn-submit').style.display = 'none';
-    document.getElementById('btn-next').style.display = 'inline-block';
+    }, exactOk ? 2200 : 2800);
   }
   updateTopChrome();
 }
@@ -3023,13 +3490,12 @@ window.submitAnswer = () => {
       pendingWrong = { ok: false, rating: Rating.Again, ratingName: 'Again', errType: current.topic };
       answered = true;
       playSound('wrong');
-      document.getElementById('study-card').classList.add('shake');
       inp.disabled = true;
       inp.classList.add('err');
       document.getElementById('feedback').className = 'feedback err';
-      document.getElementById('fb-text').textContent = `✗ ${tmode.de}`;
+      document.getElementById('fb-text').textContent = `Casi · La forma natural es: ${tmode.de}`;
       document.getElementById('fb-trans').textContent = `Similitud ${Math.round(g.ratio * 100)}% · ¿tu variante también era válida?`;
-      document.getElementById('fb-meta').textContent = 'Pulsa «Siguiente» o «También era correcto ✓».';
+      document.getElementById('fb-meta').textContent = 'Sin prisa: pulsa «Siguiente →» o «También era correcto ✓».';
       document.getElementById('btn-submit').style.display = 'none';
       document.getElementById('btn-next').style.display = 'inline-block';
       document.getElementById('btn-override').style.display = 'inline-block';
@@ -3057,11 +3523,10 @@ window.submitAnswer = () => {
     pendingWrong = { ok: false, rating: Rating.Again, ratingName: 'Again', errType: current.topic };
     answered = true;
     playSound('wrong');
-    document.getElementById('study-card').classList.add('shake');
     inp.disabled = true;
     inp.classList.add('err');
     document.getElementById('feedback').className = 'feedback err';
-    document.getElementById('fb-text').textContent = `✗ ${current.target}`;
+    document.getElementById('fb-text').textContent = `Casi · Aquí va: ${current.target}`;
     document.getElementById('fb-trans').textContent = current.translation ? `ES: ${current.translation}` : '';
     document.getElementById('fb-meta').textContent = '¿Era un sinónimo válido? Puedes marcar «También era correcto ✓».';
     document.getElementById('btn-submit').style.display = 'none';
@@ -3095,6 +3560,7 @@ window.setTopicCefrChip = (cefr) => {
 };
 
 function selectTopic(tid, subcat = 'ALL') {
+  exitChapterSession();
   topicFilter = tid;
   subtopicFilter = subcat;
   if (topicCefrChip !== 'ALL') {
@@ -3217,6 +3683,7 @@ function setLevelMode(mode) {
 window.setLevelMode = setLevelMode;
 
 function practiceLevel(cefr) {
+  exitChapterSession();
   state.level = setStartingLevel(state.level, cefr, false);
   topicFilter = 'ALL';
   subtopicFilter = 'ALL';
@@ -3360,7 +3827,7 @@ window.updateApp = async () => {
     await fetchDeck(true);
     updateTopChrome();
     if (activeTab === 'topics') renderTopics();
-    if (stEl) stEl.textContent = `Al día (v${APP_VERSION}): ${allCards.length} tarjetas y 84 ilustraciones listas.`;
+    if (stEl) stEl.textContent = `Al día (v${APP_VERSION}): ${allCards.length} tarjetas y 99 ilustraciones listas.`;
   } catch {
     if (stEl) stEl.textContent = 'Sin conexión (se mantiene tu copia offline local).';
   }
@@ -3440,6 +3907,15 @@ document.addEventListener('keydown', (e) => {
     else window.submitPlacement();
     return;
   }
+  if (storyStageMode === 'intro') {
+    window.launchChapterScenes(stageChapterIdx);
+    return;
+  }
+  if (storyStageMode === 'epilogue') {
+    if (stageChapterIdx + 1 < STORY_CHAPTERS.length) window.openChapterIntro(stageChapterIdx + 1);
+    else window.switchTab('journey');
+    return;
+  }
   if (showingDone) return;
   if (answered) window.loadNext();
   else window.submitAnswer();
@@ -3476,6 +3952,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // Boot
+ambient.setMusic(prefs.ambientMusic);
 applyTheme();
 applyVisualPrefs();
 renderAmbientControls();
