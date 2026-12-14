@@ -57,6 +57,7 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
   }
   elements.get('cfg-daily-limit').value = '30';
   elements.get('cfg-show-images').checked = true;
+  elements.get('cfg-sound-fx').checked = true;
   elements.get('cfg-translate-mode').checked = true;
   elements.get('topic-sort').value = 'recommended';
 
@@ -123,13 +124,23 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     assert.ok(elements.get('active-filters').innerHTML.includes('Comida y bebida'));
     assert.equal(elements.get('hero-topic-title').textContent, 'Comida y bebida');
 
-    // 5. Submit a wrong answer -> shows override button, then click override -> converts to correct
+    // 5. Submit a wrong answer -> shows override button, then click override -> converts to correct + awards XP & streak
     elements.get('cloze-input').value = 'totallywronganswerxyz';
     window.submitAnswer();
     assert.equal(elements.get('btn-override').style.display, 'inline-block');
     window.overrideCorrect();
     assert.equal(elements.get('btn-override').style.display, 'none');
     assert.ok(elements.get('fb-text').textContent.startsWith('✓'));
+    assert.ok(elements.get('btn-streak-pill').textContent.includes('🔥 1'));
+    assert.ok(!elements.get('btn-streak-pill').textContent.includes('0 XP'));
+
+    // 5b. Lightbox & Solo imagen toggle work cleanly
+    window.openLightbox();
+    assert.equal(elements.get('lightbox').classList.contains('open'), true);
+    window.closeLightbox();
+    window.toggleVisualChallenge();
+    assert.equal(elements.get('btn-visual-mode').textContent, 'Solo imagen ✓');
+    window.toggleVisualChallenge();
 
     // 6. Test progressive hint & German special character insertion
     window.loadNext();
@@ -151,10 +162,11 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     assert.equal(elements.get('study-card').style.display, 'block');
     assert.ok(elements.get('btn-level-pill').textContent.includes('A1'));
 
-    // 8. Level view renders all 5 CEFR rows cleanly
+    // 8. Level view renders all 5 CEFR rows and badges gallery cleanly
     window.switchTab('level');
     assert.ok(elements.get('lvl-breakdown').innerHTML.includes('A1'));
     assert.ok(elements.get('lvl-breakdown').innerHTML.includes('C1'));
+    assert.ok(elements.get('badges-grid').innerHTML.includes('Primera chispa'));
 
     // 9. Settings modal & updateApp work cleanly
     window.openSettingsModal();

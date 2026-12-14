@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deutsch-cloze-v4';
+const CACHE_NAME = 'deutsch-cloze-v5';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const APP_ASSETS = [
   './adapt.js',
   './level.js',
   './translate.js',
+  './fun.js',
   './topics.json',
   './manifest.webmanifest',
   './icon.svg',

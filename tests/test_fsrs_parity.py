@@ -105,11 +105,21 @@ def verify_assets() -> None:
         assert img.exists() and img.stat().st_size > 5000, f"Missing/empty image {img}"
         assert f"./{t['image']}" in sw_text, f"Image {t['image']} missing from sw.js cache list"
 
+    seen_imgs: set[str] = set()
     for c in cards:
         assert c.get("topic") in topic_ids, f"Card {c['id']} missing valid topic"
         assert c.get("sentence", "").count("____") == 1, f"Card {c['id']} invalid blank"
+        img_rel = c.get("img")
+        assert img_rel, f"Card {c['id']} missing img field"
+        if img_rel not in seen_imgs:
+            img_path = docs / img_rel
+            assert img_path.exists() and img_path.stat().st_size > 5000, f"Missing/empty card image {img_path}"
+            seen_imgs.add(img_rel)
 
-    print(f"PASS Assets & Deck: {len(cards)} cards, {len(topics)} topics, all 12 WebP images verified & cached in sw.js")
+    print(
+        f"PASS Assets & Deck: {len(cards)} cards, {len(topics)} topics, "
+        f"{len(seen_imgs)} distinct card/topic WebP illustrations verified"
+    )
 
 
 if __name__ == "__main__":

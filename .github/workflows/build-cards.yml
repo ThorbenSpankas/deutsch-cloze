@@ -7,6 +7,7 @@ on:
       - 'custom_cards.json'
       - 'export_static.py'
       - 'tools/classify_topics.py'
+      - 'tools/assign_card_images.py'
 
 permissions:
   contents: write
@@ -21,6 +22,7 @@ jobs:
           python3 - <<'EOF'
           import json
           from pathlib import Path
+          from tools.assign_card_images import assign_card_image
           from tools.classify_topics import TOPICS, classify_card
 
           cards_path = Path("docs/cards.json")
@@ -33,6 +35,10 @@ jobs:
               new_topic = classify_card(c)
               if c.get("topic") != new_topic:
                   c["topic"] = new_topic
+                  changed = True
+              new_img = assign_card_image(c)
+              if c.get("img") != new_img:
+                  c["img"] = new_img
                   changed = True
           added = 0
           for idx, item in enumerate(json.loads(custom_path.read_text(encoding="utf-8"))):
@@ -50,6 +56,7 @@ jobs:
                   "translation": item.get("translation", item.get("hint", "")).strip(),
               }
               card["topic"] = item.get("topic") or classify_card(card)
+              card["img"] = item.get("img") or assign_card_image(card)
               cards.append(card)
               added += 1
               changed = True

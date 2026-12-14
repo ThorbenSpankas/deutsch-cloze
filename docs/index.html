@@ -20,28 +20,30 @@
     --bg2: #24283b;
     --bg3: #292e42;
     --fg: #c0caf5;
-    --sentence-fg: #e2e8ff;
+    --sentence-fg: #e6ecff;
     --muted: #8b95bf;
     --blue: #7aa2f7;
     --btn-primary-fg: #13141c;
     --green: #9ece6a;
     --yellow: #e0af68;
+    --orange: #ff9e64;
     --red: #f7768e;
     --purple: #bb9af7;
     --cyan: #7dcfff;
     --border: #3b4261;
-    --shadow: 0 12px 32px rgba(0,0,0,0.32);
-    --ok-bg: rgba(158,206,106,0.13);
-    --mid-bg: rgba(224,175,104,0.14);
+    --shadow: 0 14px 36px rgba(0,0,0,0.34);
+    --ok-bg: rgba(158,206,106,0.14);
+    --mid-bg: rgba(224,175,104,0.15);
     --err-bg: rgba(247,118,142,0.15);
+    --warm-bg: rgba(255,158,100,0.15);
     --focus-ring: rgba(187,154,247,0.28);
     --btn-hover-filter: brightness(1.12);
-    --scrim: linear-gradient(180deg, rgba(16,18,28,0.10) 0%, rgba(16,18,28,0.78) 100%);
+    --scrim: linear-gradient(180deg, rgba(16,18,28,0.12) 0%, rgba(16,18,28,0.06) 45%, rgba(16,18,28,0.80) 100%);
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
       --bg: #eae5d7;
-      --bg2: #f4f0e4;
+      --bg2: #f6f2e7;
       --bg3: #e3decb;
       --fg: #1a1917;
       --sentence-fg: #11100e;
@@ -49,23 +51,25 @@
       --blue: #0f3a73;
       --btn-primary-fg: #f4f0e4;
       --green: #265208;
-      --yellow: #6e4b00;
+      --yellow: #8a5a00;
+      --orange: #b84a14;
       --red: #8c1810;
       --purple: #7d1a52;
       --cyan: #08524c;
       --border: #cbc5b4;
-      --shadow: 0 6px 20px rgba(26,25,23,0.08);
+      --shadow: 0 8px 24px rgba(26,25,23,0.09);
       --ok-bg: rgba(38,82,8,0.10);
-      --mid-bg: rgba(110,75,0,0.10);
+      --mid-bg: rgba(138,90,0,0.11);
       --err-bg: rgba(140,24,16,0.09);
+      --warm-bg: rgba(184,74,20,0.11);
       --focus-ring: rgba(15,58,115,0.18);
       --btn-hover-filter: brightness(0.95);
-      --scrim: linear-gradient(180deg, rgba(20,18,14,0.06) 0%, rgba(20,18,14,0.74) 100%);
+      --scrim: linear-gradient(180deg, rgba(20,18,14,0.08) 0%, rgba(20,18,14,0.04) 45%, rgba(20,18,14,0.75) 100%);
     }
   }
   :root[data-theme="light"] {
     --bg: #eae5d7;
-    --bg2: #f4f0e4;
+    --bg2: #f6f2e7;
     --bg3: #e3decb;
     --fg: #1a1917;
     --sentence-fg: #11100e;
@@ -73,18 +77,41 @@
     --blue: #0f3a73;
     --btn-primary-fg: #f4f0e4;
     --green: #265208;
-    --yellow: #6e4b00;
+    --yellow: #8a5a00;
+    --orange: #b84a14;
     --red: #8c1810;
     --purple: #7d1a52;
     --cyan: #08524c;
     --border: #cbc5b4;
-    --shadow: 0 6px 20px rgba(26,25,23,0.08);
+    --shadow: 0 8px 24px rgba(26,25,23,0.09);
     --ok-bg: rgba(38,82,8,0.10);
-    --mid-bg: rgba(110,75,0,0.10);
+    --mid-bg: rgba(138,90,0,0.11);
     --err-bg: rgba(140,24,16,0.09);
+    --warm-bg: rgba(184,74,20,0.11);
     --focus-ring: rgba(15,58,115,0.18);
     --btn-hover-filter: brightness(0.95);
-    --scrim: linear-gradient(180deg, rgba(20,18,14,0.06) 0%, rgba(20,18,14,0.74) 100%);
+    --scrim: linear-gradient(180deg, rgba(20,18,14,0.08) 0%, rgba(20,18,14,0.04) 45%, rgba(20,18,14,0.75) 100%);
+  }
+
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(8px) scale(0.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.84); opacity: 0; }
+    65% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes gentleShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    45% { transform: translateX(5px); }
+    70% { transform: translateX(-3px); }
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+    20% { opacity: 1; transform: translate(-50%, -6px) scale(1.05); }
+    100% { opacity: 0; transform: translate(-50%, -44px) scale(0.96); }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -93,11 +120,21 @@
     color: var(--fg);
     font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
     min-height: 100dvh;
-    padding: calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
     line-height: 1.5;
     -webkit-tap-highlight-color: transparent;
   }
-  .shell { max-width: 720px; width: 100%; margin: 0 auto; }
+  .shell { max-width: 720px; width: 100%; margin: 0 auto; position: relative; }
+
+  /* Confetti Canvas Overlay */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 300;
+  }
 
   header {
     display: flex;
@@ -108,39 +145,42 @@
     gap: 8px;
   }
   .brand {
-    font-size: 1.05rem;
-    font-weight: 800;
+    font-size: 1.06rem;
+    font-weight: 850;
     color: var(--sentence-fg);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
   }
   .brand-dot {
-    width: 9px;
-    height: 9px;
+    width: 11px;
+    height: 11px;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--yellow), var(--red));
+    background: linear-gradient(135deg, var(--yellow), var(--orange), var(--red));
+    box-shadow: 0 0 8px rgba(255,158,100,0.45);
     display: inline-block;
   }
   .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
   .pill {
     font-family: inherit;
-    font-size: 0.78rem;
-    font-weight: 650;
+    font-size: 0.77rem;
+    font-weight: 700;
     padding: 5px 10px;
     border-radius: 999px;
     background: transparent;
     border: 1px solid var(--border);
     color: var(--muted);
     cursor: pointer;
-    transition: 0.12s;
+    transition: transform 0.1s, filter 0.12s;
     white-space: nowrap;
   }
   .pill:hover { filter: var(--btn-hover-filter); }
+  .pill:active { transform: scale(0.95); }
   .pill.accent { color: var(--blue); border-color: var(--blue); }
   .pill.ok { color: var(--green); border-color: var(--green); }
+  .pill.warm { color: var(--orange); border-color: var(--orange); background: var(--warm-bg); }
   .pill.warn { color: var(--red); border-color: var(--red); }
 
   /* Segmented Navigation Tabs */
@@ -150,17 +190,18 @@
     gap: 6px;
     background: var(--bg2);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 14px;
     padding: 4px;
     margin-bottom: 14px;
+    box-shadow: var(--shadow);
   }
   .nav-tab {
     font-family: inherit;
     font-size: 0.85rem;
-    font-weight: 650;
+    font-weight: 700;
     padding: 8px 10px;
     border: none;
-    border-radius: 9px;
+    border-radius: 10px;
     background: transparent;
     color: var(--muted);
     cursor: pointer;
@@ -176,7 +217,7 @@
   }
   .tab-badge {
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 750;
     padding: 1px 6px;
     border-radius: 999px;
     background: rgba(128,128,128,0.18);
@@ -203,8 +244,8 @@
     align-items: center;
     gap: 6px;
     font-size: 0.78rem;
-    font-weight: 650;
-    padding: 4px 10px;
+    font-weight: 700;
+    padding: 4px 11px;
     border-radius: 999px;
     background: var(--bg2);
     border: 1px solid var(--blue);
@@ -216,52 +257,73 @@
   /* Onboarding Banner */
   .onboard-card {
     background: var(--bg2);
-    border: 1px solid var(--blue);
-    border-radius: 16px;
+    border: 2px solid var(--blue);
+    border-radius: 18px;
     padding: 18px 20px;
     margin-bottom: 14px;
     box-shadow: var(--shadow);
+    animation: cardEnter 0.25s ease;
   }
-  .onboard-card h2 { font-size: 1.04rem; color: var(--sentence-fg); margin-bottom: 4px; }
+  .onboard-card h2 { font-size: 1.06rem; color: var(--sentence-fg); margin-bottom: 4px; }
   .onboard-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
   .level-quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .lvl-btn {
-    padding: 7px 13px;
-    font-size: 0.86rem;
-    font-weight: 700;
-    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    font-weight: 750;
+    border-radius: 11px;
     border: 1px solid var(--border);
     background: var(--bg3);
     color: var(--fg);
     cursor: pointer;
   }
-  .lvl-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .lvl-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
 
   /* Main Study Card */
   .card {
     background: var(--bg2);
     border: 1px solid var(--border);
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
     box-shadow: var(--shadow);
-  }
-  .card-hero {
     position: relative;
-    height: 138px;
+  }
+  .card.anim-in { animation: cardEnter 0.22s ease; }
+  .card.shake { animation: gentleShake 0.32s ease; }
+
+  /* Daily Goal Ribbon along top of card */
+  .daily-ribbon {
+    height: 4px;
     width: 100%;
     background: var(--bg3);
     overflow: hidden;
   }
+  .daily-ribbon-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--green), var(--yellow));
+    transition: width 0.35s ease;
+  }
+
+  .card-hero {
+    position: relative;
+    height: 188px;
+    width: 100%;
+    background: var(--bg3);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
   @media (max-width: 520px) {
-    .card-hero { height: 112px; }
+    .card-hero { height: 158px; }
   }
   .card-hero img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: opacity 0.2s ease;
+    transition: transform 0.35s ease, opacity 0.22s ease;
   }
+  .card-hero:hover img { transform: scale(1.025); }
   .card-hero::after {
     content: '';
     position: absolute;
@@ -269,6 +331,34 @@
     background: var(--scrim);
     pointer-events: none;
   }
+
+  .hero-top {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+  .combo-badge {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    background: rgba(18, 20, 30, 0.80);
+    backdrop-filter: blur(8px);
+    color: #ffd166;
+    border: 1px solid rgba(255, 209, 102, 0.45);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+  }
+  .combo-badge.show { display: inline-flex; animation: popIn 0.25s ease; }
+
   .hero-overlay {
     position: absolute;
     left: 14px;
@@ -282,43 +372,44 @@
   }
   .hero-topic {
     color: #fff;
-    font-size: 0.84rem;
-    font-weight: 700;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.55);
-    line-height: 1.25;
+    font-size: 0.88rem;
+    font-weight: 750;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.65);
+    line-height: 1.22;
   }
   .hero-sub {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.73rem;
     font-weight: 500;
-    color: rgba(255,255,255,0.85);
+    color: rgba(255,255,255,0.88);
   }
   .hero-right { display: flex; gap: 6px; align-items: center; }
   .hero-badge {
-    background: rgba(16,18,28,0.72);
-    backdrop-filter: blur(6px);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.22);
-    font-size: 0.74rem;
-    font-weight: 750;
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-  .audio-btn {
-    background: rgba(16,18,28,0.72);
+    background: rgba(16,18,28,0.74);
     backdrop-filter: blur(6px);
     color: #fff;
     border: 1px solid rgba(255,255,255,0.24);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 10px;
     border-radius: 999px;
-    width: 32px;
-    height: 32px;
+  }
+  .audio-btn {
+    background: rgba(16,18,28,0.74);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.26);
+    border-radius: 999px;
+    width: 34px;
+    height: 34px;
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     cursor: pointer;
   }
+  .audio-btn:active { transform: scale(0.92); }
   .audio-btn-inline {
     background: var(--bg3);
     color: var(--fg);
@@ -329,8 +420,27 @@
     cursor: pointer;
   }
 
-  .card-body { padding: 20px 22px 18px; }
-  @media (max-width: 520px) { .card-body { padding: 16px 16px 16px; } }
+  .xp-float {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    transform: translate(-50%, 0);
+    z-index: 20;
+    pointer-events: none;
+    font-size: 0.98rem;
+    font-weight: 850;
+    color: var(--green);
+    background: var(--bg2);
+    border: 1px solid var(--green);
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+  }
+  .xp-float.pop { animation: floatUp 0.95s ease forwards; }
+
+  .card-body { padding: 18px 22px 16px; }
+  @media (max-width: 520px) { .card-body { padding: 15px 16px 14px; } }
 
   .meta-line {
     display: flex;
@@ -339,114 +449,138 @@
     gap: 8px;
     font-size: 0.8rem;
     color: var(--muted);
-    font-weight: 600;
+    font-weight: 650;
     margin-bottom: 10px;
   }
   .sentence-box {
     font-size: 1.38rem;
     line-height: 1.72;
-    margin: 4px 0 12px;
+    margin: 2px 0 12px;
     color: var(--sentence-fg);
-    font-weight: 500;
+    font-weight: 550;
     word-break: break-word;
   }
-  @media (max-width: 520px) { .sentence-box { font-size: 1.24rem; } }
+  @media (max-width: 520px) { .sentence-box { font-size: 1.22rem; } }
 
   .cloze-input {
     font-family: inherit;
     font-size: 1.18rem;
-    font-weight: 700;
+    font-weight: 750;
     background: var(--bg);
     color: var(--blue);
     border: 2px solid var(--blue);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 4px 10px;
     width: 170px;
     max-width: 100%;
     text-align: center;
     outline: none;
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s;
     vertical-align: baseline;
   }
   .cloze-input.full {
     width: 100%;
     text-align: left;
-    padding: 9px 12px;
+    padding: 10px 12px;
     margin-top: 8px;
     font-size: 1.05rem;
   }
-  .cloze-input::placeholder { color: var(--muted); opacity: 0.6; }
+  .cloze-input::placeholder { color: var(--muted); opacity: 0.55; }
   .cloze-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px var(--focus-ring); }
-  .cloze-input.ok { border-color: var(--green); color: var(--green); }
-  .cloze-input.mid { border-color: var(--yellow); color: var(--yellow); }
-  .cloze-input.err { border-color: var(--red); color: var(--red); }
+  .cloze-input.ok { border-color: var(--green); color: var(--green); background: var(--ok-bg); }
+  .cloze-input.mid { border-color: var(--yellow); color: var(--yellow); background: var(--mid-bg); }
+  .cloze-input.err { border-color: var(--red); color: var(--red); background: var(--err-bg); }
 
   .cue-box {
-    font-size: 0.92rem;
+    font-size: 0.91rem;
     color: var(--muted);
     margin-bottom: 10px;
-    padding: 8px 11px;
-    border-radius: 10px;
+    padding: 8px 12px;
+    border-radius: 11px;
     background: var(--bg);
     border: 1px solid var(--border);
     line-height: 1.4;
   }
-  .cue-box strong { color: var(--fg); font-weight: 650; }
-  .hint-box { font-size: 0.88rem; color: var(--muted); min-height: 20px; margin-bottom: 10px; }
-  .hint-box span { color: var(--yellow); font-weight: 650; }
+  .cue-box strong { color: var(--fg); font-weight: 700; }
+  .hint-box { font-size: 0.88rem; color: var(--muted); min-height: 18px; margin-bottom: 10px; }
+  .hint-box span { color: var(--yellow); font-weight: 700; }
 
   .umlaut-bar {
     display: flex;
     gap: 6px;
     margin-bottom: 14px;
     align-items: center;
+    flex-wrap: wrap;
   }
   .umlaut-btn {
-    min-width: 40px;
+    min-width: 42px;
     padding: 6px 10px;
-    border-radius: 9px;
+    border-radius: 10px;
     font-size: 0.96rem;
-    font-weight: 700;
+    font-weight: 750;
     background: var(--bg);
     border: 1px solid var(--border);
     color: var(--fg);
     cursor: pointer;
     user-select: none;
+    transition: transform 0.08s, border-color 0.12s;
   }
-  .umlaut-btn:active { transform: scale(0.95); border-color: var(--blue); }
-  .umlaut-label { font-size: 0.72rem; color: var(--muted); margin-left: 4px; }
+  .umlaut-btn:active { transform: scale(0.92); border-color: var(--blue); }
+  .visual-mode-btn {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .visual-mode-btn.on { border-color: var(--purple); color: var(--purple); }
 
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   button {
     font-family: inherit;
     font-size: 0.9rem;
-    font-weight: 650;
+    font-weight: 700;
     cursor: pointer;
-    border-radius: 11px;
+    border-radius: 12px;
     border: 1px solid var(--border);
-    padding: 10px 15px;
+    padding: 10px 16px;
     background: var(--bg3);
     color: var(--fg);
-    transition: 0.12s;
+    transition: transform 0.09s, filter 0.12s;
   }
   button:hover { filter: var(--btn-hover-filter); }
+  button:active { transform: scale(0.97); }
   button.primary { background: var(--blue); color: var(--btn-primary-fg); border-color: var(--blue); }
   button.good-btn { background: var(--ok-bg); color: var(--green); border-color: var(--green); }
 
   .feedback {
     margin-top: 14px;
     padding: 12px 14px;
-    border-radius: 12px;
+    border-radius: 14px;
     display: none;
     font-size: 0.98rem;
-    font-weight: 700;
+    font-weight: 750;
     border: 1px solid var(--border);
   }
-  .feedback.ok { display: block; background: var(--ok-bg); border-color: var(--green); color: var(--green); }
-  .feedback.mid { display: block; background: var(--mid-bg); border-color: var(--yellow); color: var(--yellow); }
+  .feedback.ok { display: block; background: var(--ok-bg); border-color: var(--green); color: var(--green); animation: popIn 0.2s ease; }
+  .feedback.mid { display: block; background: var(--mid-bg); border-color: var(--yellow); color: var(--yellow); animation: popIn 0.2s ease; }
   .feedback.err { display: block; background: var(--err-bg); border-color: var(--red); color: var(--red); }
+  .fb-praise {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(158,206,106,0.2);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
   .fb-trans { font-size: 0.86rem; font-weight: 500; color: var(--fg); margin-top: 5px; }
-  .fb-meta { font-size: 0.76rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
+  .fb-meta { font-size: 0.75rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
 
   .card-footer {
     margin-top: 14px;
@@ -467,31 +601,22 @@
     gap: 10px;
     margin-bottom: 14px;
   }
-  .toolbar-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .toolbar-row input, .toolbar-row select {
     font-family: inherit;
     font-size: 0.86rem;
-    padding: 8px 11px;
-    border-radius: 10px;
+    padding: 9px 12px;
+    border-radius: 11px;
     background: var(--bg2);
     color: var(--fg);
     border: 1px solid var(--border);
     outline: none;
   }
   .toolbar-row input { flex: 1 1 180px; }
-  .toolbar-row select { flex: 0 1 210px; }
+  .toolbar-row select { flex: 0 1 215px; }
   .toolbar-row input:focus, .toolbar-row select:focus { border-color: var(--blue); }
 
-  .cefr-chips {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
+  .cefr-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .cefr-chip {
     font-size: 0.78rem;
     font-weight: 700;
@@ -513,20 +638,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
-  @media (max-width: 580px) {
-    .topics-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 580px) { .topics-grid { grid-template-columns: 1fr; } }
   .topic-card {
     background: var(--bg2);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 17px;
     overflow: hidden;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
     transition: transform 0.14s, border-color 0.14s;
   }
-  .topic-card:hover { border-color: var(--blue); }
+  .topic-card:hover { transform: translateY(-2px); border-color: var(--blue); }
   .topic-card.selected { border-color: var(--blue); box-shadow: 0 0 0 2px var(--focus-ring); }
   .topic-img-wrap {
     position: relative;
@@ -535,18 +658,9 @@
     overflow: hidden;
     cursor: pointer;
   }
-  .topic-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .topic-img-wrap::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--scrim);
-  }
+  .topic-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.28s ease; }
+  .topic-card:hover .topic-img-wrap img { transform: scale(1.03); }
+  .topic-img-wrap::after { content: ''; position: absolute; inset: 0; background: var(--scrim); }
   .topic-img-badges {
     position: absolute;
     left: 10px;
@@ -567,17 +681,17 @@
     color: #fff;
     border: 1px solid rgba(255,255,255,0.2);
   }
-  .topic-badge.weak { background: rgba(190,34,54,0.88); }
-  .topic-badge.strong { background: rgba(45,112,35,0.88); }
+  .topic-badge.weak { background: rgba(190,34,54,0.9); }
+  .topic-badge.strong { background: rgba(45,112,35,0.9); }
   .topic-badge.due { background: rgba(25,75,160,0.9); }
 
   .topic-content { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; }
-  .topic-title { font-size: 0.98rem; font-weight: 750; color: var(--sentence-fg); line-height: 1.25; }
-  .topic-de { font-size: 0.77rem; color: var(--blue); font-weight: 600; margin-bottom: 4px; }
+  .topic-title { font-size: 0.99rem; font-weight: 750; color: var(--sentence-fg); line-height: 1.25; }
+  .topic-de { font-size: 0.77rem; color: var(--blue); font-weight: 650; margin-bottom: 4px; }
   .topic-desc { font-size: 0.79rem; color: var(--muted); margin-bottom: 10px; line-height: 1.38; flex: 1; }
 
   .progress-bar {
-    height: 6px;
+    height: 7px;
     background: var(--bg3);
     border-radius: 999px;
     overflow: hidden;
@@ -597,7 +711,7 @@
     margin-bottom: 10px;
   }
   .topic-actions { display: flex; gap: 6px; }
-  .topic-actions button { padding: 7px 11px; font-size: 0.8rem; border-radius: 9px; }
+  .topic-actions button { padding: 8px 11px; font-size: 0.81rem; border-radius: 10px; }
   .subtopics-list {
     display: none;
     margin-top: 10px;
@@ -611,28 +725,44 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 6px 8px;
-    border-radius: 8px;
+    padding: 7px 9px;
+    border-radius: 9px;
     background: var(--bg);
     border: 1px solid var(--border);
-    font-size: 0.77rem;
+    font-size: 0.78rem;
     color: var(--fg);
     cursor: pointer;
     text-align: left;
   }
   .subtopic-item:hover { border-color: var(--blue); }
 
-  /* Level & Placement View */
+  /* Level & Badges View */
   .panel {
     background: var(--bg2);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 18px 20px;
     box-shadow: var(--shadow);
     margin-bottom: 12px;
   }
-  .panel h3 { font-size: 1rem; color: var(--sentence-fg); margin-bottom: 6px; }
+  .panel h3 { font-size: 1.01rem; color: var(--sentence-fg); margin-bottom: 6px; }
   .panel p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+  .fun-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .kpi-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .kpi-val { font-size: 1.2rem; font-weight: 850; color: var(--sentence-fg); line-height: 1.2; }
+  .kpi-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
   .level-hero {
     display: flex;
@@ -642,29 +772,12 @@
     flex-wrap: wrap;
     margin-bottom: 14px;
   }
-  .level-big {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-  .level-code {
-    font-size: 2rem;
-    font-weight: 850;
-    color: var(--blue);
-    line-height: 1;
-  }
-  .level-name { font-size: 0.96rem; font-weight: 700; color: var(--sentence-fg); }
+  .level-big { display: flex; align-items: baseline; gap: 10px; }
+  .level-code { font-size: 2.1rem; font-weight: 850; color: var(--blue); line-height: 1; }
+  .level-name { font-size: 0.96rem; font-weight: 750; color: var(--sentence-fg); }
 
-  .cefr-scale {
-    position: relative;
-    margin: 14px 0 10px;
-  }
-  .cefr-track {
-    height: 10px;
-    border-radius: 999px;
-    background: var(--bg3);
-    overflow: hidden;
-  }
+  .cefr-scale { position: relative; margin: 14px 0 10px; }
+  .cefr-track { height: 10px; border-radius: 999px; background: var(--bg3); overflow: hidden; }
   .cefr-track-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--green), var(--blue), var(--purple));
@@ -675,7 +788,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.76rem;
-    font-weight: 700;
+    font-weight: 750;
     color: var(--muted);
     margin-top: 6px;
   }
@@ -695,16 +808,40 @@
     font-weight: 800;
     text-align: center;
     padding: 5px 0;
-    border-radius: 9px;
+    border-radius: 10px;
     background: var(--bg3);
     color: var(--sentence-fg);
   }
   .level-row-code.active { background: var(--blue); color: var(--btn-primary-fg); }
   .level-row-meta { font-size: 0.77rem; color: var(--muted); }
 
+  .badges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 520px) { .badges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .badge-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px;
+    opacity: 0.5;
+    transition: 0.15s;
+  }
+  .badge-card.unlocked {
+    opacity: 1;
+    border-color: var(--yellow);
+    background: var(--mid-bg);
+  }
+  .badge-icon { font-size: 1.35rem; line-height: 1; margin-bottom: 4px; }
+  .badge-title { font-size: 0.8rem; font-weight: 750; color: var(--sentence-fg); }
+  .badge-desc { font-size: 0.71rem; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+
   .health-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
-  /* Toast notification for adaptive level up/down */
+  /* Toast */
   .toast {
     position: fixed;
     left: 50%;
@@ -712,26 +849,50 @@
     transform: translateX(-50%) translateY(20px);
     background: var(--bg2);
     color: var(--sentence-fg);
-    border: 1px solid var(--blue);
+    border: 1.5px solid var(--blue);
     box-shadow: var(--shadow);
-    padding: 10px 16px;
+    padding: 10px 18px;
     border-radius: 999px;
     font-size: 0.86rem;
-    font-weight: 700;
+    font-weight: 750;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.22s, transform 0.22s;
-    z-index: 200;
+    z-index: 250;
     max-width: calc(100vw - 32px);
     text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* Lightbox for tapping card illustration */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,12,20,0.86);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    z-index: 260;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; animation: popIn 0.18s ease; }
+  .lightbox img {
+    max-width: min(680px, 100%);
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+  }
+  .lightbox-cap { color: #f4f0e4; font-size: 0.92rem; font-weight: 650; text-align: center; }
+
   /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.55);
+    background: rgba(0,0,0,0.56);
     display: none;
     align-items: center;
     justify-content: center;
@@ -747,13 +908,13 @@
     background: var(--bg2);
     color: var(--fg);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 20px;
     box-shadow: var(--shadow);
   }
-  .modal h3 { font-size: 1.02rem; margin-bottom: 6px; color: var(--sentence-fg); }
+  .modal h3 { font-size: 1.03rem; margin-bottom: 6px; color: var(--sentence-fg); }
   .modal p { font-size: 0.83rem; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
-  .modal label.field-label { display: block; font-size: 0.78rem; font-weight: 650; color: var(--muted); margin: 10px 0 4px; }
+  .modal label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
   .modal select {
     width: 100%;
     padding: 9px 11px;
@@ -788,12 +949,15 @@
 </head>
 <body>
 
+<canvas id="confetti-canvas"></canvas>
+
 <div class="shell">
   <header>
     <span class="brand" onclick="switchTab('practice')"><span class="brand-dot"></span>Deutsch</span>
     <div class="top-actions">
       <button id="btn-install" class="pill ok" onclick="installApp()" style="display:none" title="Instalar app en el móvil">Instalar</button>
-      <button id="btn-level-pill" class="pill accent" onclick="switchTab('level')" title="Ver y ajustar tu nivel de alemán">Nivel A1 · Auto</button>
+      <button id="btn-streak-pill" class="pill warm" onclick="switchTab('level')" title="Tu racha diaria y XP">🔥 0 · 0 XP</button>
+      <button id="btn-level-pill" class="pill accent" onclick="switchTab('level')" title="Ver y ajustar tu nivel de alemán">A1 · Auto</button>
       <button id="btn-theme-toggle" class="pill" onclick="toggleTheme()">Light</button>
       <button id="btn-sync-cfg" class="pill" onclick="openSettingsModal()" title="Ajustes y actualizar app">⚙</button>
     </div>
@@ -814,8 +978,8 @@
   <!-- VIEW 1: PRACTICAR -->
   <section id="view-practice" class="view active">
     <div class="onboard-card" id="onboard-card" style="display:none">
-      <h2>¿Cuál es tu nivel actual de alemán?</h2>
-      <p>Elige tu punto de partida o haz un test rápido de 1 minuto. Después la app se adapta automáticamente a tu ritmo.</p>
+      <h2>¡Hallo! ¿Cuál es tu nivel actual de alemán?</h2>
+      <p>Elige tu punto de partida o haz un test divertido de 1 minuto. Luego la app se adapta sola a tu ritmo.</p>
       <div class="level-quick-row">
         <button class="lvl-btn" onclick="pickInitialLevel('A1')">A1</button>
         <button class="lvl-btn" onclick="pickInitialLevel('A2')">A2</button>
@@ -831,7 +995,7 @@
 
     <div class="active-filters" id="active-filters"></div>
 
-    <!-- Placement test card (shown only while test is running) -->
+    <!-- Placement test card -->
     <main class="card" id="placement-card" style="display:none">
       <div class="card-body">
         <div class="meta-line">
@@ -862,8 +1026,15 @@
 
     <!-- Regular Study Card -->
     <main class="card" id="study-card">
-      <div class="card-hero" id="card-hero">
+      <div class="daily-ribbon"><div class="daily-ribbon-fill" id="daily-ribbon-fill"></div></div>
+      <div class="xp-float" id="xp-float">+10 XP</div>
+
+      <div class="card-hero" id="card-hero" onclick="openLightbox()">
         <img id="hero-img" src="img/topic_alltag.webp" alt="" loading="eager">
+        <div class="hero-top">
+          <span class="combo-badge" id="combo-badge">⚡ ×2</span>
+          <span></span>
+        </div>
         <div class="hero-overlay">
           <div class="hero-topic">
             <span id="hero-topic-title">Cargando…</span>
@@ -871,7 +1042,7 @@
           </div>
           <div class="hero-right">
             <span class="hero-badge" id="hero-cefr">A1</span>
-            <button class="audio-btn" id="btn-audio-hero" onclick="speakCurrent()" title="Escuchar pronunciación en alemán">🔊</button>
+            <button class="audio-btn" id="btn-audio-hero" onclick="event.stopPropagation();speakCurrent()" title="Escuchar pronunciación en alemán">🔊</button>
           </div>
         </div>
       </div>
@@ -891,7 +1062,7 @@
           <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ö')">ö</button>
           <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ü')">ü</button>
           <button type="button" class="umlaut-btn" onpointerdown="event.preventDefault();insertChar('ß')">ß</button>
-          <span class="umlaut-label">teclas DE</span>
+          <button type="button" class="visual-mode-btn" id="btn-visual-mode" onclick="toggleVisualChallenge()" title="Oculta la pista en español y adivina solo con la ilustración y la frase">Solo imagen</button>
         </div>
 
         <div class="actions">
@@ -945,9 +1116,24 @@
     <div class="topics-grid" id="topics-grid"></div>
   </section>
 
-  <!-- VIEW 3: NIVEL -->
+  <!-- VIEW 3: NIVEL & LOGROS -->
   <section id="view-level" class="view">
     <div class="panel">
+      <div class="fun-kpis">
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpi-streak">🔥 0</div>
+          <div class="kpi-lbl">Racha diaria</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpi-xp">⭐ 0</div>
+          <div class="kpi-lbl">XP total</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpi-combo">⚡ ×0</div>
+          <div class="kpi-lbl">Mejor combo</div>
+        </div>
+      </div>
+
       <div class="level-hero">
         <div class="level-big">
           <span class="level-code" id="lvl-code">A1</span>
@@ -980,6 +1166,12 @@
     </div>
 
     <div class="panel">
+      <h3>Logros y medallas</h3>
+      <p id="badges-summary">Desbloquea medallas mientras practicas alemán cada día.</p>
+      <div class="badges-grid" id="badges-grid"></div>
+    </div>
+
+    <div class="panel">
       <h3>Progreso por nivel (A1–C1)</h3>
       <div id="lvl-breakdown"></div>
     </div>
@@ -994,10 +1186,15 @@
 
 <div class="toast" id="toast"></div>
 
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-cap" id="lightbox-cap"></div>
+</div>
+
 <!-- SETTINGS MODAL -->
 <div class="modal-backdrop" id="sync-modal" onclick="if(event.target===this)closeSettingsModal()">
   <div class="modal">
-    <h3>Ajustes · Deutsch Cloze v2.0</h3>
+    <h3>Ajustes · Deutsch Cloze v2.1</h3>
     <p id="cfg-stats">Cargando progreso…</p>
 
     <label class="field-label" for="cfg-daily-limit">Meta diaria de tarjetas nuevas</label>
@@ -1009,8 +1206,12 @@
 
     <div style="margin-top:8px">
       <label class="toggle-row">
-        <span>Mostrar ilustraciones de temas</span>
+        <span>Mostrar ilustraciones en tarjetas</span>
         <input type="checkbox" id="cfg-show-images" checked onchange="savePrefs()">
+      </label>
+      <label class="toggle-row">
+        <span>Sonidos divertidos y celebraciones</span>
+        <input type="checkbox" id="cfg-sound-fx" checked onchange="savePrefs()">
       </label>
       <label class="toggle-row">
         <span>Audio alemán automático al responder</span>
@@ -1021,7 +1222,7 @@
         <input type="checkbox" id="cfg-translate-mode" checked onchange="savePrefs()">
       </label>
       <label class="toggle-row">
-        <span>Ocultar pista inicial (modo difícil)</span>
+        <span>Reto «Solo imagen» (ocultar pista inicial)</span>
         <input type="checkbox" id="cfg-hard-mode" onchange="savePrefs()">
       </label>
     </div>
@@ -1053,13 +1254,17 @@ import {
 import {
   CEFR_LEVELS, CEFR_META, defaultLevelProfile, normalizeLevelProfile, setStartingLevel,
   recentAccuracy, updateLevelProfile, createPlacementSession, nextPlacementItem,
-  answerPlacement, computeLevelStats, computeTopicStats, sortTopics, pickNextCard, indexToCefr,
+  answerPlacement, computeLevelStats, computeTopicStats, sortTopics, pickNextCard,
+  indexToCefr, cefrToIndex, isCardSolid,
 } from './level.js';
 import {
   TRANSLATE_P, TRANSLATE_MIN_REPS, gradeCloze, translationTask, gradeTranslation, progressiveHint,
 } from './translate.js';
+import {
+  BADGES, defaultFunState, normalizeFunState, currentStreak, todayXpValue, recordFunOutcome,
+} from './fun.js';
 
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.1';
 const STATE_KEY = 'deutsch_fsrs_state_v1';
 const PREFS_KEY = 'deutsch_prefs_v2';
 const BONUS_KEY = 'deutsch_bonus_new_v1';
@@ -1105,9 +1310,10 @@ function loadState() {
     if (!raw.cards) raw.cards = {};
     if (!Array.isArray(raw.reviews)) raw.reviews = [];
     raw.level = normalizeLevelProfile(raw.level);
+    raw.fun = normalizeFunState(raw.fun);
     return raw;
   } catch {
-    return { cards: {}, reviews: [], level: defaultLevelProfile() };
+    return { cards: {}, reviews: [], level: defaultLevelProfile(), fun: defaultFunState() };
   }
 }
 
@@ -1115,6 +1321,7 @@ function saveState() {
   if (!state.cards) state.cards = {};
   if (!Array.isArray(state.reviews)) state.reviews = [];
   state.level = normalizeLevelProfile(state.level);
+  state.fun = normalizeFunState(state.fun);
   localStorage.setItem(STATE_KEY, JSON.stringify(state));
 }
 
@@ -1122,6 +1329,7 @@ function loadPrefs() {
   const def = {
     dailyLimit: DAILY_NEW_LIMIT,
     showImages: true,
+    soundFx: true,
     autoAudio: false,
     translateMode: true,
     hardMode: false,
@@ -1138,6 +1346,7 @@ window.savePrefs = () => {
   prefs = {
     dailyLimit: Number(document.getElementById('cfg-daily-limit').value) || DAILY_NEW_LIMIT,
     showImages: document.getElementById('cfg-show-images').checked,
+    soundFx: document.getElementById('cfg-sound-fx').checked,
     autoAudio: document.getElementById('cfg-auto-audio').checked,
     translateMode: document.getElementById('cfg-translate-mode').checked,
     hardMode: document.getElementById('cfg-hard-mode').checked,
@@ -1148,12 +1357,129 @@ window.savePrefs = () => {
   if (current && !showingDone && !answered) renderCard(current);
 };
 
+window.toggleVisualChallenge = () => {
+  prefs.hardMode = !prefs.hardMode;
+  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  applyVisualPrefs();
+  if (current && !showingDone && !answered) renderCard(current);
+  showToast(prefs.hardMode ? 'Reto «Solo imagen» activo 🖼' : 'Pista inicial activada');
+};
+
 function applyVisualPrefs() {
   document.getElementById('cfg-daily-limit').value = String(prefs.dailyLimit);
   document.getElementById('cfg-show-images').checked = Boolean(prefs.showImages);
+  document.getElementById('cfg-sound-fx').checked = Boolean(prefs.soundFx);
   document.getElementById('cfg-auto-audio').checked = Boolean(prefs.autoAudio);
   document.getElementById('cfg-translate-mode').checked = Boolean(prefs.translateMode);
   document.getElementById('cfg-hard-mode').checked = Boolean(prefs.hardMode);
+  const vmBtn = document.getElementById('btn-visual-mode');
+  if (vmBtn) {
+    vmBtn.classList.toggle('on', Boolean(prefs.hardMode));
+    vmBtn.textContent = prefs.hardMode ? 'Solo imagen ✓' : 'Solo imagen';
+  }
+}
+
+// Synthesized playful Web Audio chimes (zero external audio files, 100% offline!)
+let audioCtx = null;
+function ensureAudioCtx() {
+  if (!prefs.soundFx || typeof window === 'undefined') return null;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!audioCtx) audioCtx = new Ctx();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+
+function playTone(freq, startOffset, duration, gainPeak = 0.08, type = 'triangle') {
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  try {
+    const t0 = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gainPeak, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.02);
+  } catch {}
+}
+
+function playSound(kind, combo = 1) {
+  if (!prefs.soundFx) return;
+  const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]; // C5 D5 E5 G5 A5 C6
+  if (kind === 'ok') {
+    const base = pentatonic[Math.min(pentatonic.length - 2, Math.max(0, (combo - 1) % 5))];
+    playTone(base, 0, 0.14, 0.075, 'triangle');
+    playTone(base * 1.25, 0.07, 0.22, 0.085, 'sine');
+  } else if (kind === 'celebrate') {
+    playTone(523.25, 0, 0.15, 0.08, 'triangle');
+    playTone(659.25, 0.08, 0.15, 0.08, 'triangle');
+    playTone(783.99, 0.16, 0.18, 0.085, 'triangle');
+    playTone(1046.5, 0.24, 0.34, 0.095, 'sine');
+  } else if (kind === 'wrong') {
+    playTone(230, 0, 0.14, 0.055, 'sine');
+    playTone(196, 0.08, 0.18, 0.05, 'sine');
+  }
+}
+
+// Lightweight Canvas Confetti burst (zero dependencies!)
+function burstConfetti(count = 42) {
+  const canvas = document.getElementById('confetti-canvas');
+  if (!canvas || typeof canvas.getContext !== 'function' || typeof requestAnimationFrame !== 'function') return;
+  const ctx = canvas.getContext('2d');
+  const w = (canvas.width = window.innerWidth || 400);
+  const h = (canvas.height = window.innerHeight || 700);
+  const colors = ['#7aa2f7', '#9ece6a', '#e0af68', '#ff9e64', '#f7768e', '#bb9af7'];
+  const pieces = Array.from({ length: count }, () => ({
+    x: w * (0.25 + Math.random() * 0.5),
+    y: h * 0.36,
+    vx: (Math.random() - 0.5) * 9,
+    vy: -5 - Math.random() * 7,
+    size: 5 + Math.random() * 5,
+    rot: Math.random() * Math.PI * 2,
+    vr: (Math.random() - 0.5) * 0.25,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    alpha: 1,
+  }));
+  let frame = 0;
+  function tick() {
+    frame += 1;
+    ctx.clearRect(0, 0, w, h);
+    let alive = false;
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.28;
+      p.rot += p.vr;
+      p.alpha = Math.max(0, 1 - frame / 62);
+      if (p.alpha > 0.02 && p.y < h + 20) alive = true;
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      ctx.restore();
+    }
+    if (alive && frame < 65) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, w, h);
+  }
+  requestAnimationFrame(tick);
+}
+
+function showXpPop(xp) {
+  if (!xp) return;
+  const el = document.getElementById('xp-float');
+  if (!el) return;
+  el.textContent = `+${xp} XP`;
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
 }
 
 function todayKey(now = Date.now()) { return new Date(now).toDateString(); }
@@ -1189,6 +1515,20 @@ function showToast(msg) {
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
 }
+
+// Lightbox for admiring card illustrations
+window.openLightbox = () => {
+  const imgEl = document.getElementById('hero-img');
+  const src = imgEl?.getAttribute('src');
+  if (!src) return;
+  document.getElementById('lightbox-img').setAttribute('src', src);
+  document.getElementById('lightbox-cap').textContent =
+    `${document.getElementById('hero-topic-title').textContent} · ${document.getElementById('hero-cefr').textContent}`;
+  document.getElementById('lightbox').classList.add('open');
+};
+window.closeLightbox = () => {
+  document.getElementById('lightbox').classList.remove('open');
+};
 
 // Theme
 function isLightActive() {
@@ -1263,13 +1603,8 @@ window.speakCurrent = () => {
     return;
   }
   const full = current.sentence.replace('____', current.target);
-  if (answered) {
-    speakGerman(full);
-  } else {
-    // Speak sentence context without spoiling the missing word
-    const masked = current.sentence.replace('____', ', ... ,');
-    speakGerman(masked);
-  }
+  if (answered) speakGerman(full);
+  else speakGerman(current.sentence.replace('____', ', ... ,'));
 };
 
 // Insert German special characters at cursor without closing mobile keyboard
@@ -1279,18 +1614,14 @@ window.insertChar = (ch, inputId = 'cloze-input') => {
   const start = inp.selectionStart ?? inp.value.length;
   const end = inp.selectionEnd ?? inp.value.length;
   let outChar = ch;
-  // Auto-capitalize ä/ö/ü at position 0 when blank starts the sentence
   const startsSentence = current?.sentence?.trim().startsWith('____') || placementCurrent?.item?.sentence?.trim().startsWith('____');
-  if (start === 0 && startsSentence && ch !== 'ß') {
-    outChar = ch.toUpperCase();
-  }
+  if (start === 0 && startsSentence && ch !== 'ß') outChar = ch.toUpperCase();
   inp.value = inp.value.slice(0, start) + outChar + inp.value.slice(end);
   const pos = start + outChar.length;
   inp.focus();
   try { inp.setSelectionRange(pos, pos); } catch {}
 };
 
-// Infer initial level cleanly for returning users who already had FSRS reviews before v2
 function bootstrapLegacyLevelIfNeeded() {
   if (state.level.calibrated || state.level.samples > 0) return;
   const startedIds = Object.keys(state.cards || {}).filter(id => Number(state.cards[id]?.reps || 0) > 0);
@@ -1324,15 +1655,31 @@ function updateTopChrome() {
   const cap = dailyCap(now);
   const rt = reviewsToday(state.reviews, now);
   const activeCefr = state.level.mode === 'auto' ? indexToCefr(state.level.levelIdx) : state.level.mode;
+  const st = currentStreak(state.fun, now);
+  const txp = todayXpValue(state.fun, now);
 
-  document.getElementById('btn-level-pill').textContent = `Nivel ${activeLevelLabel()}`;
+  document.getElementById('btn-streak-pill').textContent = `🔥 ${st} · ${txp} XP`;
+  document.getElementById('btn-level-pill').textContent = activeLevelLabel();
   document.getElementById('badge-quota').textContent = `${nt}/${cap}`;
   document.getElementById('badge-topics').textContent = String(topicsMeta.length || 12);
   document.getElementById('badge-level').textContent = activeCefr === 'ALL' ? '∞' : activeCefr;
-  document.getElementById('footer-today').textContent = `Hoy: ${nt}/${cap} nuevas · ${rt} repasos`;
+  document.getElementById('footer-today').textContent = `Hoy: ${nt}/${cap} nuevas · ${rt} repasos · ${txp} XP`;
   document.getElementById('footer-level').textContent = `Nivel ${activeLevelLabel()}`;
 
-  // Show first-run welcome / level chooser if never calibrated and no reviews yet
+  const ribbonPct = Math.min(100, Math.round(((nt + Math.min(rt, 10) * 0.2) / Math.max(1, cap)) * 100));
+  document.getElementById('daily-ribbon-fill').style.width = `${ribbonPct}%`;
+
+  const comboEl = document.getElementById('combo-badge');
+  const combo = state.fun?.combo || 0;
+  if (comboEl) {
+    if (combo >= 2) {
+      comboEl.textContent = combo >= 10 ? `🔥 ×${combo} ¡Imparable!` : combo >= 5 ? `⚡ ×${combo} ¡En racha!` : `⚡ ×${combo}`;
+      comboEl.classList.add('show');
+    } else {
+      comboEl.classList.remove('show');
+    }
+  }
+
   const showOnboard = !state.level.calibrated && state.level.samples === 0 && Object.keys(state.cards || {}).length === 0 && !placement;
   document.getElementById('onboard-card').style.display = showOnboard ? 'block' : 'none';
 
@@ -1373,7 +1720,6 @@ function clearSubtopicFilter() {
 }
 window.clearSubtopicFilter = clearSubtopicFilter;
 
-// Navigation Tabs
 function switchTab(tab) {
   clearAutoNext();
   flushPending();
@@ -1390,11 +1736,11 @@ function switchTab(tab) {
 }
 window.switchTab = switchTab;
 
-// Onboarding quick picks
 window.pickInitialLevel = (cefr) => {
   state.level = setStartingLevel(state.level, cefr, true);
   saveState();
   updateTopChrome();
+  playSound('ok', 2);
   showToast(`Nivel inicial ${cefr} · Adaptación automática activa`);
   renderCard(pickNext());
 };
@@ -1467,6 +1813,7 @@ function renderPlacementStep() {
 
 function showPlacementFeedback(item, ok, exact, msg) {
   placementAnswered = true;
+  playSound(ok ? 'ok' : 'wrong', ok ? 2 : 0);
   const inp = document.getElementById('pl-input');
   if (inp) {
     inp.disabled = true;
@@ -1525,11 +1872,12 @@ function finishPlacement() {
   document.getElementById('placement-card').style.display = 'none';
   document.getElementById('study-card').style.display = 'block';
   updateTopChrome();
-  showToast(`✓ Nivel calibrado: ${res.cefr} (${res.correctCount}/${res.total} aciertos)`);
+  playSound('celebrate');
+  burstConfetti(48);
+  showToast(`🎉 ¡Nivel calibrado: ${res.cefr}! (${res.correctCount}/${res.total} aciertos)`);
   renderCard(pickNext());
 }
 
-// Card selection & rendering
 function pickNext() {
   const now = Date.now();
   return pickNextCard({
@@ -1561,18 +1909,25 @@ function renderCard(card) {
   document.getElementById('btn-override').style.display = 'none';
   showingDone = Boolean(card?.done);
 
+  const studyCard = document.getElementById('study-card');
+  studyCard.classList.remove('anim-in', 'shake');
+  void studyCard.offsetWidth;
+  studyCard.classList.add('anim-in');
+
   const nextBtn = document.getElementById('btn-next');
   nextBtn.textContent = 'Siguiente';
 
   if (showingDone) {
     current = null;
     answered = true;
+    playSound('celebrate');
+    burstConfetti(55);
     document.getElementById('card-hero').style.display = 'none';
     document.getElementById('c-meta-bar').style.display = 'flex';
-    document.getElementById('c-meta').textContent = 'Meta diaria cumplida ✓';
+    document.getElementById('c-meta').textContent = '🎉 Meta diaria cumplida';
     document.getElementById('btn-audio-inline').style.display = 'none';
     document.getElementById('sentence-box').textContent =
-      `Has aprendido ${dailyCap()} tarjetas nuevas hoy y completado todos los repasos pendientes. ¡Genial!`;
+      `¡Wunderbar! Aprendiste ${dailyCap()} tarjetas nuevas hoy (${todayXpValue(state.fun)} XP) y completaste todos los repasos.`;
     document.getElementById('cue-box').style.display = 'none';
     document.getElementById('hint-box').innerHTML = '';
     document.getElementById('umlaut-bar').style.display = 'none';
@@ -1594,23 +1949,22 @@ function renderCard(card) {
   const topicObj = topicsById.get(card.topic) || { title: 'Alemán', image: 'img/topic_alltag.webp' };
   const isTatoeba = card.id.startsWith('t_');
 
-  // Decide whether to ask full ES -> DE translation on mature cards (>= 2 reps)
   if (prefs.translateMode && Number(state.cards?.[card.id]?.reps || 0) >= TRANSLATE_MIN_REPS && Math.random() < TRANSLATE_P) {
     tmode = translationTask(card);
   }
 
-  // Hero illustration or compact meta bar
   const heroEl = document.getElementById('card-hero');
   const metaBar = document.getElementById('c-meta-bar');
   const subLabel = tmode
     ? 'Traduce al alemán (ES → DE)'
     : (card.category && !card.category.startsWith('Frases · Tatoeba') ? card.category.replace(/^[^·]+·\s*/, '') : topicObj.de || '');
 
-  if (prefs.showImages && topicObj.image) {
+  const cardImg = card.img || topicObj.image;
+  if (prefs.showImages && cardImg) {
     heroEl.style.display = 'block';
     metaBar.style.display = 'none';
     const imgEl = document.getElementById('hero-img');
-    if (imgEl.getAttribute('src') !== topicObj.image) imgEl.setAttribute('src', topicObj.image);
+    if (imgEl.getAttribute('src') !== cardImg) imgEl.setAttribute('src', cardImg);
     imgEl.alt = topicObj.title;
     document.getElementById('hero-topic-title').textContent = topicObj.title;
     document.getElementById('hero-subtopic').textContent = subLabel;
@@ -1670,7 +2024,6 @@ function renderCard(card) {
   box.appendChild(inp);
   box.appendChild(document.createTextNode(parts[1] || ''));
 
-  // Smart cue: Tatoeba shows Spanish translation so blank is unambiguous; Core cards show grammar/meaning cue.
   if (!prefs.hardMode) {
     const cueText = isTatoeba ? (card.translation || '') : (card.hint || '');
     if (cueText) {
@@ -1703,11 +2056,9 @@ window.showHint = () => {
   const el = document.getElementById('hint-box');
   el.textContent = tmode ? 'Palabra clave: ' : 'Pista: ';
   const sp = document.createElement('span');
-  if (tmode) {
-    sp.textContent = hintStep === 1 ? progressiveHint(current.target, 1) : current.target;
-  } else {
-    sp.textContent = progressiveHint(current.target, hintStep);
-  }
+  sp.textContent = tmode
+    ? (hintStep === 1 ? progressiveHint(current.target, 1) : current.target)
+    : progressiveHint(current.target, hintStep);
   el.appendChild(sp);
   document.getElementById('cloze-input')?.focus();
 };
@@ -1724,7 +2075,7 @@ window.showTrans = () => {
 };
 
 function recordOutcome(out, card = current) {
-  if (!card) return null;
+  if (!card) return { updated: null, funRes: null };
   const prev = state.cards?.[card.id];
   const h = currentHealthMap().get(card.topic);
   const updated = reviewCard(prev, out.rating, Date.now(), intervalMultiplier(h?.status));
@@ -1742,20 +2093,49 @@ function recordOutcome(out, card = current) {
   });
   if (state.reviews.length > REVIEW_LOG_CAP) state.reviews.length = REVIEW_LOG_CAP;
 
-  // Update adaptive CEFR level profile continuously
+  const prevLevelIdx = state.level.levelIdx;
   const lvlRes = updateLevelProfile(state.level, card.cefr, { ok: out.ok, ratingName: out.ratingName });
   state.level = { ...lvlRes.profile, calibrated: true };
+
+  const solidCount = Object.values(state.cards).filter(isCardSolid).length;
+  const isStretch = cefrToIndex(card.cefr) > prevLevelIdx;
+  const hadUmlaut = /[äöüß]/i.test(card.target || '');
+  const funRes = recordFunOutcome(state.fun, {
+    ok: out.ok,
+    exact: out.ok && out.errType === 'none',
+    isTranslation: Boolean(tmode),
+    isStretch,
+    topic: card.topic,
+    hadUmlaut,
+    solidCount,
+    levelUp: state.level.mode === 'auto' && lvlRes.changed === 'up',
+  });
+  state.fun = funRes.fun;
   saveState();
 
+  let celebrated = false;
   if (state.level.mode === 'auto' && lvlRes.changed === 'up') {
-    showToast(`↗ ¡Subiste a nivel ${lvlRes.newLevel}!`);
+    showToast(`🚀 ¡Subiste a nivel ${lvlRes.newLevel}!`);
+    celebrated = true;
   } else if (state.level.mode === 'auto' && lvlRes.changed === 'down') {
     showToast(`↘ Ajustado a ${lvlRes.newLevel} para reforzar base`);
+  } else if (funRes.newBadges.length) {
+    const b = funRes.newBadges[0];
+    showToast(`${b.icon} ¡Medalla desbloqueada: ${b.title}!`);
+    celebrated = true;
+  } else if (funRes.milestoneCombo) {
+    showToast(`🔥 ¡Racha de ×${funRes.milestoneCombo} seguidas!`);
+    celebrated = true;
   }
-  return updated;
+
+  if (celebrated) {
+    playSound('celebrate');
+    burstConfetti(42);
+  }
+  return { updated, funRes };
 }
 
-function showOutcome(out, updated, fbText) {
+function showOutcome(out, updated, fbText, funRes = null) {
   answered = true;
   const inp = document.getElementById('cloze-input');
   const isMid = out.ok && out.errType !== 'none' && out.errType !== 'variante';
@@ -1766,12 +2146,26 @@ function showOutcome(out, updated, fbText) {
   }
   const fb = document.getElementById('feedback');
   fb.className = 'feedback ' + (out.ok ? (isMid ? 'mid' : 'ok') : 'err');
-  document.getElementById('fb-text').textContent = fbText;
+  const fbTextEl = document.getElementById('fb-text');
+  fbTextEl.textContent = fbText;
+  if (out.ok && funRes?.praise) {
+    const sp = document.createElement('span');
+    sp.className = 'fb-praise';
+    sp.textContent = `${funRes.praise} +${funRes.xpEarned} XP`;
+    fbTextEl.appendChild(sp);
+  }
   document.getElementById('fb-trans').textContent = current.translation ? `ES: ${current.translation}` : '';
   const rPct = Math.round((retrievability(updated) ?? 1) * 100);
   const days = updated.stability >= 1 ? `${updated.stability.toFixed(1)}d` : `${Math.round(updated.stability * 24)}h`;
   document.getElementById('fb-meta').textContent = `FSRS-6: ${out.ratingName} · estabilidad ${days} · R=${rPct}%`;
   document.getElementById('btn-override').style.display = 'none';
+
+  if (out.ok) {
+    if (!funRes?.milestoneCombo && !(funRes?.newBadges?.length)) {
+      playSound('ok', state.fun?.combo || 1);
+    }
+    showXpPop(funRes?.xpEarned || 0);
+  }
 
   if (prefs.autoAudio && current) {
     speakGerman(current.sentence.replace('____', current.target));
@@ -1784,7 +2178,7 @@ function showOutcome(out, updated, fbText) {
     autoNextTimer = setTimeout(() => {
       autoNextTimer = null;
       window.loadNext();
-    }, exactOk ? 420 : 900);
+    }, exactOk ? 520 : 950);
   } else {
     document.getElementById('btn-submit').style.display = 'none';
     document.getElementById('btn-next').style.display = 'inline-block';
@@ -1792,7 +2186,6 @@ function showOutcome(out, updated, fbText) {
   updateTopChrome();
 }
 
-// Deferred wrong override ("También era correcto ✓") for synonyms / tú vs Sie
 window.overrideCorrect = () => {
   if (!pendingWrong || !current) return;
   pendingWrong = null;
@@ -1802,9 +2195,9 @@ window.overrideCorrect = () => {
     ratingName: usedHint ? 'Hard' : 'Good',
     errType: 'variante',
   };
-  const updated = recordOutcome(out);
+  const { updated, funRes } = recordOutcome(out);
   const fullAns = tmode ? tmode.de : current.target;
-  showOutcome(out, updated, `✓ ${fullAns} (tu variante cuenta como correcta)`);
+  showOutcome(out, updated, `✓ ${fullAns} (tu variante cuenta como correcta)`, funRes);
 };
 
 window.submitAnswer = () => {
@@ -1818,12 +2211,14 @@ window.submitAnswer = () => {
     if (!g.ok) {
       pendingWrong = { ok: false, rating: Rating.Again, ratingName: 'Again', errType: current.topic };
       answered = true;
+      playSound('wrong');
+      document.getElementById('study-card').classList.add('shake');
       inp.disabled = true;
       inp.classList.add('err');
       document.getElementById('feedback').className = 'feedback err';
       document.getElementById('fb-text').textContent = `✗ ${tmode.de}`;
       document.getElementById('fb-trans').textContent = `Similitud ${Math.round(g.ratio * 100)}% · ¿tu variante también era válida?`;
-      document.getElementById('fb-meta').textContent = 'Pulsa «Siguiente» para registrar el fallo o «También era correcto ✓».';
+      document.getElementById('fb-meta').textContent = 'Pulsa «Siguiente» o «También era correcto ✓».';
       document.getElementById('btn-submit').style.display = 'none';
       document.getElementById('btn-next').style.display = 'inline-block';
       document.getElementById('btn-override').style.display = 'inline-block';
@@ -1840,7 +2235,8 @@ window.submitAnswer = () => {
     const fb = exact
       ? `✓ ${tmode.de}`
       : `~ ${tmode.de} (${g.kind === 'umlaut' ? 'ä/ö/ü/ß' : 'pequeño error'})`;
-    showOutcome(out, recordOutcome(out), fb);
+    const { updated, funRes } = recordOutcome(out);
+    showOutcome(out, updated, fb, funRes);
     return;
   }
 
@@ -1848,6 +2244,8 @@ window.submitAnswer = () => {
   if (!g.ok) {
     pendingWrong = { ok: false, rating: Rating.Again, ratingName: 'Again', errType: current.topic };
     answered = true;
+    playSound('wrong');
+    document.getElementById('study-card').classList.add('shake');
     inp.disabled = true;
     inp.classList.add('err');
     document.getElementById('feedback').className = 'feedback err';
@@ -1870,7 +2268,8 @@ window.submitAnswer = () => {
   };
   const note = g.kind === 'umlaut' ? ' (ä/ö/ü/ß)' : g.kind === 'typo' ? ' (pequeño error tipográfico)' : '';
   const fbText = exact ? `✓ ${current.target}` : `~ ${current.target}${note}`;
-  showOutcome(out, recordOutcome(out), fbText);
+  const { updated, funRes } = recordOutcome(out);
+  showOutcome(out, updated, fbText, funRes);
 };
 
 // TEMAS VIEW
@@ -1910,15 +2309,12 @@ function renderTopics() {
   const healthMap = currentHealthMap();
   const activeIdx = state.level.levelIdx;
 
-  // Filter cards by CEFR chip if active
   const scopedCards = topicCefrChip === 'ALL'
     ? allCards
     : allCards.filter(c => c.cefr === topicCefrChip);
 
   let stats = computeTopicStats(scopedCards, topicsMeta, state, Date.now(), activeIdx, healthMap);
-  if (topicCefrChip !== 'ALL') {
-    stats = stats.filter(t => t.total > 0);
-  }
+  if (topicCefrChip !== 'ALL') stats = stats.filter(t => t.total > 0);
   if (query) {
     stats = stats.filter((t) =>
       t.title.toLowerCase().includes(query)
@@ -1987,7 +2383,7 @@ function renderTopics() {
 }
 window.renderTopics = renderTopics;
 
-// NIVEL VIEW
+// NIVEL & LOGROS VIEW
 function setLevelMode(mode) {
   if (mode === 'auto') {
     state.level = { ...state.level, mode: 'auto', calibrated: true };
@@ -2021,6 +2417,11 @@ function renderLevelView() {
   const lp = state.level;
   const activeCefr = lp.mode === 'auto' ? indexToCefr(lp.levelIdx) : (lp.mode === 'ALL' ? indexToCefr(lp.levelIdx) : lp.mode);
   const meta = CEFR_META[activeCefr] || CEFR_META.A2;
+
+  document.getElementById('kpi-streak').textContent = `🔥 ${currentStreak(state.fun)}`;
+  document.getElementById('kpi-xp').textContent = `⭐ ${state.fun?.xp || 0}`;
+  document.getElementById('kpi-combo').textContent = `⚡ ×${state.fun?.bestCombo || 0}`;
+
   document.getElementById('lvl-code').textContent = activeCefr;
   document.getElementById('lvl-name').textContent = `${meta.name} ${lp.mode === 'auto' ? '(Auto adaptativo)' : lp.mode === 'ALL' ? '(Todos)' : '(Fijo)'}`;
   document.getElementById('lvl-desc').textContent = meta.desc;
@@ -2039,6 +2440,18 @@ function renderLevelView() {
   document.querySelectorAll('#lvl-mode-chips .cefr-chip').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.mode === lp.mode);
   });
+
+  // Badges gallery
+  const unlockedSet = new Set(state.fun?.badges || []);
+  document.getElementById('badges-summary').textContent =
+    `${unlockedSet.size} / ${BADGES.length} medallas desbloqueadas.`;
+  document.getElementById('badges-grid').innerHTML = BADGES.map((b) => `
+    <div class="badge-card ${unlockedSet.has(b.id) ? 'unlocked' : ''}">
+      <div class="badge-icon">${b.icon}</div>
+      <div class="badge-title">${esc(b.title)}</div>
+      <div class="badge-desc">${esc(b.desc)}</div>
+    </div>
+  `).join('');
 
   const rows = computeLevelStats(allCards, state);
   document.getElementById('lvl-breakdown').innerHTML = rows.map(r => `
@@ -2077,7 +2490,7 @@ function updateModalStats() {
   if (!el) return;
   const learned = Object.values(state.cards || {}).filter(c => Number(c?.reps || 0) > 0).length;
   const revCount = (state.reviews || []).length;
-  el.textContent = `Versión v${APP_VERSION} · ${allCards.length} tarjetas en ${topicsMeta.length} temas · ${learned} aprendidas · ${revCount} repasos · Nivel ${activeLevelLabel()}`;
+  el.textContent = `Versión v${APP_VERSION} · ${allCards.length} tarjetas · 84 ilustraciones · ${learned} aprendidas · ${revCount} repasos · ${state.fun?.xp || 0} XP`;
 }
 
 window.openSettingsModal = () => {
@@ -2117,7 +2530,7 @@ window.updateApp = async () => {
     await fetchDeck(true);
     updateTopChrome();
     if (activeTab === 'topics') renderTopics();
-    if (stEl) stEl.textContent = `Al día (v${APP_VERSION}): ${allCards.length} tarjetas y ${topicsMeta.length} temas listos offline.`;
+    if (stEl) stEl.textContent = `Al día (v${APP_VERSION}): ${allCards.length} tarjetas y 84 ilustraciones listas.`;
   } catch {
     if (stEl) stEl.textContent = 'Sin conexión (se mantiene tu copia offline local).';
   }
@@ -2157,6 +2570,7 @@ window.importProgress = (e) => {
           cards: importedState.cards || {},
           reviews: Array.isArray(importedState.reviews) ? importedState.reviews : [],
           level: normalizeLevelProfile(importedState.level),
+          fun: normalizeFunState(importedState.fun),
         };
         saveState();
       }
@@ -2175,10 +2589,19 @@ window.importProgress = (e) => {
   rd.readAsText(f);
 };
 
-// Keyboard Enter handling
+// Keyboard Enter & Escape handling
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    window.closeLightbox();
+    window.closeSettingsModal();
+    return;
+  }
   if (e.key !== 'Enter') return;
   if (document.getElementById('sync-modal').classList.contains('open')) return;
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    window.closeLightbox();
+    return;
+  }
   const tag = document.activeElement?.tagName;
   if (activeTab !== 'practice' || tag === 'SELECT') return;
   e.preventDefault();

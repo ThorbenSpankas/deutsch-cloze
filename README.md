@@ -5,7 +5,9 @@ App móvil (Android Chrome / iPhone Safari PWA) para practicar alemán por hueco
 - **PWA (Móvil y navegador):** `https://thorbenspankas.github.io/deutsch-cloze/`
 - **Actualizar desde el móvil:** la PWA comprueba nuevas versiones automáticamente al abrirse con conexión (via Service Worker) y también desde **⚙ → Actualizar app y tarjetas** (o **Recarga limpia**, conservando tu progreso local).
 
-## Novedades v2.0
+## Novedades v2.1
+- **84 ilustraciones editoriales (Nano Banana):** 12 portadas de tema + 72 escenas específicas por concepto (`tools/assign_card_images.py` → `docs/img/scene_*.webp`), cubriendo directamente el **93,7 %** del núcleo y el **70,2 %** de las 4.467 tarjetas con su escena exacta, zoom al tocar la imagen y modo reto **«Solo imagen»**.
+- **Experiencia lúdica y motivadora (`docs/fun.js`):** racha diaria (`🔥`), combos (`⚡ ×5`, `🔥 ×10`), XP diaria y barra de progreso, 12 medallas desbloqueables, sonidos suaves sintetizados (marimba Web Audio, 100 % offline) y confeti en hitos y subidas de nivel.
 - **Nivel adaptativo (A1–C1) y test rápido:** elige tu nivel inicial o haz el test adaptativo de 8 preguntas (`docs/level.js`). La app ajusta dinámicamente la dificultad (`i+1` cuando aciertas ≥ 85 %, refuerzo `i-1` cuando bajas de 62 %) con histéresis suave para subir o bajar de nivel sin saltos bruscos.
 - **12 temas ilustrados con ordenación y filtros:** todas las tarjetas (núcleo + 3.800 frases Tatoeba) están clasificadas en 12 temas (`tools/classify_topics.py` → `docs/topics.json` + ilustraciones en `docs/img/*.webp`). Ordena por *Recomendado*, *Más débiles*, *Pendientes hoy*, *Nivel A1↔C1*, *Progreso*, *Cantidad* o *A–Z*, filtra por nivel CEFR y despliega subtemas (p. ej. bloques de Gramática).
 - **FSRS-6 exacto + salud por tema:** paridad 1:1 con `py-fsrs` (`docs/fsrs.js`), meta diaria configurable (15/30/50 nuevas + botón `+10`), refuerzo en temas débiles (`×0,7`, booster `R < 0,85`) y aceleración en temas fuertes (`×1,15`).

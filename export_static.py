@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tools.assign_card_images import assign_card_image
 from tools.classify_topics import TOPICS, classify_card
 
 DB_PATH = ROOT / "deutsch_fsrs.db"
@@ -48,6 +49,7 @@ def collect_cards() -> list[dict[str, str]]:
                 "translation": (r["default_translation"] or r["hint"]).strip(),
             }
             card["topic"] = classify_card(card)
+            card["img"] = assign_card_image(card)
             cards.append(card)
 
     if CUSTOM_PATH.exists():
@@ -67,6 +69,7 @@ def collect_cards() -> list[dict[str, str]]:
                 "translation": item.get("translation", item.get("hint", "")).strip(),
             }
             card["topic"] = item.get("topic") or classify_card(card)
+            card["img"] = item.get("img") or assign_card_image(card)
             cards.append(card)
 
     return cards
