@@ -1191,7 +1191,7 @@
       </div>
       <div class="onboard-inner">
         <h2>¡Hallo! Honig, Bombonig, Corazonig y Coconig te dan la bienvenida</h2>
-        <p>Elige tu nivel, haz el test rápido con Coconig o empieza nuestra historia en Berlín. La app se adapta sola a tu ritmo.</p>
+        <p>Elige tu nivel, haz el test rápido con Coconig o empieza nuestra historia por Oldenburg, la Heide, Juist y Grünau im Almtal.</p>
         <div class="level-quick-row">
           <button class="lvl-btn" onclick="pickInitialLevel('A1')">A1</button>
           <button class="lvl-btn" onclick="pickInitialLevel('A2')">A2</button>
@@ -1334,13 +1334,13 @@
         <img src="img/char_squad.webp" alt="Historia de Honig, Bombonig, Corazonig y Coconig" loading="lazy">
         <div class="story-hero-text">
           <h3>Historia · Honig, Bombonig, Corazonig y Coconig</h3>
-          <p id="story-hero-sub">6 capítulos en Alemania (A1 → B2) · Aprende alemán viviendo su aventura</p>
+          <p id="story-hero-sub">Oldenburg · Heide · Juist · Grünau im Almtal (A1 → B2)</p>
         </div>
       </div>
       <div class="story-body">
         <div class="actions" style="justify-content:space-between;align-items:center">
-          <button class="primary" onclick="startStory()">Jugar toda la historia (24)</button>
-          <button class="pill" id="btn-story-toggle" onclick="toggleStoryChapters()">Ver 6 capítulos ▾</button>
+          <button class="primary" onclick="startStory()">Jugar toda la historia (28)</button>
+          <button class="pill" id="btn-story-toggle" onclick="toggleStoryChapters()">Ver 7 capítulos ▾</button>
         </div>
         <div class="story-chapters" id="story-chapters" style="display:none"></div>
       </div>
@@ -1457,7 +1457,7 @@
 <!-- SETTINGS MODAL -->
 <div class="modal-backdrop" id="sync-modal" onclick="if(event.target===this)closeSettingsModal()">
   <div class="modal">
-    <h3>Ajustes · Deutsch Cloze v2.2</h3>
+    <h3>Ajustes · Deutsch Cloze v2.3</h3>
     <p id="cfg-stats">Cargando progreso…</p>
 
     <label class="field-label" for="cfg-daily-limit">Meta diaria de tarjetas nuevas</label>
@@ -1531,7 +1531,7 @@ import {
   teachingLineForCard, reactionLine, computeStoryProgress,
 } from './companions.js';
 
-const APP_VERSION = '2.2';
+const APP_VERSION = '2.3';
 const STATE_KEY = 'deutsch_fsrs_state_v1';
 const PREFS_KEY = 'deutsch_prefs_v2';
 const BONUS_KEY = 'deutsch_bonus_new_v1';
@@ -1617,7 +1617,7 @@ window.toggleStoryChapters = () => {
   const box = document.getElementById('story-chapters');
   const btn = document.getElementById('btn-story-toggle');
   if (box) box.style.display = storyChaptersOpen ? 'grid' : 'none';
-  if (btn) btn.textContent = storyChaptersOpen ? 'Ocultar capítulos ▴' : 'Ver 6 capítulos ▾';
+  if (btn) btn.textContent = storyChaptersOpen ? 'Ocultar capítulos ▴' : 'Ver 7 capítulos ▾';
   if (storyChaptersOpen) renderStorySection();
 };
 
@@ -1634,7 +1634,7 @@ function renderStorySection() {
   const totalCards = chaps.reduce((acc, c) => acc + c.total, 0);
   const sub = document.getElementById('story-hero-sub');
   if (sub) {
-    sub.textContent = `6 capítulos en Alemania (A1 → B2) · ${totalSolid}/${totalCards} escenas dominadas`;
+    sub.textContent = `Oldenburg · Heide · Juist · Grünau im Almtal · ${totalSolid}/${totalCards} escenas dominadas`;
   }
   const box = document.getElementById('story-chapters');
   if (!box) return;
@@ -2324,7 +2324,7 @@ function renderCard(card) {
     isTranslation: Boolean(tmode),
     isVisualOnly: Boolean(prefs.hardMode),
   });
-  setCompanion(comp, teachLine, 'idle', isStoryCard(card) ? 'Historia en Alemania' : null);
+  setCompanion(comp, teachLine, 'idle', isStoryCard(card) ? 'Historia en Oldenburg' : null);
 
   const heroEl = document.getElementById('card-hero');
   const metaBar = document.getElementById('c-meta-bar');
@@ -2893,7 +2893,7 @@ function updateModalStats() {
   if (!el) return;
   const learned = Object.values(state.cards || {}).filter(c => Number(c?.reps || 0) > 0).length;
   const revCount = (state.reviews || []).length;
-  el.textContent = `Versión v${APP_VERSION} · ${allCards.length} tarjetas · 89 ilustraciones · ${learned} aprendidas · ${revCount} repasos · ${state.fun?.xp || 0} XP`;
+  el.textContent = `Versión v${APP_VERSION} · ${allCards.length} tarjetas · 94 ilustraciones · ${learned} aprendidas · ${revCount} repasos · ${state.fun?.xp || 0} XP`;
 }
 
 window.openSettingsModal = () => {

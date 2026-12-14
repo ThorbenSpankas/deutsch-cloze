@@ -174,7 +174,7 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
 
     // 8b. Story mode & interactive animated companion tap work cleanly
     window.toggleStoryChapters();
-    assert.ok(elements.get('story-chapters').innerHTML.includes('Llegada a Berlín'));
+    assert.ok(elements.get('story-chapters').innerHTML.includes('Llegada a Oldenburg'));
     window.startStory();
     assert.ok(elements.get('active-filters').innerHTML.includes('Historia'));
     window.tapCompanion();
@@ -183,7 +183,7 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     // 9. Settings modal & updateApp work cleanly
     window.openSettingsModal();
     await window.updateApp();
-    assert.ok(elements.get('cfg-status').textContent.includes('4491 tarjetas'));
+    assert.ok(elements.get('cfg-status').textContent.includes('4495 tarjetas'));
     window.closeSettingsModal();
   } finally {
     fs.rmSync(tmpFile, { force: true });

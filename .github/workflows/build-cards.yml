@@ -29,24 +29,13 @@ jobs:
           topics_path = Path("docs/topics.json")
           custom_path = Path("custom_cards.json")
           cards = json.loads(cards_path.read_text(encoding="utf-8")) if cards_path.exists() else []
-          seen = {c["id"] for c in cards}
-          changed = False
-          for c in cards:
-              new_topic = classify_card(c)
-              if c.get("topic") != new_topic:
-                  c["topic"] = new_topic
-                  changed = True
-              new_img = assign_card_image(c)
-              if c.get("img") != new_img:
-                  c["img"] = new_img
-                  changed = True
-          added = 0
-          for idx, item in enumerate(json.loads(custom_path.read_text(encoding="utf-8"))):
-              slug = item.get("id") or f"custom_{idx}_{item['target'].lower()}"
-              if slug in seen or "____" not in item.get("sentence", ""):
+          custom_items = json.loads(custom_path.read_text(encoding="utf-8")) if custom_path.exists() else []
+          custom_by_id = {}
+          for idx, item in enumerate(custom_items):
+              if "____" not in item.get("sentence", ""):
                   continue
-              seen.add(slug)
-              card = {
+              slug = item.get("id") or f"custom_{idx}_{item['target'].lower()}"
+              built = {
                   "id": slug,
                   "category": item.get("category", "Clases"),
                   "cefr": item.get("cefr", "B1"),
@@ -55,15 +44,48 @@ jobs:
                   "sentence": item["sentence"].strip(),
                   "translation": item.get("translation", item.get("hint", "")).strip(),
               }
-              card["topic"] = item.get("topic") or classify_card(card)
-              card["img"] = item.get("img") or assign_card_image(card)
-              cards.append(card)
-              added += 1
-              changed = True
+              built["topic"] = item.get("topic") or classify_card(built)
+              built["img"] = item.get("img") or assign_card_image(built)
+              custom_by_id[slug] = built
+
+          changed = False
+          out_cards = []
+          seen = set()
+          for c in cards:
+              cid = c.get("id")
+              if cid in custom_by_id:
+                  updated = custom_by_id[cid]
+                  if updated != c:
+                      changed = True
+                  out_cards.append(updated)
+                  seen.add(cid)
+                  continue
+              if cid in seen:
+                  changed = True
+                  continue
+              new_topic = classify_card(c)
+              if c.get("topic") != new_topic:
+                  c["topic"] = new_topic
+                  changed = True
+              new_img = assign_card_image(c)
+              if c.get("img") != new_img:
+                  c["img"] = new_img
+                  changed = True
+              out_cards.append(c)
+              seen.add(cid)
+
+          added = 0
+          for slug, built in custom_by_id.items():
+              if slug not in seen:
+                  out_cards.append(built)
+                  seen.add(slug)
+                  added += 1
+                  changed = True
+
           if changed:
-              cards_path.write_text(json.dumps(cards, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+              cards_path.write_text(json.dumps(out_cards, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
           topics_path.write_text(json.dumps(TOPICS, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print(f"Added {added} new cards -> total {len(cards)}")
+          print(f"Synced custom_cards (added={added}, changed={changed}) -> total {len(out_cards)}")
           EOF
       - name: Commit updated docs/cards.json
         run: |

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deutsch-cloze-v6';
+const CACHE_NAME = 'deutsch-cloze-v8';
 const APP_ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,11 @@ const IMAGE_ASSETS = [
   './img/char_corazonig.webp',
   './img/char_coconig.webp',
   './img/char_squad.webp',
+  './img/scene_juist.webp',
+  './img/scene_almtal.webp',
+  './img/scene_heide.webp',
+  './img/scene_tretboot.webp',
+  './img/scene_fidelio_pferde.webp',
   './img/topic_grammatik.webp',
   './img/topic_alltag.webp',
   './img/topic_essen.webp',

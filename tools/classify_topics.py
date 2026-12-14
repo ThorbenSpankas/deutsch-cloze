@@ -220,7 +220,7 @@ DE_RULES: dict[str, list[tuple[re.Pattern[str], float]]] = {
     ],
     "deutschland": [
         (re.compile(
-            r"\b(deutschland\w*|berlin\w*|münchen\w*|hamburg\w*|köln\w*|frankfurt\w*|stuttgart\w*|"
+            r"\b(deutschland\w*|oldenburg\w*|schlossgarten|lappan|pferdemarkt|hunte|ammerland|juist|heide|grünau|almtal|almsee|berlin\w*|münchen\w*|hamburg\w*|köln\w*|frankfurt\w*|stuttgart\w*|"
             r"österreich\w*|schweiz\w*|bundesland|rathaus|bürgeramt|anmeldung|behörde\w*|amt|ämter|"
             r"formular\w*|antrag|anträge|ausweis\w*|krankenkasse\w*|versicherung\w*|pfand|kassenbon|"
             r"quittung\w*|bargeld|mietvertrag|kaution|nebenkosten|hausordnung|ruhezeit|rundfunk\w*|"

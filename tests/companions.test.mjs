@@ -9,15 +9,15 @@ import { pickNextCard, defaultLevelProfile, isCardSolid } from '../docs/level.js
 
 const cards = JSON.parse(fs.readFileSync(new URL('../docs/cards.json', import.meta.url), 'utf8'));
 
-test('companions metadata and 6 story chapters cover all 24 story cards', () => {
+test('companions metadata and 7 story chapters cover all 28 story cards', () => {
   assert.equal(COMPANION_LIST.length, 4);
   assert.deepEqual(COMPANION_LIST.map(c => c.id), ['honig', 'bombonig', 'corazonig', 'coconig']);
-  assert.equal(STORY_CHAPTERS.length, 6);
+  assert.equal(STORY_CHAPTERS.length, 7);
 
   const storyCards = cards.filter(isStoryCard);
-  assert.equal(storyCards.length, 24);
+  assert.equal(storyCards.length, 28);
   const progress = computeStoryProgress(cards, { cards: {} }, isCardSolid);
-  assert.equal(progress.reduce((acc, ch) => acc + ch.total, 0), 24);
+  assert.equal(progress.reduce((acc, ch) => acc + ch.total, 0), 28);
   for (const ch of progress) {
     assert.equal(ch.total, 4, `Chapter ${ch.id} should have 4 story cards`);
   }
