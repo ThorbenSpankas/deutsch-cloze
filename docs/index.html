@@ -238,32 +238,35 @@
     align-items: center;
     margin-bottom: 10px;
     padding: 0 2px;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: nowrap;
   }
   .brand {
-    font-size: 1.06rem;
+    font-size: 1.04rem;
     font-weight: 850;
     color: var(--sentence-fg);
     letter-spacing: -0.015em;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .brand-dot {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     border-radius: 999px;
     background: linear-gradient(135deg, var(--yellow), var(--orange), var(--red));
     box-shadow: 0 0 8px rgba(255,158,100,0.45);
     display: inline-block;
   }
-  .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .top-actions { display: flex; gap: 5px; align-items: center; flex-wrap: nowrap; justify-content: flex-end; min-width: 0; }
   .pill {
     font-family: inherit;
-    font-size: 0.77rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    padding: 5px 10px;
+    padding: 5px 9px;
     border-radius: 999px;
     background: transparent;
     border: 1px solid var(--border);
@@ -271,6 +274,10 @@
     cursor: pointer;
     transition: transform 0.1s, filter 0.12s;
     white-space: nowrap;
+    flex-shrink: 0;
+  }
+  @media (max-width: 440px) {
+    .pill { font-size: 0.73rem; padding: 4px 8px; }
   }
   .pill:hover { filter: var(--btn-hover-filter); }
   .pill:active { transform: scale(0.95); }
@@ -348,13 +355,27 @@
   }
   .ambient-vol-row {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 8px;
-    margin-top: 8px;
-    font-size: 0.75rem;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+    font-size: 0.76rem;
     color: var(--muted);
   }
-  .ambient-vol-row input[type="range"] { flex: 1; accent-color: var(--green); cursor: pointer; }
+  .ambient-vol-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ambient-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ambient-slider-row input[type="range"] { flex: 1; accent-color: var(--green); cursor: pointer; }
   .pill.ambient-on {
     color: var(--green);
     border-color: var(--green);
@@ -436,70 +457,63 @@
   .stop-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; color: var(--sentence-fg); margin: 3px 0 5px; line-height: 1.25; }
   .stop-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.48; margin-bottom: 10px; }
 
-  /* Storybook Chapter Intro & Epilogue Stage Card */
+  /* Storybook Chapter Intro & Epilogue Stage Card (unobstructed picture-book artwork!) */
   .story-stage-card {
     animation: cardEnter 0.34s ease;
   }
   .story-stage-hero {
     position: relative;
-    height: 224px;
+    aspect-ratio: 16 / 9;
     width: 100%;
     overflow: hidden;
     background: var(--bg3);
   }
-  @media (max-width: 520px) { .story-stage-hero { height: 186px; } }
   .story-stage-hero img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    animation: softBreath 20s ease-in-out infinite;
+    animation: softBreath 22s ease-in-out infinite;
   }
-  .story-stage-hero::after {
-    content: '';
+  .story-stage-pill {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(20,16,12,0.08) 0%, rgba(20,16,12,0.12) 45%, rgba(20,16,12,0.82) 100%);
-  }
-  .story-stage-hero-caption {
-    position: absolute;
-    left: 18px;
-    right: 18px;
-    bottom: 14px;
+    top: 12px;
+    left: 12px;
     z-index: 2;
-    color: #fff;
-  }
-  .story-stage-kicker {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 750;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #f6d88c;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.6);
-  }
-  .story-stage-title {
-    font-family: var(--font-serif);
-    font-size: 1.32rem;
-    font-weight: 700;
-    line-height: 1.24;
-    margin-top: 2px;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+    color: #fff8e8;
+    background: rgba(20, 16, 12, 0.72);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 232, 180, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
   }
   .story-stage-body {
-    padding: 20px 22px 22px;
+    padding: 18px 22px 22px;
   }
-  @media (max-width: 520px) { .story-stage-body { padding: 16px 16px 18px; } }
+  @media (max-width: 520px) { .story-stage-body { padding: 15px 16px 18px; } }
+  .story-stage-title {
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--sentence-fg);
+    margin-bottom: 6px;
+  }
   .story-stage-quote {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 1.02rem;
+    font-size: 0.98rem;
     color: var(--blue);
     margin-bottom: 10px;
   }
   .story-stage-prose {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     color: var(--fg);
-    line-height: 1.62;
+    line-height: 1.6;
     margin-bottom: 16px;
   }
   .story-trail-bar {
@@ -514,7 +528,7 @@
     color: var(--muted);
   }
   .story-trail-bar.show { display: flex; }
-  .story-dots { display: inline-flex; gap: 5px; align-items: center; }
+  .story-dots { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; }
   .story-dot {
     width: 8px;
     height: 8px;
@@ -528,10 +542,12 @@
     background: transparent;
     border: none;
     padding: 2px 6px;
-    font-size: 0.76rem;
-    font-weight: 700;
+    font-size: 0.77rem;
+    font-weight: 750;
     color: var(--blue);
     cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .stop-strip {
     display: flex;
@@ -683,24 +699,17 @@
   }
   .story-hero {
     position: relative;
-    height: 156px;
+    aspect-ratio: 16 / 9;
+    max-height: 205px;
+    width: 100%;
     overflow: hidden;
     background: var(--bg3);
     cursor: pointer;
   }
-  .story-hero img { width: 100%; height: 100%; object-fit: cover; display: block; animation: squadPan 14s ease-in-out infinite; }
-  .story-hero::after { content: ''; position: absolute; inset: 0; background: var(--scrim); }
-  .story-hero-text {
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 10px;
-    z-index: 2;
-    color: #fff;
-  }
-  .story-hero-text h3 { font-size: 1.02rem; font-weight: 800; text-shadow: 0 1px 6px rgba(0,0,0,0.65); }
-  .story-hero-text p { font-size: 0.78rem; color: rgba(255,255,255,0.9); text-shadow: 0 1px 4px rgba(0,0,0,0.55); }
-  .story-body { padding: 12px 14px 14px; }
+  .story-hero img { width: 100%; height: 100%; object-fit: cover; display: block; animation: squadPan 16s ease-in-out infinite; }
+  .story-body { padding: 13px 15px 15px; }
+  .story-body-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; color: var(--sentence-fg); line-height: 1.25; margin-bottom: 3px; }
+  .story-body-sub { font-size: 0.79rem; color: var(--muted); margin-bottom: 11px; }
   .story-chapters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -769,16 +778,17 @@
   .squad-name { font-size: 0.9rem; font-weight: 800; color: var(--sentence-fg); }
   .squad-origin { font-size: 0.72rem; color: var(--blue); font-weight: 650; }
   .squad-bio { font-size: 0.75rem; color: var(--muted); line-height: 1.35; margin: 4px 0 8px; }
-  .level-quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .level-quick-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 4px; }
   .lvl-btn {
-    padding: 7px 14px;
-    font-size: 0.88rem;
+    padding: 8px 6px;
+    font-size: 0.86rem;
     font-weight: 750;
     border-radius: 11px;
     border: 1px solid var(--border);
     background: var(--bg3);
     color: var(--fg);
     cursor: pointer;
+    text-align: center;
   }
   .lvl-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
 
@@ -1347,24 +1357,25 @@
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(20px + env(safe-area-inset-bottom));
-    transform: translateX(-50%) translateY(20px);
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(18px);
     background: var(--bg2);
     color: var(--sentence-fg);
-    border: 1.5px solid var(--blue);
-    box-shadow: var(--shadow);
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 0.86rem;
-    font-weight: 750;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    padding: 9px 15px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.22s, transform 0.22s;
     z-index: 250;
-    max-width: calc(100vw - 32px);
+    max-width: min(360px, calc(100vw - 28px));
     text-align: center;
+    line-height: 1.35;
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.show { opacity: 0.96; transform: translateX(-50%) translateY(0); }
 
   /* Lightbox for tapping card illustration */
   .lightbox {
@@ -1458,7 +1469,6 @@
   <header>
     <span class="brand" onclick="switchTab('practice')"><span class="brand-dot"></span>Deutsch</span>
     <div class="top-actions">
-      <button id="btn-install" class="pill ok" onclick="installApp()" style="display:none" title="Instalar app en el móvil">Instalar</button>
       <button id="btn-ambient-pill" class="pill" onclick="toggleAmbientDrawer()" title="Sonido ambiente relajante y melodía suave">🌿 Calma</button>
       <button id="btn-level-pill" class="pill accent" onclick="switchTab('level')" title="Ver y ajustar tu nivel de alemán">A1</button>
       <button id="btn-theme-toggle" class="pill" onclick="toggleTheme()" title="Cambiar modo día / noche">☀</button>
@@ -1469,9 +1479,15 @@
   <div class="ambient-drawer" id="ambient-drawer">
     <div class="ambient-row" id="ambient-buttons"></div>
     <div class="ambient-vol-row">
-      <button type="button" class="ambient-btn active" id="btn-ambient-music" onclick="toggleAmbientMusic()" title="Añadir acordes suaves de arpa y piano">🎵 Melodía suave</button>
-      <input id="ambient-volume" type="range" min="0.1" max="1" step="0.05" value="0.42" oninput="onAmbientVolume(this.value)" aria-label="Volumen del ambiente">
-      <span id="ambient-desc">Relájate mientras aprendes</span>
+      <div class="ambient-vol-top">
+        <button type="button" class="ambient-btn active" id="btn-ambient-music" onclick="toggleAmbientMusic()" title="Añadir acordes suaves de arpa y piano">🎵 Melodía suave ✓</button>
+        <span id="ambient-desc">Relájate mientras aprendes</span>
+      </div>
+      <div class="ambient-slider-row">
+        <span>🔈</span>
+        <input id="ambient-volume" type="range" min="0.1" max="1" step="0.05" value="0.42" oninput="onAmbientVolume(this.value)" aria-label="Volumen del ambiente">
+        <span>🔊</span>
+      </div>
     </div>
   </div>
 
@@ -1503,8 +1519,8 @@
           <button class="primary" onclick="beginCozyJourney()">Empezar el viaje en el mapa 🗺</button>
           <button onclick="startPlacement()">Test rápido (1 min)</button>
         </div>
-        <div class="level-quick-row" style="margin-bottom:0">
-          <span style="font-size:0.78rem;color:var(--muted);align-self:center;margin-right:2px">O elige tu nivel:</span>
+        <div style="font-size:0.77rem;color:var(--muted);margin-bottom:6px">O elige tu nivel para empezar ya:</div>
+        <div class="level-quick-row">
           <button class="lvl-btn" onclick="pickInitialLevel('A1')">A1</button>
           <button class="lvl-btn" onclick="pickInitialLevel('A2')">A2</button>
           <button class="lvl-btn" onclick="pickInitialLevel('B1')">B1</button>
@@ -1520,12 +1536,10 @@
     <main class="card story-stage-card" id="story-stage-card" style="display:none">
       <div class="story-stage-hero">
         <img id="stage-img" src="img/scene_oldenburg_essen.webp" alt="">
-        <div class="story-stage-hero-caption">
-          <div class="story-stage-kicker" id="stage-kicker">Capítulo 1 · Oldenburg</div>
-          <div class="story-stage-title" id="stage-title"></div>
-        </div>
+        <div class="story-stage-pill" id="stage-kicker">Capítulo 1 · Oldenburg</div>
       </div>
       <div class="story-stage-body">
+        <h2 class="story-stage-title" id="stage-title"></h2>
         <div class="story-stage-quote" id="stage-quote"></div>
         <p class="story-stage-prose" id="stage-prose"></p>
         <div class="companion-bar" style="cursor:default;margin-bottom:16px">
@@ -1651,7 +1665,7 @@
           <button class="primary" id="btn-submit" onclick="submitAnswer()">Comprobar</button>
           <button id="btn-hint" onclick="showHint()">Pista</button>
           <button id="btn-trans" onclick="showTrans()">Traducción</button>
-          <button id="btn-next" onclick="loadNext()" style="display:none">Siguiente</button>
+          <button id="btn-next" class="primary" onclick="loadNext()" style="display:none">Siguiente →</button>
           <button class="good-btn" id="btn-override" onclick="overrideCorrect()" style="display:none">También era correcto ✓</button>
         </div>
 
@@ -1677,7 +1691,7 @@
           <h2>Mapa del viaje · En busca de los tacos picantes 🌶️</h2>
           <p id="map-progress-sub">Camina de punto en punto: Oldenburg · Heide · Lutzhansa a Juist · Grünau im Almtal</p>
         </div>
-        <button class="primary" style="padding:7px 13px;font-size:0.8rem" onclick="startStory()">Seguir historia</button>
+        <button class="primary" style="padding:7px 13px;font-size:0.8rem" onclick="continueCurrentStory()">Seguir historia →</button>
       </div>
       <div class="map-canvas-wrap" id="story-map-wrap"></div>
       <div class="stop-strip" id="stop-strip"></div>
@@ -1690,12 +1704,10 @@
     <div class="story-section" id="story-section">
       <div class="story-hero" onclick="switchTab('journey')">
         <img src="img/char_squad.webp" alt="Historia de Honig, Bombonig, Corazonig, Coconig y Gemeinonig" loading="lazy">
-        <div class="story-hero-text">
-          <h3>Mapa e Historia · En busca de los tacos picantes 🌶️</h3>
-          <p id="story-hero-sub">Oldenburg · Heide · Lutzhansa a Juist · Grünau im Almtal (A1 → B2)</p>
-        </div>
       </div>
       <div class="story-body">
+        <div class="story-body-title">Mapa e Historia · En busca de los tacos picantes 🌶️</div>
+        <div class="story-body-sub" id="story-hero-sub">Oldenburg · Heide · Lutzhansa a Juist · Grünau im Almtal (A1 → B2)</div>
         <div class="actions" style="justify-content:space-between;align-items:center">
           <button class="primary" onclick="switchTab('journey')">Abrir mapa interactivo 🗺</button>
           <button class="pill" id="btn-story-toggle" onclick="toggleStoryChapters()">Ver 8 capítulos ▾</button>
@@ -1859,6 +1871,7 @@
     <div class="modal-divider"></div>
 
     <div class="modal-actions" style="margin-top:0">
+      <button id="btn-install" class="good-btn" onclick="installApp()" style="display:none">Instalar en el móvil</button>
       <button class="primary" onclick="updateApp()">Actualizar app y tarjetas</button>
       <button onclick="forceReloadApp()" title="Borra caché de archivos y recarga la última versión (tu progreso local no se borra)">Recarga limpia</button>
     </div>
@@ -2027,7 +2040,11 @@ window.beginCozyJourney = () => {
   playSound('page');
   switchTab('journey');
   updateTopChrome();
-  showToast('🗺 Toca una parada para entrar en la historia (y 🌿 Calma para música suave)');
+  showToast('🗺 Toca cualquier parada en el mapa');
+};
+
+window.continueCurrentStory = () => {
+  openChapterIntro(selectedMapChapterIdx);
 };
 
 function openChapterIntro(idx) {
@@ -2201,11 +2218,12 @@ function renderAmbientControls() {
   `).join('');
   const pill = document.getElementById('btn-ambient-pill');
   const activeObj = AMBIENT_MODES.find(m => m.id === cur) || AMBIENT_MODES[0];
+  const shortAmbient = { ocean: 'Juist', rain: 'Lluvia', heide: 'Heide', kamin: 'K-Means' };
   if (pill) {
     pill.classList.toggle('ambient-on', cur !== 'off');
     pill.innerHTML = cur === 'off'
       ? '🌿 Calma'
-      : `<span class="ambient-live-dot"></span>${activeObj.icon} ${esc(activeObj.label.split(' · ')[0])}`;
+      : `<span class="ambient-live-dot"></span>${activeObj.icon} ${esc(shortAmbient[cur] || activeObj.label)}`;
   }
   const mBtn = document.getElementById('btn-ambient-music');
   if (mBtn) {
@@ -2402,19 +2420,19 @@ function renderJourneyView() {
         </g>
         <!-- Car-free Island Juist sandbar -->
         <ellipse cx="96" cy="72" rx="46" ry="13" fill="#f3e2c4" stroke="#c8ad82" stroke-width="1.5" transform="rotate(-8 96 72)"/>
-        <text x="96" y="48" text-anchor="middle" font-size="11" font-weight="750" fill="#17384d">Insel Juist</text>
+        <text x="96" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#17384d" style="paint-order:stroke;stroke:#cde3ea;stroke-width:3px;stroke-linejoin:round">Insel Juist</text>
 
         <!-- Winding Hunte / Schlossgarten river through Oldenburg -->
         <path d="M205,105 Q255,152 292,188 Q326,220 278,258" fill="none" stroke="#85b9cb" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
         <!-- Schlossgarten green park trees -->
         <circle cx="322" cy="176" r="18" fill="#89ad7e" opacity="0.65"/>
         <circle cx="305" cy="192" r="14" fill="#6f9766" opacity="0.65"/>
-        <text x="256" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#3a2f22">Oldenburg (Oldb)</text>
+        <text x="272" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#3a2f22" style="paint-order:stroke;stroke:#ece2ca;stroke-width:3.5px;stroke-linejoin:round">Oldenburg (Oldb)</text>
 
         <!-- Blooming Purple Heide Hills (Right-Center) -->
         <ellipse cx="430" cy="186" rx="68" ry="30" fill="#b48bc7" opacity="0.34"/>
         <ellipse cx="458" cy="198" rx="46" ry="20" fill="#9d6db8" opacity="0.30"/>
-        <text x="436" y="162" text-anchor="middle" font-size="11" font-weight="750" fill="#513463">Die Heide 🌸</text>
+        <text x="442" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="#513463" style="paint-order:stroke;stroke:#ece2ca;stroke-width:3.5px;stroke-linejoin:round">Die Heide 🌸</text>
 
         <!-- Alpine Snowy Region: Grünau im Almtal (South-East) -->
         <polygon points="355,395 415,282 475,395" fill="#c7d5de"/>
@@ -2434,7 +2452,7 @@ function renderJourneyView() {
           <polygon points="22,-4 15,14 29,14" fill="#2d5c38"/>
           <circle cx="22" cy="-5" r="3.2" fill="#ffd166"/>
         </g>
-        <text x="468" y="398" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e364a">Grünau im Almtal 🎄</text>
+        <text x="468" y="402" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e364a" style="paint-order:stroke;stroke:#dce3e7;stroke-width:3.5px;stroke-linejoin:round">Grünau im Almtal 🎄</text>
 
         <!-- Storybook Route Path across all 8 chapters -->
         <path d="${landPath}" fill="none" stroke="#8a6c4b" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
@@ -2871,7 +2889,7 @@ function updateTopChrome() {
   const txp = todayXpValue(state.fun, now);
 
   const lvlPill = document.getElementById('btn-level-pill');
-  if (lvlPill) lvlPill.textContent = activeLevelLabel();
+  if (lvlPill) lvlPill.textContent = activeCefr === 'ALL' ? 'Todos' : activeCefr;
   document.getElementById('badge-quota').textContent = `${nt}/${cap}`;
   const chapsDone = computeStoryProgress(allCards, state, isCardSolid).filter(c => c.done).length;
   const bj = document.getElementById('badge-journey');
@@ -3453,7 +3471,11 @@ function showOutcome(out, updated, fbText, funRes = null) {
   nextBtn.textContent = isLastChapterScene ? 'Terminar capítulo ✨' : 'Siguiente →';
 
   const exactOk = out.ok && out.errType === 'none';
+  document.getElementById('hint-box').innerHTML = '';
+  document.getElementById('umlaut-bar').style.display = 'none';
   document.getElementById('btn-submit').style.display = 'none';
+  document.getElementById('btn-hint').style.display = 'none';
+  document.getElementById('btn-trans').style.display = 'none';
   nextBtn.style.display = 'inline-block';
   if (out.ok && prefs.autoAdvance && !isLastChapterScene) {
     autoNextTimer = setTimeout(() => {
@@ -3496,7 +3518,11 @@ window.submitAnswer = () => {
       document.getElementById('fb-text').textContent = `Casi · La forma natural es: ${tmode.de}`;
       document.getElementById('fb-trans').textContent = `Similitud ${Math.round(g.ratio * 100)}% · ¿tu variante también era válida?`;
       document.getElementById('fb-meta').textContent = 'Sin prisa: pulsa «Siguiente →» o «También era correcto ✓».';
+      document.getElementById('hint-box').innerHTML = '';
+      document.getElementById('umlaut-bar').style.display = 'none';
       document.getElementById('btn-submit').style.display = 'none';
+      document.getElementById('btn-hint').style.display = 'none';
+      document.getElementById('btn-trans').style.display = 'none';
       document.getElementById('btn-next').style.display = 'inline-block';
       document.getElementById('btn-override').style.display = 'inline-block';
       setCompanion(activeCompanion, reactionLine(activeCompanion, { ok: false, target: tmode.de }), 'comfort');
@@ -3529,7 +3555,11 @@ window.submitAnswer = () => {
     document.getElementById('fb-text').textContent = `Casi · Aquí va: ${current.target}`;
     document.getElementById('fb-trans').textContent = current.translation ? `ES: ${current.translation}` : '';
     document.getElementById('fb-meta').textContent = '¿Era un sinónimo válido? Puedes marcar «También era correcto ✓».';
+    document.getElementById('hint-box').innerHTML = '';
+    document.getElementById('umlaut-bar').style.display = 'none';
     document.getElementById('btn-submit').style.display = 'none';
+    document.getElementById('btn-hint').style.display = 'none';
+    document.getElementById('btn-trans').style.display = 'none';
     document.getElementById('btn-next').style.display = 'inline-block';
     document.getElementById('btn-override').style.display = 'inline-block';
     setCompanion(activeCompanion, reactionLine(activeCompanion, { ok: false, target: current.target }), 'comfort');
