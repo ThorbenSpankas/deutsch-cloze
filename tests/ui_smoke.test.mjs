@@ -46,8 +46,10 @@ const elements = new Map();
 
 test('index.html inline module boots, renders cards, sorts topics, runs placement, and grades answers cleanly', async () => {
   const html = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-  const scriptMatch = html.match(/<script type="module">([\s\S]*?)<\/script>/);
-  assert.ok(scriptMatch, 'Inline module script missing');
+  assert.match(html, /<script type="module" src="app\.js"><\/script>/);
+  assert.match(html, /<link rel="stylesheet" href="app\.css">/);
+  const scriptSource = fs.readFileSync(path.join(DOCS, 'app.js'), 'utf8');
+  assert.ok(scriptSource.includes("from './cards_codec.js'"), 'Deck codec import missing');
 
   // Seed all static HTML IDs into fake DOM
   elements.clear();
@@ -86,8 +88,8 @@ test('index.html inline module boots, renders cards, sorts topics, runs placemen
     return { ok: true, json: async () => JSON.parse(data) };
   };
 
-  // Rewrite relative imports inside inline script to absolute file URLs in docs/
-  const rewritten = scriptMatch[1].replace(
+  // Rewrite relative imports inside app.js to absolute file URLs in docs/
+  const rewritten = scriptSource.replace(
     /from\s+'\.\/([^']+)'/g,
     (_, file) => `from '${pathToFileURL(path.join(DOCS, file)).href}'`
   );

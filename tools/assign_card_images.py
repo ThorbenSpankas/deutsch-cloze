@@ -7,8 +7,8 @@ falling back cleanly to the card's 12 topic illustrations (img/topic_<topic>.web
 
 from __future__ import annotations
 
-import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -137,7 +137,11 @@ def assign_card_image(card: dict[str, str]) -> str:
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
-    cards = json.loads((root / "docs" / "cards.json").read_text(encoding="utf-8"))
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from tools.pack_cards import load_cards
+
+    cards = load_cards(root / "docs" / "cards.json")
     counts: Counter[str] = Counter()
     scene_hits = 0
     core_hits = 0

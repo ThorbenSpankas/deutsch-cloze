@@ -7,8 +7,9 @@ import {
   findChapterByCategory, getChapterForCard,
 } from '../docs/companions.js';
 import { pickNextCard, defaultLevelProfile, isCardSolid } from '../docs/level.js';
+import { decodeCards } from '../docs/cards_codec.js';
 
-const cards = JSON.parse(fs.readFileSync(new URL('../docs/cards.json', import.meta.url), 'utf8'));
+const cards = decodeCards(JSON.parse(fs.readFileSync(new URL('../docs/cards.json', import.meta.url), 'utf8')));
 
 test('5 companions and 8 story chapters cover all 32 taco-quest story cards', () => {
   assert.equal(COMPANION_LIST.length, 5);

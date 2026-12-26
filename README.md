@@ -23,6 +23,8 @@ node --test tests/*.test.mjs
 .venv/bin/python tests/test_fsrs_parity.py
 ```
 
+`docs/cards.json` se publica en formato compacto (diccionarios + filas) para reducir el payload inicial. `export_static.py` y el workflow de GitHub Actions escriben ese formato; la PWA lo decodifica en `docs/cards_codec.js` al mismo objeto de tarjeta que usa FSRS. CSS y JS de la app viven en `docs/app.css` y `docs/app.js` para que el navegador y el Service Worker puedan cachearlos por separado.
+
 ## Licencias de datos
 - Frases de expansión (`t_*`): [Tatoeba](https://tatoeba.org/) vía OPUS (`de-es`), licencia **CC-BY 2.0 FR**.
 - Ranking de frecuencia hablada en alemán: [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) (`de_50k.txt`), licencia **MIT**.

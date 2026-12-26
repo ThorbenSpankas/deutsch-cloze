@@ -6,12 +6,17 @@ from __future__ import annotations
 import json
 import random
 import subprocess
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fsrs import Card, Rating, Scheduler
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools.pack_cards import load_cards
+
 DAY_MS = 86_400_000
 
 
@@ -93,7 +98,7 @@ def run_parity() -> None:
 def verify_assets() -> None:
     docs = ROOT / "docs"
     topics = json.loads((docs / "topics.json").read_text(encoding="utf-8"))
-    cards = json.loads((docs / "cards.json").read_text(encoding="utf-8"))
+    cards = load_cards(docs / "cards.json")
     sw_text = (docs / "sw.js").read_text(encoding="utf-8")
 
     topic_ids = {t["id"] for t in topics}

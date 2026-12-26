@@ -1,7 +1,9 @@
-const CACHE_NAME = 'deutsch-cloze-v12';
+const CACHE_NAME = 'deutsch-cloze-v13';
 const APP_ASSETS = [
   './',
   './index.html',
+  './app.css',
+  './app.js',
   './fsrs.js',
   './adapt.js',
   './level.js',
@@ -9,6 +11,8 @@ const APP_ASSETS = [
   './fun.js',
   './companions.js',
   './ambient.js',
+  './cards_codec.js',
+  './cards.json',
   './topics.json',
   './manifest.webmanifest',
   './icon.svg',

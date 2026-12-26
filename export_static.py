@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 
 from tools.assign_card_images import assign_card_image
 from tools.classify_topics import TOPICS, classify_card
+from tools.pack_cards import dump_cards
 
 DB_PATH = ROOT / "deutsch_fsrs.db"
 CUSTOM_PATH = ROOT / "custom_cards.json"
@@ -78,15 +79,12 @@ def collect_cards() -> list[dict[str, str]]:
 def main() -> None:
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     cards = collect_cards()
-    OUT_PATH.write_text(
-        json.dumps(cards, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
+    dump_cards(cards, OUT_PATH)
     TOPICS_OUT_PATH.write_text(
         json.dumps(TOPICS, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Exported {len(cards)} cards -> {OUT_PATH} ({OUT_PATH.stat().st_size / 1024:.1f} KB)")
+    print(f"Exported {len(cards)} packed cards -> {OUT_PATH} ({OUT_PATH.stat().st_size / 1024:.1f} KB)")
     print(f"Exported {len(TOPICS)} topics -> {TOPICS_OUT_PATH}")
 
 
