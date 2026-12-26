@@ -7,9 +7,9 @@ preserving the original `category` (for grammar subtopics / source transparency)
 
 from __future__ import annotations
 
-import json
 import random
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -308,8 +308,11 @@ def classify_card(card: dict[str, str]) -> str:
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
-    cards_path = root / "docs" / "cards.json"
-    cards = json.loads(cards_path.read_text(encoding="utf-8"))
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from tools.pack_cards import load_cards
+
+    cards = load_cards(root / "docs" / "cards.json")
 
     counts: Counter[str] = Counter()
     by_topic_cefr: dict[str, Counter[str]] = {}

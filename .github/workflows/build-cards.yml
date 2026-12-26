@@ -8,6 +8,7 @@ on:
       - 'export_static.py'
       - 'tools/classify_topics.py'
       - 'tools/assign_card_images.py'
+      - 'tools/pack_cards.py'
 
 permissions:
   contents: write
@@ -24,11 +25,14 @@ jobs:
           from pathlib import Path
           from tools.assign_card_images import assign_card_image
           from tools.classify_topics import TOPICS, classify_card
+          from tools.pack_cards import dump_cards, unpack_cards
 
           cards_path = Path("docs/cards.json")
           topics_path = Path("docs/topics.json")
           custom_path = Path("custom_cards.json")
-          cards = json.loads(cards_path.read_text(encoding="utf-8")) if cards_path.exists() else []
+          payload = json.loads(cards_path.read_text(encoding="utf-8")) if cards_path.exists() else []
+          cards = unpack_cards(payload) if payload else []
+          legacy_format = isinstance(payload, list)
           custom_items = json.loads(custom_path.read_text(encoding="utf-8")) if custom_path.exists() else []
           custom_by_id = {}
           for idx, item in enumerate(custom_items):
@@ -82,8 +86,8 @@ jobs:
                   added += 1
                   changed = True
 
-          if changed:
-              cards_path.write_text(json.dumps(out_cards, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+          if changed or legacy_format:
+              dump_cards(out_cards, cards_path)
           topics_path.write_text(json.dumps(TOPICS, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(f"Synced custom_cards (added={added}, changed={changed}) -> total {len(out_cards)}")
           EOF

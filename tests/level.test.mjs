@@ -6,8 +6,9 @@ import {
   createPlacementSession, nextPlacementItem, answerPlacement,
   computeTopicStats, sortTopics, computeLevelStats, pickNextCard,
 } from '../docs/level.js';
+import { decodeCards } from '../docs/cards_codec.js';
 
-const cards = JSON.parse(fs.readFileSync(new URL('../docs/cards.json', import.meta.url), 'utf8'));
+const cards = decodeCards(JSON.parse(fs.readFileSync(new URL('../docs/cards.json', import.meta.url), 'utf8')));
 const topics = JSON.parse(fs.readFileSync(new URL('../docs/topics.json', import.meta.url), 'utf8'));
 
 test('updateLevelProfile promotes on sustained mastery and resists single-miss hysteresis', () => {
